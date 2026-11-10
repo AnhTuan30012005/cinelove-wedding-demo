@@ -1022,6 +1022,369 @@ body {
 }
 
 /* ==========================================================================
+   CINELOVE AUDIO CONTROLLER EXACT MARKUP & STYLES
+   ========================================================================== */
+.audio-control-wrapper {
+  position: fixed;
+  top: 16px;
+  right: calc(50% - 220px);
+  z-index: 1000;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .audio-control-wrapper {
+    right: 14px;
+    top: 14px;
+  }
+}
+
+.audio-toggle {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(165, 165, 165, 0.2);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6px);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.audio-toggle:hover {
+  transform: scale(1.08);
+}
+
+.music-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.icon-cancel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.icon-line {
+  transform: rotate(45deg);
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   CINELOVE FLOATING BOTTOM ACTION DOCK (THANH CÔNG CỤ NỔI CHÂN TRANG)
+   ========================================================================== */
+.floating-bottom-dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 92vw;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  gap: 3px;
+}
+
+.dock-item-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.dock-item:hover {
+  color: var(--color-primary);
+  background: var(--bg-hover-pill, rgba(128, 20, 43, 0.08));
+}
+
+.dock-item.highlight {
+  background: linear-gradient(135deg, var(--color-primary), #9e1c38);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(128, 20, 43, 0.3);
+}
+
+.dock-item.highlight:hover {
+  background: linear-gradient(135deg, #6b0c20, #80142b);
+}
+
+/* ==========================================================================
+   CINELOVE SLIDE-UP BOTTOM SHEET & MODAL DIALOGS
+   ========================================================================== */
+.cinelove-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  animation: modalFadeIn 0.25s ease;
+}
+
+.cinelove-modal-overlay.active {
+  display: flex;
+}
+
+.cinelove-bottom-sheet {
+  background: #ffffff;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  animation: sheetSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.cinelove-dialog-box {
+  background: #ffffff;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 440px;
+  max-height: 85vh;
+  margin: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+  animation: dialogZoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes dialogZoomIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.sheet-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-drag-handle {
+  width: 40px;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+  margin: 8px auto 4px;
+}
+
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.sheet-close-btn {
+  background: #f1ede7;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.sheet-close-btn:hover {
+  background: #e3ded6;
+}
+
+.sheet-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Sổ Lời Chúc (Wishes Wall) */
+.wishes-stream-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.wish-item {
+  background: #faf7f2;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.wish-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.wish-sender-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--color-primary);
+}
+
+.wish-time-tag {
+  font-size: 0.72rem;
+  color: #9c9180;
+}
+
+.wish-message-text {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Quick Blessing Tags */
+.quick-tags-wrap {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+
+.quick-tags-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-tag-pill {
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  background: rgba(197, 160, 89, 0.08);
+  color: var(--accent-gold-dark);
+  font-size: 0.74rem;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-tag-pill:hover {
+  background: var(--accent-gold);
+  color: #fff;
+}
+
+/* Share & QR Modal */
+.share-qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.share-qr-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-bottom: 14px;
+  border: 1px solid var(--border-subtle);
+}
+
+.copy-link-input-group {
+  display: flex;
+  width: 100%;
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.copy-link-input {
+  flex: 1;
+  background: #f7f4ed;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  outline: none;
+}
+
+.copy-link-btn {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.copy-link-btn:hover {
+  background: #671022;
+}
+
+/* ==========================================================================
    PRINT STYLES (@media print) - IN THIỆP GIẤY HOẶC XUẤT FILE PDF
    ========================================================================== */
 @media print {

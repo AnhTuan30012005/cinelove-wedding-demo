@@ -1,32 +1,50 @@
 /* ==========================================================================
-   ANIMATIONS.CSS - CÁC HIỆU ỨNG CHUYỂN ĐỘNG & 3D CHO THIỆP CƯỚI
+   ANIMATIONS.CSS - CÁC HIỆU ỨNG CHUYỂN ĐỘNG & 3D CHUẨN CINELOVE
    ========================================================================== */
 
-/* 1. Hiệu ứng Bồng Bềnh của Phong Bì (Floating Envelope) */
-@keyframes floatEnvelope {
+/* 1. Hiệu ứng Xoay Đĩa Nhạc Chuẩn CineLove (mrotate) */
+@keyframes mrotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mrotate, .spinning {
+  animation: mrotate 5s linear infinite !important;
+}
+
+.paused {
+  animation-play-state: paused !important;
+}
+
+/* 2. Hiệu ứng Bồng Bềnh của Phong Bì (Floating Envelope & Shadow Scale) */
+@keyframes float {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-20px);
   }
 }
 
 @keyframes shadowScale {
   0%, 100% {
     transform: translateX(-50%) scaleX(1);
-    opacity: 0.4;
+    opacity: 0.35;
   }
   50% {
     transform: translateX(-50%) scaleX(0.85);
-    opacity: 0.2;
+    opacity: 0.18;
   }
 }
 
-/* 2. Hiệu ứng Con Dấu Sáp (Wax Seal Glow & Ping) */
+/* 3. Hiệu ứng Con Dấu Sáp (Wax Seal Glow & Ping) */
 @keyframes sealPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.6);
+    box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.7);
   }
   70% {
     box-shadow: 0 0 0 16px rgba(197, 160, 89, 0);
@@ -42,24 +60,28 @@
     opacity: 1;
   }
   50% {
-    transform: translateX(-50%) scale(1.3);
+    transform: translateX(-50%) scale(1.35) rotate(15deg);
     opacity: 0.8;
   }
   100% {
-    transform: translateX(-50%) scale(1.6);
+    transform: translateX(-50%) scale(1.7) rotate(30deg);
     opacity: 0;
     pointer-events: none;
   }
 }
 
-/* 3. Hiệu ứng Mở Nắp Phong Bì 3D (3D Envelope Flap) */
-.envelope-container {
+/* 4. Hiệu ứng Mở Nắp Phong Bì 3D (3D Envelope Flap) */
+.envelope-stage {
   perspective: 1000px;
+}
+
+.envelope-wrapper {
+  animation: float 3.2s ease-in-out infinite;
 }
 
 .envelope-flap {
   transform-origin: top center;
-  transition: transform 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 1.1s;
+  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), z-index 1.2s;
 }
 
 .envelope-wrapper.open .envelope-flap {
@@ -72,37 +94,38 @@
   z-index: 5;
 }
 
-/* 4. Hiệu ứng Lá Thư Nhô Lên (Letter Slide-Up) */
+/* 5. Hiệu ứng Lá Thư Nhô Lên (Letter Slide-Up) */
 .envelope-letter {
   transition: transform 1s 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
 }
 
 .envelope-wrapper.open .envelope-letter {
-  transform: translateY(-110px);
+  transform: translateY(-95px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  z-index: 2;
 }
 
 .envelope-wrapper.close .envelope-letter {
   transform: translateY(0);
+  z-index: 1;
 }
 
-/* 5. Trái Tim Bay Lơ Lửng (Floating Hearts) */
+/* 6. Trái Tim Bay Lơ Lửng Chuẩn CineLove (heartFloat, sideSway, heartScale) */
 @keyframes heartFloat {
   0% {
     top: 0;
     opacity: 1;
-    transform: scale(0.6);
   }
   50% {
-    opacity: 0.8;
+    opacity: 0.85;
   }
   80% {
-    opacity: 0.3;
+    opacity: 0.35;
   }
   100% {
-    top: -500px;
+    top: -600px;
     opacity: 0;
-    transform: scale(1.2);
+    visibility: hidden;
   }
 }
 
@@ -111,82 +134,68 @@
     margin-left: 0px;
   }
   50% {
-    margin-left: 30px;
+    margin-left: 25px;
   }
   100% {
-    margin-left: 60px;
+    margin-left: 50px;
   }
 }
 
-.envelope-wrapper.open .heart-1 {
-  animation: heartFloat 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1s forwards, sideSway 2s ease-in-out infinite alternate;
-}
-
-.envelope-wrapper.open .heart-2 {
-  animation: heartFloat 5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s forwards, sideSway 3s ease-in-out infinite alternate;
-}
-
-.envelope-wrapper.open .heart-3 {
-  animation: heartFloat 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.4s forwards, sideSway 2.5s ease-in-out infinite alternate;
-}
-
-/* 6. Hiệu ứng Đĩa Nhạc Xoay (Rotating Vinyl Disc) */
-@keyframes spinVinyl {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spinning {
-  animation: spinVinyl 6s linear infinite;
-}
-
-.paused {
-  animation-play-state: paused;
-}
-
-/* 7. Hiệu ứng Sóng Âm Thanh (Sound Wave Ripple) */
-@keyframes soundRipple {
+@keyframes heartScale {
   0% {
-    transform: scale(0.8);
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
     opacity: 0.8;
   }
   100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
-.sound-ripple {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--accent-gold);
-  animation: soundRipple 2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
-}
-
-/* 8. Fade-in và Chuyển Cảnh Trơn Tru */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
+    transform: scale(var(--heart-scale, 1));
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
+.envelope-wrapper.open .heart-1,
+.envelope-wrapper.open .heart.a1 {
+  animation: heartFloat 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1, sideSway 2s ease-in-out 4 alternate, heartScale 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1;
+  animation-fill-mode: forwards;
+  animation-delay: 1.2s;
 }
 
-/* 9. Hiệu ứng Mở Màn Thiệp (Curtain Unveil) */
+.envelope-wrapper.open .heart-2,
+.envelope-wrapper.open .heart.a2 {
+  animation: heartFloat 5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1, sideSway 4s ease-in-out 2 alternate, heartScale 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1;
+  animation-fill-mode: forwards;
+  animation-delay: 1.4s;
+}
+
+.envelope-wrapper.open .heart-3,
+.envelope-wrapper.open .heart.a3 {
+  animation: heartFloat 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1, sideSway 2.5s ease-in-out 5 alternate, heartScale 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1;
+  animation-fill-mode: forwards;
+  animation-delay: 1.6s;
+}
+
+/* 7. Hiệu ứng Gợi Ý Mở Thiệp Pulse */
+@keyframes hintPulse {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.envelope-hint {
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+/* 8. Fade-in & Curtain Unveil */
 .overlay-envelope {
-  transition: opacity 0.8s 1.8s ease, visibility 0.8s 1.8s ease;
+  transition: opacity 0.8s 1.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s 1.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .overlay-envelope.hide-overlay {
@@ -195,3 +204,18 @@
   pointer-events: none;
 }
 
+/* 9. Floating Action Dock Entrance */
+@keyframes dockSlideUp {
+  from {
+    transform: translateX(-50%) translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.floating-bottom-dock {
+  animation: dockSlideUp 0.6s 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

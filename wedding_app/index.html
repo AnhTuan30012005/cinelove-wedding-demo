@@ -87,26 +87,28 @@
           <p class="envelope-letter-sub">Save The Date · 28.11.2026</p>
         </div>
 
-        <!-- Trái Tim Bay Khi Mở Thư -->
+        <!-- Trái Tim Bay Khi Mở Thư (CineLove a1, a2, a3) -->
         <div class="hearts-container">
-          <div class="heart heart-1"></div>
-          <div class="heart heart-2"></div>
-          <div class="heart heart-3"></div>
+          <div class="heart heart-1 a1"></div>
+          <div class="heart heart-2 a2"></div>
+          <div class="heart heart-3 a3"></div>
         </div>
       </div>
     </div>
     <div class="envelope-hint">
-      <span>✉️</span> Chạm vào con dấu sáp để mở thiệp
+      <span>- Chạm vào thiệp để mở -</span>
     </div>
   </div>
 
   <!-- ========================================================================
-       NÚT ĐĨA NHẠC NỔI (FLOATING MUSIC CONTROLLER)
+       NÚT ĐĨA NHẠC NỔI CHUẨN CINELOVE (FLOATING AUDIO TOGGLE)
        ======================================================================== -->
-  <div id="musicController" class="music-controller" title="Bật/Tắt nhạc nền">
-    <div class="sound-ripple"></div>
-    <div id="musicDisc" class="music-disc">
-      <div class="music-disc-center"></div>
+  <div id="audioControlWrapper" class="audio-control-wrapper" title="Bật/Tắt nhạc nền">
+    <div class="audio-toggle mrotate" id="audioToggle">
+      <img src="assets/images/audio-disc.png" alt="music icon" class="music-icon" />
+      <div class="icon-cancel" id="audioCancelSlash" style="display: none;">
+        <div class="icon-line"></div>
+      </div>
     </div>
   </div>
 
@@ -193,7 +195,7 @@
     </section>
 
     <!-- 4. Lịch Trình Hôn Lễ (Sự Kiện & Chỉ Đường) -->
-    <section>
+    <section id="eventsSection">
       <div class="section-header">
         <span class="section-label">Lịch Trình</span>
         <h2 class="section-title">Thời Gian & Địa Điểm</h2>
@@ -316,6 +318,118 @@
     </footer>
 
   </main>
+
+  <!-- ========================================================================
+       THANH CÔNG CỤ NỔI CHÂN TRANG CHUẨN CINELOVE (FLOATING BOTTOM DOCK)
+       ======================================================================== -->
+  <nav class="floating-bottom-dock" id="floatingBottomDock">
+    <button type="button" class="dock-item" onclick="openWishesModal()">
+      <span class="dock-item-icon">💬</span>
+      <span>Lời chúc</span>
+    </button>
+    <button type="button" class="dock-item highlight" onclick="openGiftModal()">
+      <span class="dock-item-icon">🎁</span>
+      <span>Mừng cưới</span>
+    </button>
+    <button type="button" class="dock-item" onclick="openShareModal()">
+      <span class="dock-item-icon">🔗</span>
+      <span>Chia sẻ</span>
+    </button>
+    <a href="#eventsSection" class="dock-item">
+      <span class="dock-item-icon">📍</span>
+      <span>Chỉ đường</span>
+    </a>
+    <button type="button" class="dock-item" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt cánh hoa bay">
+      <span class="dock-item-icon">🌸</span>
+      <span id="petalToggleLabel">Hoa bay</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       MODAL 1: SỔ LƯU BÚT LỜI CHÚC (WISHES BOTTOM SHEET)
+       ======================================================================== -->
+  <div id="wishesModal" class="cinelove-modal-overlay" onclick="closeWishesModal(event)">
+    <div class="cinelove-bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Sổ Lưu Bút Chúc Phúc</h3>
+        <button type="button" class="sheet-close-btn" onclick="closeWishesModal(event)">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <!-- Quick Blessing Tags -->
+        <p style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">Lời chúc nhanh:</p>
+        <div class="quick-tags-wrap">
+          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Trăm năm hạnh phúc, đầu bạc răng long! 💍')">Trăm năm hạnh phúc 💍</button>
+          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Chúc hai bạn sớm có quý tử, vạn sự cát tường! 👶')">Sớm có quý tử 👶</button>
+          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Hạnh phúc viên mãn, mãi mãi yêu thương nhau! ❤️')">Hạnh phúc viên mãn ❤️</button>
+          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Mừng ngày chung đôi, chúc tổ ấm luôn ngập tràn tiếng cười! 🥂')">Mừng chung đôi 🥂</button>
+        </div>
+
+        <!-- Form Gửi Lời Chúc -->
+        <form id="modalWishForm" style="margin-bottom: 20px;">
+          <input type="text" id="modalWishSender" class="form-input" style="margin-bottom: 8px; font-size: 0.85rem;" placeholder="Tên của bạn..." required>
+          <textarea id="modalWishContent" class="form-input" rows="2" style="margin-bottom: 8px; font-size: 0.85rem;" placeholder="Viết lời chúc yêu thương..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">
+            💌 Gửi Lời Chúc Ngay
+          </button>
+        </form>
+
+        <!-- Stream Lời Chúc Đã Gửi -->
+        <div id="wishesStreamContainer" class="wishes-stream-box">
+          <!-- Render động từ app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: HỘP MỪNG CƯỚI VIETQR ĐỘNG (GIFT DIALOG)
+       ======================================================================== -->
+  <div id="giftModal" class="cinelove-modal-overlay" onclick="closeGiftModal(event)">
+    <div class="cinelove-dialog-box" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <h3 class="sheet-title">Gửi Quà Mừng Cưới</h3>
+        <button type="button" class="sheet-close-btn" onclick="closeGiftModal(event)">&times;</button>
+      </div>
+      <div class="sheet-body" style="padding-top: 10px;">
+        <p style="font-size: 0.82rem; color: var(--text-secondary); text-align: center; margin-bottom: 14px;">
+          Sự hiện diện và chúc phúc của quý khách là niềm vinh hạnh lớn nhất của gia đình chúng tôi!
+        </p>
+        <div id="modalBankCardsContainer">
+          <!-- Render động các tài khoản ngân hàng từ WEDDING_CONFIG -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: CHIA SẺ THIỆP & MÃ QR (SHARE DIALOG)
+       ======================================================================== -->
+  <div id="shareModal" class="cinelove-modal-overlay" onclick="closeShareModal(event)">
+    <div class="cinelove-dialog-box" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <h3 class="sheet-title">Chia Sẻ Thiệp Mời</h3>
+        <button type="button" class="sheet-close-btn" onclick="closeShareModal(event)">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="share-qr-wrap">
+          <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Quét mã QR bằng Camera điện thoại hoặc Zalo để mở thiệp ngay:
+          </p>
+          <img id="shareQrImg" src="" alt="QR Code Thiệp Cưới" class="share-qr-img">
+          
+          <div class="copy-link-input-group">
+            <input type="text" id="shareLinkInput" class="copy-link-input" readonly>
+            <button type="button" class="copy-link-btn" onclick="copyShareLink()">Sao Chép</button>
+          </div>
+
+          <button type="button" class="btn btn-outline" style="width: 100%; margin-top: 12px; font-size: 0.85rem;" onclick="triggerNativeShare()">
+            📤 Chia Sẻ Qua Zalo / Facebook
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Gallery Modal (Module 1.5) -->
   <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">

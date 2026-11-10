@@ -792,6 +792,38 @@ const WEDDING_CONFIG = {
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2600);
     }
+
+    // Tự động nhận diện template và guest name từ URL (?template=C44&guest=...)
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const tpl = params.get("template");
+      const guest = params.get("guest") || params.get("to");
+
+      const tplMap = {
+        "C44": "classic-ivory",
+        "C61": "classic-ivory",
+        "C39": "classic-ivory",
+        "C47": "vintage-rustic",
+        "C42": "classic-ivory",
+        "C2": "vintage-rustic",
+        "C38": "classic-ivory",
+        "C46": "classic-ivory",
+        "C1": "modern-navy",
+        "C36": "classic-ivory"
+      };
+
+      if (tpl && tplMap[tpl.toUpperCase()]) {
+        selectTheme(tplMap[tpl.toUpperCase()]);
+        toast(`Đã áp dụng mẫu thiệp ${tpl.toUpperCase()}`);
+      }
+
+      if (guest) {
+        const iframe = document.getElementById("previewIframe");
+        if (iframe) {
+          iframe.src = `index.html?theme=${currentTheme}&guest=${encodeURIComponent(guest)}`;
+        }
+      }
+    });
   </script>
 </body>
 </html>

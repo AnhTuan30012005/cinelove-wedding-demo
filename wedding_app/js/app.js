@@ -256,9 +256,230 @@ function navigateLightbox(dir, e) {
 // Bắt phím ESC và Mũi tên bàn phím cho Lightbox
 document.addEventListener("keydown", (e) => {
   const modal = document.getElementById("lightboxModal");
-  if (!modal || !modal.classList.contains("active")) return;
+  if (modal && modal.classList.contains("active")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") navigateLightbox(-1);
+    if (e.key === "ArrowRight") navigateLightbox(1);
+    return;
+  }
 
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") navigateLightbox(-1);
-  if (e.key === "ArrowRight") navigateLightbox(1);
+  if (e.key === "Escape") {
+    closeWishesModal();
+    closeGiftModal();
+    closeShareModal();
+  }
 });
+
+/* ==========================================================================
+   MODULE CINELOVE: FLOATING BOTTOM DOCK & INTERACTIVE MODALS
+   ========================================================================== */
+
+// 1. Quản lý Cánh hoa rơi (Falling Petals Ambient)
+function togglePetals() {
+  if (window.petalsManager) {
+    const isRunning = window.petalsManager.toggle();
+    const label = document.getElementById("petalToggleLabel");
+    if (label) {
+      label.innerText = isRunning ? "Hoa bay" : "Tắt hoa";
+    }
+    if (typeof showToast === "function") {
+      showToast(isRunning ? "🌸 Đã bật hiệu ứng cánh hoa bay" : "Đã tạm dừng cánh hoa");
+    }
+  }
+}
+
+// 2. Modal Lời Chúc (Wishes Wall)
+const INITIAL_WISHES = [
+  { sender: "Anh Tuấn & Gia Đình", time: "Vừa xong", message: "Chúc hai em trăm năm hạnh phúc, đầu bạc răng long, mãi giữ được nụ cười rạng rỡ này nhé!" },
+  { sender: "Thanh Hằng (Bạn Cấp 3)", time: "10 phút trước", message: "Nhìn hai bạn hạnh phúc quá! Chúc tổ ấm nhỏ luôn rộn rã tiếng cười và sớm có tin vui nha!" },
+  { sender: "Minh Quân & Nhóm Bạn Thân", time: "1 giờ trước", message: "Cuối cùng ngày này cũng tới! Chúc Trường Huy & Phương Thảo luôn gắn kết, cùng nhau vượt mọi thăng trầm!" }
+];
+
+function getStoredWishes() {
+  try {
+    const raw = localStorage.getItem("cinelove_wishes");
+    return raw ? JSON.parse(raw) : INITIAL_WISHES;
+  } catch (_) {
+    return INITIAL_WISHES;
+  }
+}
+
+function openWishesModal() {
+  const modal = document.getElementById("wishesModal");
+  if (!modal) return;
+  renderWishesStream();
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeWishesModal(e) {
+  if (e) e.stopPropagation();
+  const modal = document.getElementById("wishesModal");
+  if (modal) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+}
+
+function renderWishesStream() {
+  const container = document.getElementById("wishesStreamContainer");
+  if (!container) return;
+
+  const wishes = getStoredWishes();
+  container.innerHTML = "";
+
+  wishes.forEach(w => {
+    const item = document.createElement("div");
+    item.className = "wish-item";
+    item.innerHTML = `
+      <div class="wish-header-line">
+        <span class="wish-sender-name">${w.sender}</span>
+        <span class="wish-time-tag">${w.time}</span>
+      </div>
+      <p class="wish-message-text">${w.message}</p>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function insertQuickWish(text) {
+  const input = document.getElementById("modalWishContent");
+  if (input) {
+    input.value = text;
+    input.focus();
+  }
+}
+
+// Lắng nghe gửi lời chúc từ modal
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("modalWishForm");
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const senderInput = document.getElementById("modalWishSender");
+    const contentInput = document.getElementById("modalWishContent");
+
+    const sender = senderInput.value.trim();
+    const message = contentInput.value.trim();
+
+    if (!sender || !message) return;
+
+    const wishes = getStoredWishes();
+    wishes.unshift({
+      sender: sender,
+      time: "Vừa xong",
+      message: message
+    });
+
+    localStorage.setItem("cinelove_wishes", JSON.stringify(wishes));
+    renderWishesStream();
+
+    contentInput.value = "";
+    if (typeof showToast === "function") {
+      showToast("💌 Đã gửi lời chúc phúc thành công!");
+    }
+  });
+});
+
+// 3. Modal Mừng Cưới (VietQR Dialog)
+function openGiftModal() {
+  const modal = document.getElementById("giftModal");
+  if (!modal) return;
+
+  const container = document.getElementById("modalBankCardsContainer");
+  if (container && (!container.children || container.children.length === 0)) {
+    container.innerHTML = "";
+    WEDDING_CONFIG.bankAccounts.forEach(acc => {
+      const qrUrl = `https://img.vietqr.io/image/${acc.bankBin}-${acc.accountNumber}-compact2.png?amount=0&addInfo=Mung%20cuoi%20${encodeURIComponent(WEDDING_CONFIG.groom.name + " " + WEDDING_CONFIG.bride.name)}&accountName=${encodeURIComponent(acc.name)}`;
+      const card = document.createElement("div");
+      card.className = "bank-card";
+      card.style.marginBottom = "14px";
+      card.innerHTML = `
+        <span class="bank-owner-badge">Mừng cưới ${acc.owner}</span>
+        <img src="${qrUrl}" alt="VietQR ${acc.bankName}" class="bank-qr-img" loading="lazy" />
+        <div class="bank-info-row">
+          <strong>Ngân hàng:</strong> <span>${acc.bankName}</span>
+        </div>
+        <div class="bank-info-row">
+          <strong>Chủ TK:</strong> <span>${acc.name}</span>
+        </div>
+        <div class="bank-info-row">
+          <strong>Số TK:</strong> <span>${acc.accountNumber}</span>
+          <button type="button" class="copy-btn" onclick="copyAccountNumber('${acc.accountNumber}', '${acc.bankName}')">Sao chép</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGiftModal(e) {
+  if (e) e.stopPropagation();
+  const modal = document.getElementById("giftModal");
+  if (modal) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+}
+
+// 4. Modal Chia Sẻ & Mã QR Link (Share Dialog)
+function openShareModal() {
+  const modal = document.getElementById("shareModal");
+  if (!modal) return;
+
+  const currentUrl = window.location.href;
+  const qrImg = document.getElementById("shareQrImg");
+  const linkInput = document.getElementById("shareLinkInput");
+
+  if (linkInput) linkInput.value = currentUrl;
+  if (qrImg) {
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}`;
+  }
+
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeShareModal(e) {
+  if (e) e.stopPropagation();
+  const modal = document.getElementById("shareModal");
+  if (modal) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+}
+
+function copyShareLink() {
+  const currentUrl = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentUrl).then(() => {
+      if (typeof showToast === "function") showToast("📋 Đã sao chép liên kết thiệp cưới!");
+    }).catch(() => {
+      if (typeof showToast === "function") showToast(currentUrl);
+    });
+  } else {
+    const input = document.getElementById("shareLinkInput");
+    if (input) {
+      input.select();
+      document.execCommand("copy");
+      if (typeof showToast === "function") showToast("📋 Đã sao chép liên kết thiệp cưới!");
+    }
+  }
+}
+
+function triggerNativeShare() {
+  if (navigator.share) {
+    navigator.share({
+      title: `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} - Thiệp Cưới Online`,
+      text: "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi!",
+      url: window.location.href
+    }).catch((err) => console.log("User cancelled share:", err));
+  } else {
+    copyShareLink();
+  }
+}
+
