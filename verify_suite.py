@@ -17,6 +17,8 @@ def run_tests():
         'led.html',
         'love_story.html',
         'compress.html',
+        'tv_backdrop.html',
+        'crush.html',
         'manifest.json',
         'sw.js',
         'config.js',
@@ -78,6 +80,8 @@ def run_tests():
         'led.html',
         'love_story.html',
         'compress.html',
+        'tv_backdrop.html',
+        'crush.html',
         'manifest.json',
         'sw.js',
         'config.js'

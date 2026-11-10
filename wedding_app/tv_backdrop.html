@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phông Nền Smart TV Lễ Dạm Ngõ & Ăn Hỏi | CineLove TV Backdrop</title>
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #dfb76c;
+      --gold-light: #fef1d6;
+      --gold-glow: rgba(223, 183, 108, 0.45);
+      --red-royal: #8a1324;
+      --red-dark: #4a0610;
+      --bg-dark: #120406;
+      --border-gold: #c5a059;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-family: 'CineLove SN Pro', 'Montserrat', sans-serif;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Background Gradient Hoàng Gia & Hiệu Ứng Ánh Sáng */
+    .tv-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #9e1b2f 0%, #4f0914 50%, #150205 100%);
+      z-index: 1;
+    }
+
+    /* Hoa văn viền cung đình truyền thống */
+    .tv-border-frame {
+      position: absolute;
+      inset: 32px;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: 0 0 35px var(--gold-glow), inset 0 0 35px var(--gold-glow);
+    }
+
+    .tv-border-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(223, 183, 108, 0.4);
+      border-radius: 12px;
+    }
+
+    /* Góc trang trí hoa văn */
+    .corner-decor {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 3px solid var(--gold);
+      z-index: 3;
+    }
+
+    .corner-tl { top: 24px; left: 24px; border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+    .corner-tr { top: 24px; right: 24px; border-left: none; border-bottom: none; border-top-right-radius: 12px; }
+    .corner-bl { bottom: 24px; left: 24px; border-right: none; border-top: none; border-bottom-left-radius: 12px; }
+    .corner-br { bottom: 24px; right: 24px; border-left: none; border-top: none; border-bottom-right-radius: 12px; }
+
+    /* Nội dung trung tâm TV */
+    .tv-stage-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 1400px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: floatBreath 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBreath {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.02); }
+    }
+
+    /* Biểu tượng chữ Hỷ Song Hỷ 囍 mạ vàng lấp lánh */
+    .song-hy-badge {
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(223, 183, 108, 0.8), 0 4px 10px rgba(0, 0, 0, 0.5);
+      animation: hyGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes hyGlow {
+      from { text-shadow: 0 0 20px rgba(223, 183, 108, 0.5); }
+      to { text-shadow: 0 0 45px rgba(223, 183, 108, 0.95), 0 0 15px #fff; }
+    }
+
+    /* Tiêu đề nghi lễ: LỄ DẠM NGÕ / LỄ ĐÍNH HÔN */
+    .ceremony-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      letter-spacing: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.6);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .ceremony-title::before,
+    .ceremony-title::after {
+      content: '';
+      height: 2px;
+      width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .ceremony-title::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    /* Tên Cô Dâu & Chú Rể */
+    .tv-couple-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.05;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .tv-couple-names span {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+      font-size: 5.4rem;
+    }
+
+    /* Ngày tháng âm - dương lịch */
+    .tv-date-banner {
+      background: rgba(20, 2, 5, 0.65);
+      border: 1px solid rgba(223, 183, 108, 0.4);
+      border-radius: 40px;
+      padding: 12px 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .tv-date-text {
+      font-size: 1.45rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .tv-date-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* Menu điều khiển góc màn hình TV */
+    .tv-controls {
+      position: absolute;
+      bottom: 44px;
+      right: 50px;
+      z-index: 50;
+      display: flex;
+      gap: 12px;
+    }
+
+    .tv-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .tv-btn:hover {
+      background: rgba(223, 183, 108, 0.3);
+      border-color: var(--gold);
+    }
+
+    /* Switcher chọn nghi lễ */
+    .ceremony-switcher {
+      position: absolute;
+      top: 44px;
+      left: 50px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 10px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .switch-btn {
+      background: transparent;
+      border: none;
+      color: #ccc;
+      padding: 6px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .switch-btn.active {
+      background: var(--gold);
+      color: #120406;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TV Background -->
+  <div class="tv-bg"></div>
+
+  <!-- Traditional Golden Frame -->
+  <div class="tv-border-frame"></div>
+  <div class="corner-decor corner-tl"></div>
+  <div class="corner-decor corner-tr"></div>
+  <div class="corner-decor corner-bl"></div>
+  <div class="corner-decor corner-br"></div>
+
+  <!-- Switcher Chọn Nghi Lễ -->
+  <div class="ceremony-switcher">
+    <button type="button" class="switch-btn active" onclick="setCeremony('LỄ DẠM NGÕ')">Lễ Dạm Ngõ</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ ĐÍNH HÔN')">Lễ Đính Hôn (Ăn Hỏi)</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ VU QUY')">Lễ Vu Quy</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ TÂN HÔN')">Lễ Tân Hôn</button>
+  </div>
+
+  <!-- TV Stage Center -->
+  <div class="tv-stage-content">
+    
+    <!-- Chữ Song Hỷ 囍 -->
+    <div class="song-hy-badge">囍</div>
+
+    <!-- Tên Nghi Lễ -->
+    <h2 class="ceremony-title" id="ceremonyDisplay">LỄ DẠM NGÕ</h2>
+
+    <!-- Tên Cặp Đôi -->
+    <h1 class="tv-couple-names" id="coupleNamesDisplay">
+      Trường Huy <span>&</span> Phương Thảo
+    </h1>
+
+    <!-- Banner Ngày Dương & Âm Lịch -->
+    <div class="tv-date-banner">
+      <div class="tv-date-text" id="solarDateText">28 · 11 · 2026</div>
+      <div class="tv-date-divider"></div>
+      <div class="tv-date-text" id="lunarDateText">Ngày 20 Tháng 10 Năm Bính Ngọ (Âm Lịch)</div>
+    </div>
+
+  </div>
+
+  <!-- Nút Điều Khiển TV -->
+  <div class="tv-controls">
+    <button type="button" class="tv-btn" onclick="toggleFullScreen()">
+      ⛶ Toàn Màn Hình TV (F11)
+    </button>
+    <a href="index.html" class="tv-btn" style="text-decoration: none;">
+      💌 Mở Thiệp Cưới
+    </a>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // 1. Đồng bộ dữ liệu tên và ngày từ config.js
+    if (typeof WEDDING_CONFIG !== "undefined") {
+      document.getElementById("coupleNamesDisplay").innerHTML = 
+        `${WEDDING_CONFIG.groom.name} <span>&</span> ${WEDDING_CONFIG.bride.name}`;
+      
+      const s = WEDDING_CONFIG.eventDate.solar;
+      if (s) {
+        const parts = s.split("T")[0].split("-");
+        document.getElementById("solarDateText").innerText = `${parts[2]} · ${parts[1]} · ${parts[0]}`;
+      }
+      
+      if (WEDDING_CONFIG.eventDate.lunarDisplay) {
+        document.getElementById("lunarDateText").innerText = WEDDING_CONFIG.eventDate.lunarDisplay;
+      }
+    }
+
+    // 2. Chuyển đổi nghi lễ (Lễ Dạm Ngõ / Đính Hôn / Vu Quy / Tân Hôn)
+    function setCeremony(title) {
+      document.getElementById("ceremonyDisplay").innerText = title;
+      document.querySelectorAll(".switch-btn").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    // 3. Toàn màn hình TV (F11)
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
