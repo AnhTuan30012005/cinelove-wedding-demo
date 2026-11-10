@@ -24,6 +24,7 @@ def phase_1_check_files():
         'crush.html',
         'birthday.html',
         'apology.html',
+        'dreams.html',
         '_headers',
         '_redirects',
         'manifest.json',
@@ -97,6 +98,7 @@ def phase_2_check_http():
         'crush.html',
         'birthday.html',
         'apology.html',
+        'dreams.html',
         'manifest.json',
         'sw.js',
         'config.js'
@@ -123,7 +125,7 @@ def phase_2_check_http():
 
 def phase_3_check_lightpanda():
     print("\n[PHASE 3] KIỂM TRA TRÌNH BIÊN DỊCH BROWSER (LIGHTPANDA):")
-    pages_to_check = ['portal.html', 'templates.html', 'index.html', 'dashboard.html', 'editor.html', 'birthday.html', 'apology.html']
+    pages_to_check = ['portal.html', 'templates.html', 'index.html', 'dashboard.html', 'editor.html', 'birthday.html', 'apology.html', 'dreams.html']
     
     failed = []
     for pg in pages_to_check:

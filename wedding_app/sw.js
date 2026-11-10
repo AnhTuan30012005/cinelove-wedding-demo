@@ -3,7 +3,7 @@
  * Hỗ trợ khách mời mở thiệp ngay cả khi ở trong sảnh tiệc tầng hầm không có sóng 4G/WiFi
  */
 
-const CACHE_NAME = "cinelove-wedding-v1";
+const CACHE_NAME = "cinelove-wedding-v2";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -15,6 +15,11 @@ const ASSETS_TO_CACHE = [
   "./led.html",
   "./love_story.html",
   "./compress.html",
+  "./tv_backdrop.html",
+  "./crush.html",
+  "./birthday.html",
+  "./apology.html",
+  "./dreams.html",
   "./config.js",
   "./manifest.json",
   "./css/style.css",
@@ -36,28 +41,29 @@ const ASSETS_TO_CACHE = [
   "./js/audio.js",
   "./js/envelope.js",
   "./js/countdown.js",
-  "./js/rsvp.js"
+  "./js/rsvp.js",
+  "./js/confetti.js"
 ];
 
-// Cài đặt Service Worker & Caching toàn bộ assets
+// Cài đặt Service Worker và lưu bộ nhớ đệm Cache
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log("[PWA] Đang lưu trữ offline toàn bộ tài nguyên thiệp cưới...");
+      console.log("[PWA] Đang lưu trữ toàn bộ tài nguyên ngoại tuyến...");
       return cache.addAll(ASSETS_TO_CACHE);
     }).then(() => self.skipWaiting())
   );
 });
 
-// Kích hoạt & Dọn dẹp cache cũ
+// Xóa bỏ các phiên bản Cache cũ khi nâng cấp
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            console.log("[PWA] Dọn dẹp cache cũ:", key);
-            return caches.delete(key);
+        keys.map((k) => {
+          if (k !== CACHE_NAME) {
+            console.log("[PWA] Đang dọn dẹp bộ nhớ đệm phiên bản cũ:", k);
+            return caches.delete(k);
           }
         })
       );
@@ -65,24 +71,27 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Chiến lược Cache-First với Network Fallback
+// Chiến lược Cache-First: Ưu tiên nạp từ Cache để tải siêu tốc, nếu không có mới gọi mạng
 self.addEventListener("fetch", (e) => {
+  // Chỉ can thiệp các request GET http/https
+  if (e.request.method !== "GET" || !e.request.url.startsWith("http")) return;
+
   e.respondWith(
     caches.match(e.request).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
       }
       return fetch(e.request).then((networkResponse) => {
-        // Cache lại các request mới nếu là GET request hợp lệ
-        if (e.request.method === "GET" && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
+        // Tự động lưu bản sao mới vào cache nếu hợp lệ
+        if (networkResponse && networkResponse.status === 200) {
+          const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
-            cache.put(e.request, responseClone);
+            cache.put(e.request, clone);
           });
         }
         return networkResponse;
       }).catch(() => {
-        // Fallback về trang chủ nếu mất mạng hoàn toàn
+        // Fallback khi offline hoàn toàn và không có trong cache
         if (e.request.destination === "document") {
           return caches.match("./index.html");
         }
@@ -90,4 +99,3 @@ self.addEventListener("fetch", (e) => {
     })
   );
 });
-

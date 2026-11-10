@@ -31,6 +31,7 @@
     { "source": "/thiet-ke", "destination": "/wedding_app/editor.html" },
     { "source": "/sinh-nhat", "destination": "/wedding_app/birthday.html" },
     { "source": "/xin-loi", "destination": "/wedding_app/apology.html" },
+    { "source": "/uoc-nguyen", "destination": "/wedding_app/dreams.html" },
     { "source": "/led", "destination": "/wedding_app/led.html" }
   ]
 }
