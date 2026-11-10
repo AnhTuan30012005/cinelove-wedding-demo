@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Màn Hình LED Sân Khấu Tiệc Cưới | CineLove Live LED</title>
+  <title>Màn Hình LED Sân Khấu Tiệc Cưới | CineLove Live LED 4K</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,9 +11,11 @@
     :root {
       --gold: #dfb76c;
       --gold-light: #fbeed2;
+      --gold-dark: #b8860b;
       --primary: #941e32;
-      --bg-dark: #0a090a;
+      --bg-dark: #070709;
       --text-light: #f7f5f0;
+      --card-bg: rgba(18, 16, 18, 0.78);
     }
 
     * {
@@ -30,16 +32,28 @@
       height: 100vh;
       overflow: hidden;
       position: relative;
+      cursor: default;
     }
 
-    /* Background Slideshow với hiệu ứng Ken Burns phóng to nhẹ */
-    .led-bg-slideshow {
+    /* Ambient Motion Background Canvas */
+    #ambientLedCanvas {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Slideshow với hiệu ứng Ken Burns */
+    .led-bg-slideshow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
     }
 
     .slide-bg {
@@ -51,105 +65,185 @@
       background-size: cover;
       background-position: center;
       opacity: 0;
-      transition: opacity 2s ease-in-out;
+      transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1);
       transform: scale(1);
-      animation: kenBurns 16s ease-in-out infinite alternate;
     }
 
     .slide-bg.active {
       opacity: 0.38;
+      animation: kenBurns 14s infinite alternate ease-in-out;
     }
 
     @keyframes kenBurns {
-      from { transform: scale(1); }
-      to { transform: scale(1.08); }
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.08) translate(-1%, -1%); }
     }
 
-    /* Lớp màng gradient & lấp lánh hạt vàng */
     .led-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at center, rgba(148, 30, 50, 0.25) 0%, rgba(10, 9, 10, 0.85) 75%, #050505 100%);
-      z-index: 2;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7, 7, 9, 0.45) 0%, rgba(7, 7, 9, 0.92) 100%);
+      z-index: 3;
     }
 
-    /* Khung Bố Cục Sân Khấu (16:9 Widescreen) */
+    /* Khung Bố Cục Sân Khấu Hỗ Trợ Đa Tỷ Lệ (16:9, 4:3, 3 Màn Ghép) */
     .led-stage-container {
       position: relative;
       z-index: 10;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 1fr 420px;
-      padding: 50px 60px;
-      gap: 50px;
+      grid-template-columns: 1fr 440px;
+      padding: 44px 56px;
+      gap: 40px;
       align-items: center;
+      transition: all 0.4s ease;
     }
 
-    /* Cột Trái: Tiêu Đề Lễ Cưới & Tên Cô Dâu Chú Rể */
-    .main-stage-info {
+    /* Chế độ 4:3 */
+    body.mode-4-3 .led-stage-container {
+      max-width: 80vw;
+      margin: 0 auto;
+      grid-template-columns: 1fr 360px;
+    }
+
+    /* Chế độ 3 Màn Ghép (Triple Screen: 9:16 + 16:9 + 9:16) */
+    .triple-wing {
+      display: none;
+      height: 84%;
+      background: rgba(18, 16, 18, 0.75);
+      border: 1px solid rgba(223, 183, 108, 0.3);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    body.mode-triple .led-stage-container {
+      grid-template-columns: 240px 1fr 400px;
+      padding: 30px 40px;
+      gap: 24px;
+    }
+
+    body.mode-triple .triple-wing {
+      display: flex;
+    }
+
+    /* Left Side: Khung Trung Tâm Lễ Cưới */
+    .stage-main-info {
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .ceremony-sub {
-      font-size: 1.15rem;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 12px;
-      display: flex;
+    .ceremony-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
-    .ceremony-sub::before,
-    .ceremony-sub::after {
+    .ceremony-badge::before,
+    .ceremony-badge::after {
       content: '';
       height: 1px;
-      width: 50px;
+      width: 40px;
       background: var(--gold);
     }
 
     .couple-names-led {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 6rem;
+      font-size: 5.6rem;
       line-height: 1.05;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 4px 30px rgba(223, 183, 108, 0.4);
+      text-shadow: 0 4px 35px rgba(223, 183, 108, 0.45);
+      letter-spacing: -0.5px;
       margin-bottom: 20px;
     }
 
     .couple-names-led span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3.4rem;
       color: var(--gold);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 5rem;
-      margin: 0 10px;
+      font-weight: 300;
+      margin: 0 16px;
+      text-shadow: 0 0 20px rgba(223, 183, 108, 0.8);
     }
 
-    .wedding-date-led {
-      font-size: 1.35rem;
-      letter-spacing: 3px;
+    /* Khung Tên Phụ Mẫu Hai Bên (Chế Độ Làm Lễ) */
+    .parents-ceremony-box {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(223, 183, 108, 0.3);
+      border-radius: 18px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .parents-col h5 {
+      color: var(--gold);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .parents-col p {
+      font-size: 0.92rem;
+      color: #eae6df;
+      line-height: 1.5;
+    }
+
+    .date-lunar-banner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 1.15rem;
       color: var(--gold-light);
-      font-weight: 400;
     }
 
-    /* Live Stream Lời Chúc (Blessing Stream) */
-    .live-blessing-panel {
-      background: rgba(20, 18, 20, 0.75);
+    .date-box-solar {
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .date-box-lunar {
+      font-weight: 400;
+      color: #c4beaf;
+      font-style: italic;
+    }
+
+    /* Right Side: Dòng Lời Chúc Mừng & QR Check-in */
+    .stream-panel {
+      background: var(--card-bg);
       border: 1px solid rgba(223, 183, 108, 0.35);
       border-radius: 24px;
-      padding: 28px 24px;
-      backdrop-filter: blur(16px);
+      padding: 26px 22px;
+      backdrop-filter: blur(18px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      height: 84%;
+      height: 86%;
       display: flex;
       flex-direction: column;
     }
@@ -159,22 +253,17 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid rgba(223, 183, 108, 0.2);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .stream-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      color: var(--gold);
-      font-weight: 700;
+    .stream-title-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .live-indicator {
-      display: inline-block;
+    .live-dot {
       width: 10px;
       height: 10px;
       background: #e63946;
@@ -197,21 +286,19 @@
     .blessing-stream-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      animation: scrollBlessings 24s linear infinite;
+      gap: 12px;
+      position: absolute;
+      width: 100%;
+      bottom: 0;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes scrollBlessings {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
-
-    .stream-card {
+    .blessing-card-led {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(223, 183, 108, 0.18);
       border-radius: 14px;
-      padding: 14px 18px;
-      animation: fadeInCard 0.6s ease;
+      padding: 12px 14px;
+      animation: fadeInCard 0.4s ease-out;
     }
 
     @keyframes fadeInCard {
@@ -222,38 +309,38 @@
     .stream-author {
       font-weight: 700;
       color: var(--gold);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
     }
 
     .stream-text {
-      font-size: 0.88rem;
-      color: #e0ded8;
+      font-size: 0.86rem;
+      color: #ede9e1;
       line-height: 1.45;
     }
 
-    /* Mã QR To Ở Góc Để Khách Quét Gửi Lời Chúc */
     .stream-qr-footer {
       border-top: 1px solid rgba(223, 183, 108, 0.2);
-      padding-top: 16px;
-      margin-top: 16px;
+      padding-top: 14px;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
     .qr-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 8px;
+      width: 76px;
+      height: 76px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
       background: #fff;
-      padding: 4px;
+      padding: 3px;
     }
 
     .qr-desc {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #beb8ab;
       line-height: 1.4;
     }
@@ -261,33 +348,61 @@
     .qr-desc strong {
       color: #fff;
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-bottom: 2px;
     }
 
-    /* Nút Toàn Màn Hình (Fullscreen F11) */
-    .fullscreen-btn {
-      position: absolute;
-      bottom: 24px;
-      left: 60px;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-size: 0.82rem;
+    /* Floating Autohide Controller Dock */
+    .led-control-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(18, 16, 18, 0.9);
+      border: 1px solid rgba(223, 183, 108, 0.4);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .led-control-dock.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(30px);
+      pointer-events: none;
+    }
+
+    .dock-pill-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #eae6df;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s;
     }
 
-    .fullscreen-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+    .dock-pill-btn:hover, .dock-pill-btn.active {
+      border-color: var(--gold);
+      color: #fff;
+      background: rgba(223, 183, 108, 0.2);
     }
   </style>
 </head>
 <body>
+
+  <!-- Ambient Motion Canvas -->
+  <canvas id="ambientLedCanvas"></canvas>
 
   <!-- Background Slideshow -->
   <div class="led-bg-slideshow" id="bgSlideshow">
@@ -298,27 +413,55 @@
   <div class="led-overlay"></div>
 
   <!-- Stage Container -->
-  <div class="led-stage-container">
-    
-    <!-- Cột Trái: Tên & Thông Tin Sân Khấu -->
-    <div class="main-stage-info">
-      <div class="ceremony-sub">Lễ Thành Hôn</div>
-      <h1 class="couple-names-led" id="ledCoupleNames">
+  <main class="led-stage-container">
+
+    <!-- Cột Cánh Gà Trái (Chỉ hiện khi bật 3 Màn Ghép) -->
+    <div class="triple-wing" id="wingLeft">
+      <div style="font-size: 2.2rem; color: var(--gold); margin-bottom: 12px;">囍</div>
+      <h4 style="font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: #fff; margin-bottom: 8px;">Nhà Trai</h4>
+      <p style="font-size: 0.85rem; color: #beb8ab; line-height: 1.6;" id="wingGroomParents">
+        Ông: Nguyễn Văn Hùng<br>Bà: Trần Thị Mai
+      </p>
+      <div style="margin-top: 20px; font-size: 1.2rem; color: var(--gold);" id="wingGroomName">Trường Huy</div>
+    </div>
+
+    <!-- Khung Trung Tâm (Center Stage) -->
+    <div class="stage-main-info">
+      <div class="ceremony-badge" id="ceremonyBadge">Lễ Thành Hôn</div>
+      
+      <h1 class="couple-names-led" id="coupleNames">
         Trường Huy <span>&</span> Phương Thảo
       </h1>
-      <div class="wedding-date-led" id="ledWeddingDate">
-        Thứ Bảy, 28 Tháng 11, 2026 · White Palace
+
+      <!-- Bố Mẹ 2 Bên (Chế Độ Làm Lễ) -->
+      <div class="parents-ceremony-box" id="parentsBox">
+        <div class="parents-col">
+          <h5>Đại Diện Nhà Trai</h5>
+          <p>Ông: <strong id="ledGroomFather">Nguyễn Văn Hùng</strong></p>
+          <p>Bà: <strong id="ledGroomMother">Trần Thị Mai</strong></p>
+        </div>
+        <div class="parents-col">
+          <h5>Đại Diện Nhà Gái</h5>
+          <p>Ông: <strong id="ledBrideFather">Lê Minh Tuấn</strong></p>
+          <p>Bà: <strong id="ledBrideMother">Phạm Thu Hương</strong></p>
+        </div>
+      </div>
+
+      <div class="date-lunar-banner">
+        <div class="date-box-solar" id="solarDate">Thứ Bảy, 28 Tháng 11, 2026</div>
+        <div class="divider-dot"></div>
+        <div class="date-box-lunar" id="lunarDate">Tức ngày 20 tháng 10 năm Bính Ngọ</div>
       </div>
     </div>
 
-    <!-- Cột Phải: Live Stream Lời Chúc Mừng -->
-    <div class="live-blessing-panel">
+    <!-- Khung Phải: Dòng Lời Chúc Mừng & QR Code -->
+    <aside class="stream-panel">
       <div class="stream-header">
-        <div class="stream-title">
-          <span class="live-indicator"></span>
-          <span>Sổ Lời Chúc Phúc</span>
+        <div class="stream-title-wrap">
+          <div class="live-dot"></div>
+          <span style="font-weight: 700; font-size: 0.86rem; letter-spacing: 1px; text-transform: uppercase; color: #fff;">Chúc Phúc Trực Tiếp</span>
         </div>
-        <span style="font-size: 0.76rem; color: #aaa;">Cập nhật trực tiếp</span>
+        <span style="font-size: 0.74rem; color: #aaa;">Cập nhật live</span>
       </div>
 
       <div class="blessing-stream-box">
@@ -331,36 +474,133 @@
         <img id="qrInviteThumb" src="" alt="QR Code Mời" class="qr-thumb">
         <div class="qr-desc">
           <strong>Quét mã gửi lời chúc</strong>
-          Khách mời dùng camera điện thoại quét để gửi lời chúc lên màn hình LED!
+          Dùng camera điện thoại hoặc Zalo quét mã để đẩy lời chúc lên màn hình LED!
         </div>
       </div>
-    </div>
+    </aside>
 
-  </div>
+  </main>
 
-  <!-- Nút Bật Chế Độ Toàn Màn Hình -->
-  <button type="button" class="fullscreen-btn" onclick="toggleFullScreen()">
-    ⛶ Toàn Màn Hình (F11)
-  </button>
+  <!-- Floating Auto-Hide Controller Dock -->
+  <nav class="led-control-dock" id="ledControlDock">
+    <button type="button" class="dock-pill-btn active" onclick="setCeremonyPhase('welcome', this)">
+      🎉 Đón Khách
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="setCeremonyPhase('ceremony', this)">
+      💍 Làm Lễ
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="setCeremonyPhase('party', this)">
+      🥂 Khai Tiệc
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="toggleAspectRatio(this)">
+      📐 Tỷ lệ: 16:9
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="toggleFullScreen()">
+      ⛶ Toàn Màn Hình
+    </button>
+    <a href="portal.html" class="dock-pill-btn" style="text-decoration: none;">
+      🏠 Thoát
+    </a>
+  </nav>
 
   <script src="config.js"></script>
   <script>
-    // 1. Cập nhật thông tin cặp đôi từ config.js
-    if (typeof WEDDING_CONFIG !== "undefined") {
-      document.getElementById("ledCoupleNames").innerHTML = 
-        `${WEDDING_CONFIG.groom.name} <span>&</span> ${WEDDING_CONFIG.bride.name}`;
-      
-      const venue = (WEDDING_CONFIG.events && WEDDING_CONFIG.events[1]) ? WEDDING_CONFIG.events[1].venue : "Trung Tâm Tiệc Cưới";
-      document.getElementById("ledWeddingDate").innerText = 
-        `${WEDDING_CONFIG.eventDate.solarDisplay} · ${venue}`;
+    // 1. Nạp Cấu Hình Dữ Liệu
+    document.addEventListener("DOMContentLoaded", () => {
+      initLedData();
+      initBlessingStream();
+      initAmbientParticles();
+      initAutoHideDock();
+    });
 
-      // Tạo QR code trỏ về trang thiệp cưới index.html để khách quét
+    function initLedData() {
+      if (typeof WEDDING_CONFIG === "undefined") return;
+
+      document.getElementById("coupleNames").innerHTML = 
+        `${WEDDING_CONFIG.groom.name} <span>&</span> ${WEDDING_CONFIG.bride.name}`;
+      document.getElementById("solarDate").innerText = WEDDING_CONFIG.eventDate.solarFull;
+      document.getElementById("lunarDate").innerText = WEDDING_CONFIG.eventDate.lunar;
+
+      document.getElementById("ledGroomFather").innerText = WEDDING_CONFIG.groom.father;
+      document.getElementById("ledGroomMother").innerText = WEDDING_CONFIG.groom.mother;
+      document.getElementById("ledBrideFather").innerText = WEDDING_CONFIG.bride.father;
+      document.getElementById("ledBrideMother").innerText = WEDDING_CONFIG.bride.mother;
+
+      const wingParents = document.getElementById("wingGroomParents");
+      if (wingParents) {
+        wingParents.innerHTML = `Ông: ${WEDDING_CONFIG.groom.father}<br>Bà: ${WEDDING_CONFIG.groom.mother}`;
+      }
+      const wingName = document.getElementById("wingGroomName");
+      if (wingName) wingName.innerText = WEDDING_CONFIG.groom.name;
+
+      // QR Code trỏ về index.html
       const currentUrl = window.location.origin + window.location.pathname.replace("led.html", "index.html");
       document.getElementById("qrInviteThumb").src = 
         `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
     }
 
-    // 2. Chuyển ảnh nền Slideshow tự động mỗi 6 giây
+    // 2. Chuyển Phase Buổi Lễ
+    function setCeremonyPhase(phase, btn) {
+      document.querySelectorAll(".led-control-dock .dock-pill-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const badge = document.getElementById("ceremonyBadge");
+      const parentsBox = document.getElementById("parentsBox");
+
+      if (phase === "welcome") {
+        badge.innerText = "Chào Mừng Quý Khách";
+        parentsBox.style.display = "none";
+      } else if (phase === "ceremony") {
+        badge.innerText = "Lễ Thành Hôn Trang Trọng";
+        parentsBox.style.display = "grid";
+      } else if (phase === "party") {
+        badge.innerText = "Khai Tiệc Mừng Hạnh Phúc";
+        parentsBox.style.display = "none";
+      }
+    }
+
+    // 3. Chuyển Đổi Tỷ Lệ Màn Hình (16:9 -> 4:3 -> 3 Màn Ghép)
+    let currentAspect = "16:9";
+    function toggleAspectRatio(btn) {
+      const body = document.body;
+      if (currentAspect === "16:9") {
+        currentAspect = "4:3";
+        body.className = "mode-4-3";
+        btn.innerText = "📐 Tỷ lệ: 4:3";
+      } else if (currentAspect === "4:3") {
+        currentAspect = "triple";
+        body.className = "mode-triple";
+        btn.innerText = "📐 Ghép: 3 Màn";
+      } else {
+        currentAspect = "16:9";
+        body.className = "";
+        btn.innerText = "📐 Tỷ lệ: 16:9";
+      }
+    }
+
+    // 4. Toàn Màn Hình
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // 5. Tự Giấu Bảng Điều Khiển Khi Chuột Không Di Chuyển
+    let dockTimeout;
+    function initAutoHideDock() {
+      const dock = document.getElementById("ledControlDock");
+      window.addEventListener("mousemove", () => {
+        dock.classList.remove("hidden");
+        clearTimeout(dockTimeout);
+        dockTimeout = setTimeout(() => {
+          dock.classList.add("hidden");
+        }, 3200);
+      });
+    }
+
+    // 6. Slideshow Ken Burns
     let currentSlide = 0;
     const slides = document.querySelectorAll(".slide-bg");
     if (slides.length > 1) {
@@ -371,25 +611,29 @@
       }, 7000);
     }
 
-    // 3. Render danh sách lời chúc & tự động cuộn
-    function renderStreamBlessings() {
+    // 7. Dòng Lời Chúc Live Stream
+    const INITIAL_BLESSINGS = [
+      { name: "Gia đình Bác Thành", content: "Chúc hai cháu trăm năm hạnh phúc, gia đạo hưng long, sớm sinh quý tử!" },
+      { name: "Nhóm Bạn Đại Học K58", content: "Mừng ngày chung đôi của Huy và Thảo! Mãi giữ nụ cười hạnh phúc này nhé hai bạn!" },
+      { name: "Chị Minh Thư & Đồng Nghiệp", content: "Cặp đôi trời sinh! Chúc tổ ấm nhỏ luôn tràn ngập tiếng cười và tài lộc!" }
+    ];
+
+    function initBlessingStream() {
+      renderBlessings(INITIAL_BLESSINGS);
+    }
+
+    function renderBlessings(list) {
       const container = document.getElementById("blessingStreamList");
-      if (!container) return;
-
-      const custom = JSON.parse(localStorage.getItem("wedding_blessings") || "[]");
-      const defaultList = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.initialBlessings) ? WEDDING_CONFIG.initialBlessings : [];
-      const allBlessings = [...custom, ...defaultList, ...custom, ...defaultList]; // Nhân đôi để cuộn vô tận
-
       container.innerHTML = "";
-      allBlessings.forEach(item => {
+      list.slice(-4).forEach(item => {
         const card = document.createElement("div");
-        card.className = "stream-card";
+        card.className = "blessing-card-led";
         card.innerHTML = `
           <div class="stream-author">
-            <span>${escapeHtml(item.sender)}</span>
-            <span style="font-size: 0.74rem; font-weight: 400; color: #aaa;">${escapeHtml(item.time || 'Vừa xong')}</span>
+            <span>${escapeHtml(item.name || item.sender)}</span>
+            <span style="font-size: 0.72rem; color: #ff9f1c;">❤️ Yêu thương</span>
           </div>
-          <p class="stream-text">"${escapeHtml(item.content)}"</p>
+          <p class="stream-text">"${escapeHtml(item.content || item.message)}"</p>
         `;
         container.appendChild(card);
       });
@@ -400,26 +644,63 @@
       return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
     }
 
-    // 4. Lắng nghe cập nhật localStorage khi có khách gửi lời chúc mới
+    // Lắng nghe lời chúc mới từ localStorage
     window.addEventListener("storage", (e) => {
-      if (e.key === "wedding_blessings") {
-        renderStreamBlessings();
+      if (e.key === "cinelove_wishes" || e.key === "wedding_blessings") {
+        try {
+          const updated = JSON.parse(e.newValue);
+          if (Array.isArray(updated) && updated.length > 0) {
+            renderBlessings(updated);
+          }
+        } catch (_) {}
       }
     });
 
-    // 5. Bật tắt Fullscreen
-    function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(err => console.log(err));
-      } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      }
-    }
+    // 8. Ambient Gold Dust Canvas Particles
+    function initAmbientParticles() {
+      const canvas = document.getElementById("ambientLedCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
 
-    window.addEventListener("DOMContentLoaded", renderStreamBlessings);
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.8,
+          alpha: Math.random() * 0.6 + 0.2,
+          speedY: Math.random() * 0.4 + 0.2,
+          speedX: (Math.random() - 0.5) * 0.3
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.y -= p.speedY;
+          p.x += p.speedX;
+          if (p.y < 0) {
+            p.y = h + 10;
+            p.x = Math.random() * w;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(223, 183, 108, ${p.alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "#dfb76c";
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
   </script>
 </body>
 </html>
-
