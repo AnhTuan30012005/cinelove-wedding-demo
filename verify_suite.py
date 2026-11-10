@@ -38,6 +38,7 @@ def run_tests():
         'assets/images/groom-bride.jpg',
         'assets/music/wedding-song.mp3',
         'js/app.js',
+        'js/confetti.js',
         'js/audio.js',
         'js/envelope.js',
         'js/countdown.js',
@@ -125,3 +126,4 @@ def run_tests():
 
 if __name__ == '__main__':
     run_tests()
+

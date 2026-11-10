@@ -108,6 +108,9 @@ function renderWeddingData() {
 
   // Render Album Ảnh Cưới (Module 1.5)
   renderGallery();
+
+  // Render Dải Ảnh Cuộn Phim 35mm (CineLove C44 Signature)
+  renderFilmstrip();
 }
 
 /**
@@ -191,6 +194,26 @@ function renderGallery() {
     item.innerHTML = `<img src="${src}" alt="Ảnh cưới ${idx + 1}" loading="lazy" />`;
     item.addEventListener("click", () => openLightbox(idx));
     container.appendChild(item);
+  });
+}
+
+function renderFilmstrip() {
+  const track = document.getElementById("filmstripTrack");
+  if (!track || !WEDDING_CONFIG.gallery) return;
+
+  track.innerHTML = "";
+  // Nhân 3 lần danh sách ảnh để cuộn vô tận mượt mà
+  const loopPhotos = [...WEDDING_CONFIG.gallery, ...WEDDING_CONFIG.gallery, ...WEDDING_CONFIG.gallery];
+
+  loopPhotos.forEach((src, idx) => {
+    const frame = document.createElement("div");
+    frame.className = "film-frame";
+    frame.innerHTML = `
+      <img src="${src}" alt="Ảnh cuộn phim ${idx + 1}" loading="lazy" />
+      <span class="film-label">▲ ${20 + (idx % 12)} KODAK 400</span>
+    `;
+    frame.addEventListener("click", () => openLightbox(idx % WEDDING_CONFIG.gallery.length));
+    track.appendChild(frame);
   });
 }
 

@@ -951,6 +951,77 @@ body {
 }
 
 /* ==========================================================================
+   35MM ANALOG FILMSTRIP (CineLove C44 Signature Reel)
+   ========================================================================== */
+.filmstrip-section {
+  margin: 30px 0 40px;
+  overflow: hidden;
+  background: #181716;
+  padding: 14px 0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.filmstrip-sprockets {
+  height: 12px;
+  background-image: radial-gradient(circle, #333 40%, transparent 45%);
+  background-size: 18px 12px;
+  background-repeat: repeat-x;
+  opacity: 0.65;
+}
+
+.filmstrip-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: filmScroll 26s linear infinite;
+  padding: 10px 0;
+}
+
+.filmstrip-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes filmScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.film-frame {
+  position: relative;
+  width: 135px;
+  height: 195px;
+  background: #222;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.film-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.1);
+  transition: transform 0.3s ease;
+}
+
+.film-frame:hover img {
+  transform: scale(1.06);
+}
+
+.film-label {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  font-size: 0.55rem;
+  font-family: monospace;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
    PRINT STYLES (@media print) - IN THIỆP GIẤY HOẶC XUẤT FILE PDF
    ========================================================================== */
 @media print {

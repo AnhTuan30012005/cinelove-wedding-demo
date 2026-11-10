@@ -25,9 +25,12 @@ function initEnvelope(audioInstance) {
       audioInstance.play();
     }
 
-    // 3. Hiệu ứng bóc dấu sáp (wax seal pop & fade)
+    // 3. Hiệu ứng bóc dấu sáp & bắn pháo hoa giấy vàng (Confetti & Petals Burst)
     if (waxSeal) {
       waxSeal.style.animation = "sealBreak 0.6s forwards";
+    }
+    if (typeof launchWeddingConfetti === "function") {
+      setTimeout(launchWeddingConfetti, 150);
     }
 
     // 4. Chuyển trạng thái phong bì sang "open" (lật nắp 180 độ, nhấc lá thư lên)
