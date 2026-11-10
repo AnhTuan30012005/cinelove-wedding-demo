@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "public": true,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/wedding_app/portal.html" },
+    { "source": "/thiep-cuoi", "destination": "/wedding_app/index.html" },
+    { "source": "/mau-thiep", "destination": "/wedding_app/templates.html" },
+    { "source": "/quan-tri", "destination": "/wedding_app/dashboard.html" },
+    { "source": "/thiet-ke", "destination": "/wedding_app/editor.html" },
+    { "source": "/sinh-nhat", "destination": "/wedding_app/birthday.html" },
+    { "source": "/xin-loi", "destination": "/wedding_app/apology.html" },
+    { "source": "/led", "destination": "/wedding_app/led.html" }
+  ]
+}
+

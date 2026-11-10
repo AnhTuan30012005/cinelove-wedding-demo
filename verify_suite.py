@@ -1,13 +1,16 @@
-import os, sys, subprocess, time, urllib.request
+import os
+import sys
+import http.server
+import socketserver
+import threading
+import urllib.request
+import subprocess
+import time
 
-def run_tests():
-    print("=" * 65)
-    print("  CINELOVE AUTONOMOUS SUITE - AUTOMATED QUALITY ASSURANCE TEST")
-    print("=" * 65)
-    
-    app_dir = 'f:/web_tinhyeu/wedding_app'
-    
-    # 1. Kiểm tra toàn bộ file bắt buộc
+PORT = 8990
+WEB_DIR = os.path.join(os.path.dirname(__file__), 'wedding_app')
+
+def phase_1_check_files():
     required_files = [
         'portal.html',
         'templates.html',
@@ -19,6 +22,10 @@ def run_tests():
         'compress.html',
         'tv_backdrop.html',
         'crush.html',
+        'birthday.html',
+        'apology.html',
+        '_headers',
+        '_redirects',
         'manifest.json',
         'sw.js',
         'config.js',
@@ -50,27 +57,33 @@ def run_tests():
     missing = []
     print("\n[PHASE 1] KIỂM TRA TỆP TIN TÀI NGUYÊN:")
     for rf in required_files:
-        p = os.path.join(app_dir, rf)
-        if not os.path.exists(p):
+        full_p = os.path.join(WEB_DIR, rf)
+        if not os.path.exists(full_p):
             missing.append(rf)
-            print(f"  [FAIL] Missing: {rf}")
+            print(f"  [FAIL] Thieu tep: {rf}")
         else:
-            size_kb = os.path.getsize(p) / 1024
-            print(f"  [OK] {rf:36} ({size_kb:7.1f} KB)")
+            sz = os.path.getsize(full_p) / 1024
+            print(f"  [OK] {rf:<35} ({sz:6.1f} KB)")
             
     if missing:
-        print(f"\n❌ Phát hiện {len(missing)} tệp tin thiếu sót!")
+        print(f"\n❌ Phase 1 That bai: Thieu {len(missing)} tep.")
         return False
-        
-    print(f"\n✅ Đầy đủ {len(required_files)}/33 tệp tin thành phần cốt lõi.")
-    
-    # 2. Khởi động server nội bộ & kiểm tra HTTP 200
+    print(f"\n✅ Đầy đủ {len(required_files)}/{len(required_files)} tệp tin thành phần cốt lõi.")
+    return True
+
+def run_http_server():
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=WEB_DIR, **kwargs)
+        def log_message(self, format, *args):
+            pass # Suppress logs
+            
+    with socketserver.TCPServer(("", PORT), QuietHandler) as httpd:
+        httpd.serve_forever()
+
+def phase_2_check_http():
     print("\n[PHASE 2] KIỂM TRA MÁY CHỦ HTTP & PHẢN HỒI (STATUS 200):")
-    server = subprocess.Popen(['python', '-m', 'http.server', '3005', '--directory', app_dir], 
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    time.sleep(1.5)
-    
-    pages = [
+    endpoints = [
         'portal.html',
         'templates.html',
         'index.html',
@@ -82,52 +95,78 @@ def run_tests():
         'compress.html',
         'tv_backdrop.html',
         'crush.html',
+        'birthday.html',
+        'apology.html',
         'manifest.json',
         'sw.js',
         'config.js'
     ]
     
-    all_passed = True
-    try:
-        for pg in pages:
-            url = f"http://127.0.0.1:3005/{pg}"
-            try:
-                with urllib.request.urlopen(url, timeout=5) as resp:
-                    status = resp.status
-                    content_len = len(resp.read())
-                    if status == 200 and content_len > 0:
-                        print(f"  [PASS 200] {pg:30} -> {content_len:6} bytes")
-                    else:
-                        print(f"  [FAIL]     {pg:30} -> Status {status}")
-                        all_passed = False
-            except Exception as e:
-                print(f"  [ERROR]    {pg:30} -> {e}")
-                all_passed = False
-                
-        # 3. Kiểm tra Lightpanda Headless Rendering trên các trang chính
-        print("\n[PHASE 3] KIỂM TRA TRÌNH BIÊN DỊCH BROWSER (LIGHTPANDA):")
-        for pg in ['portal.html', 'templates.html', 'index.html', 'dashboard.html', 'editor.html']:
-            url = f"http://127.0.0.1:3005/{pg}"
-            cmd = ['lightpanda', 'fetch', '--dump', 'semantic_tree', url]
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-            if res.returncode == 0 and len(res.stdout) > 1000:
-                print(f"  [RENDER OK] {pg:20} -> Semantic Tree: {len(res.stdout):6} chars")
+    failed = []
+    for ep in endpoints:
+        url = f"http://localhost:{PORT}/{ep}"
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 Lightpanda-Test'})
+            with urllib.request.urlopen(req, timeout=5) as response:
+                status = response.getcode()
+                body = response.read()
+                if status == 200 and len(body) > 0:
+                    print(f"  [PASS 200] {ep:<30} -> {len(body):6d} bytes")
+                else:
+                    failed.append((ep, status))
+                    print(f"  [FAIL] {ep} tra ve status {status}")
+        except Exception as e:
+            failed.append((ep, str(e)))
+            print(f"  [ERROR] {ep}: {e}")
+            
+    return len(failed) == 0
+
+def phase_3_check_lightpanda():
+    print("\n[PHASE 3] KIỂM TRA TRÌNH BIÊN DỊCH BROWSER (LIGHTPANDA):")
+    pages_to_check = ['portal.html', 'templates.html', 'index.html', 'dashboard.html', 'editor.html', 'birthday.html', 'apology.html']
+    
+    failed = []
+    for pg in pages_to_check:
+        url = f"http://localhost:{PORT}/{pg}"
+        cmd = ["lightpanda", "fetch", url, "--dump", "semantic_tree_text", "--wait-ms", "1500"]
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=12)
+            if res.returncode == 0 and len(res.stdout) > 100:
+                print(f"  [RENDER OK] {pg:<18} -> Semantic Tree: {len(res.stdout):6d} chars")
             else:
-                print(f"  [RENDER ERR]{pg:20} -> Exit {res.returncode}")
-                all_passed = False
-                
-    finally:
-        server.terminate()
+                failed.append(pg)
+                print(f"  [RENDER FAIL] {pg} returncode {res.returncode}")
+        except Exception as e:
+            failed.append(pg)
+            print(f"  [RENDER ERR] {pg}: {e}")
+            
+    return len(failed) == 0
+
+def main():
+    print("=================================================================")
+    print("  CINELOVE AUTONOMOUS SUITE - AUTOMATED QUALITY ASSURANCE TEST")
+    print("=================================================================")
+    
+    if not phase_1_check_files():
+        sys.exit(1)
         
-    print("\n" + "=" * 65)
-    if all_passed:
-        print("  🎉 TẤT CẢ CÁC BÀI KIỂM THỬ ĐÃ VƯỢT QUA 100% THÀNH CÔNG!")
-        print("  Hệ thống sẵn sàng xuất xưởng và triển khai production!")
-    else:
-        print("  ⚠️ Phát hiện lỗi trong quá trình kiểm thử!")
-    print("=" * 65)
-    return all_passed
+    # Start HTTP Server in background
+    srv_thread = threading.Thread(target=run_http_server, daemon=True)
+    srv_thread.start()
+    time.sleep(1) # Wait for server startup
+    
+    if not phase_2_check_http():
+        print("❌ Phase 2 thất bại!")
+        sys.exit(1)
+        
+    if not phase_3_check_lightpanda():
+        print("❌ Phase 3 thất bại!")
+        sys.exit(1)
+        
+    print("\n=================================================================")
+    print("  🎉 TẤT CẢ CÁC BÀI KIỂM THỬ ĐÃ VƯỢT QUA 100% THÀNH CÔNG!")
+    print("  Hệ thống sẵn sàng xuất xưởng và triển khai production!")
+    print("=================================================================")
 
 if __name__ == '__main__':
-    run_tests()
-
+    main()

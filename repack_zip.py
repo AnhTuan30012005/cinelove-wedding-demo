@@ -11,3 +11,4 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
             zipf.write(full_path, rel_path)
 
 print(f"Updated {zip_path}: {os.path.getsize(zip_path) / (1024*1024):.2f} MB")
+

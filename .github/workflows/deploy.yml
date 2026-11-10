@@ -1,0 +1,65 @@
+name: Deploy CineLove Wedding App to GitHub Pages
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Suite Integrity
+        run: |
+          python -c "
+          import os
+          required = ['wedding_app/index.html', 'wedding_app/templates.html', 'wedding_app/portal.html', 'wedding_app/dashboard.html']
+          for r in required:
+              assert os.path.exists(r), f'Missing {r}'
+          print('Pre-flight check passed.')
+          "
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Copy Root Forwarder
+        run: |
+          # Đảm bảo index.html ở root hoặc wedding_app được deploy trực tiếp
+          cp index.html wedding_app/home.html || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'wedding_app'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
