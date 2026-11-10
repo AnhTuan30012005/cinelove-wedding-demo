@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công Cụ Nén Ảnh Cưới Siêu Tốc (Offline) | CineLove Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #80142b;
+      --gold: #c5a059;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --border: #e8e2d8;
+      --text: #2c2825;
+      --muted: #756d63;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .main-wrap {
+      max-width: 960px;
+      margin: 32px auto 60px;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .header-box {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header-box h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .header-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Drop Zone */
+    .dropzone {
+      border: 2px dashed var(--gold);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 44px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 24px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: #fdfaf4;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .drop-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* Options Panel */
+    .options-grid {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .option-item label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .select-input, .range-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Results Table */
+    .results-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: none;
+    }
+
+    .results-card.active { display: block; }
+
+    .results-header {
+      padding: 16px 22px;
+      background: #fbf9f5;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .file-item {
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .file-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .file-details {
+      flex: 1;
+    }
+
+    .file-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .file-stats {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+    }
+
+    .savings-badge {
+      color: #2e7d32;
+      font-weight: 700;
+      background: #e8f5e9;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #6a1023; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b08d47; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <header class="nav-bar">
+    <div class="brand-title">CineLove Image Optimizer</div>
+    <a href="index.html" class="btn btn-outline">Quay Lại Thiệp Cưới</a>
+  </header>
+
+  <main class="main-wrap">
+    
+    <div class="header-box">
+      <h1>Nén Ảnh Cưới Tối Ưu Cho Web Di Động</h1>
+      <p>
+        Ảnh cưới từ máy ảnh thợ chụp thường nặng 10MB - 20MB. Công cụ này nén ảnh xuống ~200KB định dạng WebP sắc nét ngay trên máy tính của bạn (100% offline, bảo mật tuyệt đối, không tải ảnh lên mạng).
+      </p>
+    </div>
+
+    <!-- Options -->
+    <div class="options-grid">
+      <div class="option-item">
+        <label>Định Dạng Đầu Ra</label>
+        <select id="outputFormat" class="select-input">
+          <option value="image/webp">WebP (Khuyên dùng - Nhẹ & Đẹp nhất)</option>
+          <option value="image/jpeg">JPEG Tiêu chuẩn</option>
+        </select>
+      </div>
+
+      <div class="option-item">
+        <label>Kích Thước Rộng Tối Đa (Max Width)</label>
+        <select id="maxWidthSelect" class="select-input">
+          <option value="1600">1600px (Chuẩn màn hình Retina iPhone)</option>
+          <option value="1200">1200px (Tối ưu cho ảnh Album trượt)</option>
+          <option value="1920">1920px (Ảnh nền Full HD)</option>
+        </select>
+      </div>
+
+      <div class="option-item">
+        <label>Chất Lượng: <span id="qualityVal">82%</span></label>
+        <input type="range" id="qualityRange" class="range-input" min="50" max="95" value="82" oninput="document.getElementById('qualityVal').innerText = this.value + '%'">
+      </div>
+    </div>
+
+    <!-- Dropzone -->
+    <div class="dropzone" id="dropArea" onclick="document.getElementById('fileInput').click()">
+      <div class="drop-icon">📸</div>
+      <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Kéo thả ảnh cưới vào đây hoặc bấm để chọn ảnh</h3>
+      <p style="font-size: 0.8rem; color: var(--muted);">Hỗ trợ JPG, PNG, WEBP. Chọn nhiều ảnh cùng lúc.</p>
+      <input type="file" id="fileInput" multiple accept="image/*" style="display: none;" onchange="handleFiles(this.files)">
+    </div>
+
+    <!-- Results -->
+    <div class="results-card" id="resultsBox">
+      <div class="results-header">
+        <span>Danh Sách Ảnh Đã Nén</span>
+        <button type="button" class="btn btn-gold" onclick="downloadAllFiles()">
+          📥 Tải Về Tất Cả
+        </button>
+      </div>
+      <div id="fileListContainer"></div>
+    </div>
+
+  </main>
+
+  <script>
+    const dropArea = document.getElementById("dropArea");
+    const compressedFiles = [];
+
+    ['dragenter', 'dragover'].forEach(name => {
+      dropArea.addEventListener(name, (e) => { e.preventDefault(); dropArea.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(name => {
+      dropArea.addEventListener(name, (e) => { e.preventDefault(); dropArea.classList.remove('dragover'); });
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      if (dt.files && dt.files.length) handleFiles(dt.files);
+    });
+
+    async function handleFiles(files) {
+      if (!files.length) return;
+      document.getElementById("resultsBox").classList.add("active");
+      
+      const format = document.getElementById("outputFormat").value;
+      const maxWidth = parseInt(document.getElementById("maxWidthSelect").value, 10);
+      const quality = parseInt(document.getElementById("qualityRange").value, 10) / 100;
+
+      for (let i = 0; i < files.length; i++) {
+        await compressImage(files[i], format, maxWidth, quality);
+      }
+    }
+
+    function compressImage(file, format, maxWidth, quality) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob((blob) => {
+              const ext = format === "image/webp" ? ".webp" : ".jpg";
+              const newName = file.name.replace(/\.[^/.]+$/, "") + "-optimized" + ext;
+              const originalKb = (file.size / 1024).toFixed(0);
+              const newKb = (blob.size / 1024).toFixed(0);
+              const savings = Math.round((1 - blob.size / file.size) * 100);
+
+              const itemData = {
+                name: newName,
+                blob: blob,
+                url: URL.createObjectURL(blob),
+                origSize: originalKb,
+                newSize: newKb,
+                savings: savings
+              };
+
+              compressedFiles.push(itemData);
+              renderFileItem(itemData);
+              resolve();
+            }, format, quality);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderFileItem(item) {
+      const container = document.getElementById("fileListContainer");
+      const div = document.createElement("div");
+      div.className = "file-item";
+      div.innerHTML = `
+        <img src="${item.url}" class="file-thumb" alt="Preview">
+        <div class="file-details">
+          <div class="file-name">${item.name}</div>
+          <div class="file-stats">
+            <span>Gốc: ${item.origSize} KB</span>
+            <span>➔ Sau nén: <strong>${item.newSize} KB</strong></span>
+            <span class="savings-badge">Giảm ${item.savings}%</span>
+          </div>
+        </div>
+        <a href="${item.url}" download="${item.name}" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.78rem;">
+          Tải ảnh
+        </a>
+      `;
+      container.appendChild(div);
+    }
+
+    function downloadAllFiles() {
+      compressedFiles.forEach((file, idx) => {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = file.url;
+          a.download = file.name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, idx * 250);
+      });
+    }
+  </script>
+</body>
+</html>
+

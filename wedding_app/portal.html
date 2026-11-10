@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineLove Autonomous Suite | Nền Tảng Thiệp Cưới Số Độc Lập Trọn Đời</title>
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #80142b;
+      --primary-hover: #671022;
+      --gold: #c5a059;
+      --gold-hover: #b08d47;
+      --bg: #fcfaf7;
+      --card: #ffffff;
+      --text: #2c2825;
+      --muted: #756d63;
+      --border: #e8e2d8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'CineLove SN Pro', 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Top Nav */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #faf6f0; border-color: var(--gold); }
+
+    /* Hero Section */
+    .hero-wrap {
+      padding: 80px 24px 60px;
+      text-align: center;
+      background: radial-gradient(circle at center, #fff2f5 0%, var(--bg) 75%);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: #ffffff;
+      border: 1px solid #ebd9bf;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Suite Features Grid */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .icon-p { background: #fbebed; color: var(--primary); }
+    .icon-g { background: #fdf7e8; color: var(--gold); }
+    .icon-s { background: #e8f5e9; color: #2e7d32; }
+    .icon-b { background: #e3f2fd; color: #1565c0; }
+
+    .app-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .app-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    /* Comparison Table (CineLove Trả Phí vs Autonomous Suite) */
+    .compare-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 80px;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    .compare-table th {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .compare-table th:last-child {
+      background: #fff6f8;
+      color: var(--primary);
+      font-weight: 700;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .compare-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .compare-table td:last-child {
+      background: #fffafb;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .check-yes { color: #2e7d32; font-weight: 700; }
+    .check-no { color: #c62828; font-weight: 700; }
+
+    /* Footer */
+    .portal-footer {
+      background: #211f1c;
+      color: #b5a895;
+      padding: 50px 24px 30px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .portal-footer a {
+      color: var(--gold);
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .portal-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="nav-bar">
+    <a href="portal.html" class="brand-group">
+      <div class="brand-logo">💍</div>
+      <div>
+        <div class="brand-title">CineLove Autonomous</div>
+        <div class="brand-sub">Hệ Sinh Thái Thiệp Cưới Độc Lập</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="templates.html" class="btn btn-outline">Kho Mẫu (10)</a>
+      <a href="editor.html" class="btn btn-outline">Thiết Kế Live</a>
+      <a href="dashboard.html" class="btn btn-outline">Quản Trị RSVP</a>
+      <a href="index.html?to=Quý+Khách" target="_blank" class="btn btn-primary">Xem Thiệp Mẫu ➔</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-wrap">
+    <div class="hero-badge">
+      <span>✨</span>
+      <span>Mở Khóa Toàn Bộ Tính Năng VIP 299k Của CineLove · 0 VNĐ Trọn Đời</span>
+    </div>
+    <h1 class="hero-title">
+      Tạo Thiệp Cưới Online <span>Đẳng Cấp</span> & Tinh Tế
+    </h1>
+    <p class="hero-desc">
+      Không còn nỗi lo chi phí duy trì hàng tháng, không bị đóng dấu watermark, không giới hạn dung lượng ảnh. Tự do tùy biến phong bì 3D, tích hợp mã mừng cưới VietQR Napas 24/7 và đồng bộ phản hồi khách mời thẳng vào Google Sheets cá nhân.
+    </p>
+    <div class="hero-cta-group">
+      <a href="templates.html" class="btn btn-primary" style="padding: 14px 28px; font-size: 0.95rem;">
+        🎨 Chọn Trong 10 Mẫu Thiệp Đẹp Nhất
+      </a>
+      <a href="index.html?to=Anh+Nam" target="_blank" class="btn btn-outline" style="padding: 14px 28px; font-size: 0.95rem;">
+        💌 Trải Nghiệm Mở Phong Bì 3D Live
+      </a>
+    </div>
+  </section>
+
+  <!-- Bảng So Sánh Quyền Lợi -->
+  <main class="section-wrap">
+    
+    <div class="compare-card">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span class="section-tag">ĐỐI CHIẾU MINH BẠCH</span>
+        <h2 class="section-title" style="font-size: 2.1rem;">Bảng So Sánh Quyền Lợi</h2>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-top: 6px;">
+          Đặt các gói thu phí của CineLove lên bàn cân đối chiếu trực tiếp với CineLove Autonomous Suite:
+        </p>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Tính Năng & Quyền Hạn</th>
+            <th>CineLove Miễn Phí (Free)</th>
+            <th>CineLove Cơ Bản (199.000đ)</th>
+            <th>CineLove Cao Cấp (299.000đ)</th>
+            <th>CineLove Autonomous Suite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Chi phí sử dụng</strong></td>
+            <td>0 VNĐ</td>
+            <td>199.000 VNĐ</td>
+            <td>299.000 VNĐ</td>
+            <td><strong class="check-yes">0 VNĐ (Vĩnh viễn)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Thời gian lưu trữ web</strong></td>
+            <td>Chỉ 6 tháng (Bị xóa sau cưới)</td>
+            <td>2 năm</td>
+            <td>5 năm</td>
+            <td><strong class="check-yes">Trọn đời (Không bao giờ mất)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Logo bản quyền (Watermark)</strong></td>
+            <td><span class="check-no">Bị gắn logo CineLove</span></td>
+            <td>Không có</td>
+            <td>Không có</td>
+            <td><strong class="check-yes">Sạch bóng 100%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Cá nhân hóa tên khách (?to=...)</strong></td>
+            <td><span class="check-no">Không có</span></td>
+            <td><span class="check-no">Không có</span></td>
+            <td>Có sẵn</td>
+            <td><strong class="check-yes">Mở khóa 100% cho mọi khách</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Hộp mừng cưới VietQR Napas</strong></td>
+            <td>Có sẵn</td>
+            <td>Có sẵn</td>
+            <td>Có sẵn</td>
+            <td><strong class="check-yes">Tự động render chuẩn Napas 24/7</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Lưu trữ dữ liệu RSVP khách mời</strong></td>
+            <td>Lưu trên máy chủ CineLove</td>
+            <td>Lưu trên máy chủ CineLove</td>
+            <td>Lưu trên máy chủ CineLove</td>
+            <td><strong class="check-yes">Ghi thẳng vào Google Sheets cá nhân</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Quyền sở hữu mã nguồn</strong></td>
+            <td><span class="check-no">Không có</span></td>
+            <td><span class="check-no">Không có</span></td>
+            <td><span class="check-no">Không có</span></td>
+            <td><strong class="check-yes">Toàn quyền sửa đổi & tự host</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Hệ Sinh Thái 6 Phân Hệ Hoàn Chỉnh -->
+    <div class="section-header">
+      <span class="section-tag">HỆ SINH THÁI TỔNG THỂ</span>
+      <h2 class="section-title">Trọn Bộ 6 Công Cụ Cho Ngày Chung Đôi</h2>
+    </div>
+
+    <div class="apps-grid">
+      
+      <!-- 1. Thiệp cưới chính -->
+      <div class="app-card">
+        <div class="app-icon icon-p">💌</div>
+        <h3 class="app-name">Thiệp Cưới Di Động (Khách Mời)</h3>
+        <p class="app-desc">
+          Trải nghiệm mở nắp phong bì 3D ấn tượng, nhạc nền tự phát thông minh, đồng hồ đếm ngược, lịch trình hôn lễ kèm bản đồ Google Maps và form gửi lời chúc.
+        </p>
+        <a href="index.html?to=Khách+Mời" target="_blank" class="btn btn-outline">Xem Demo Thiệp ➔</a>
+      </div>
+
+      <!-- 2. Kho mẫu thiệp -->
+      <div class="app-card">
+        <div class="app-icon icon-g">🎨</div>
+        <h3 class="app-name">Kho 10 Mẫu Thiệp Độc Quyền</h3>
+        <p class="app-desc">
+          Bao gồm đầy đủ các mẫu C44, C61, C39, C47... của CineLove đã mở khóa toàn bộ tính năng VIP, sẵn sàng dùng thử trên khung giả lập điện thoại.
+        </p>
+        <a href="templates.html" class="btn btn-outline">Khám Phá Kho Mẫu ➔</a>
+      </div>
+
+      <!-- 3. Trình thiết kế trực quan -->
+      <div class="app-card">
+        <div class="app-icon icon-b">✏️</div>
+        <h3 class="app-name">Trình Thiết Kế Kéo Thả (Editor)</h3>
+        <p class="app-desc">
+          Giao diện Split-screen với khung iPhone 16 Pro cập nhật thời gian thực khi gõ chữ, hỗ trợ đổi 4 Theme màu sắc và tải file config.js về máy.
+        </p>
+        <a href="editor.html" class="btn btn-outline">Vào Trình Thiết Kế ➔</a>
+      </div>
+
+      <!-- 4. Bảng quản trị RSVP -->
+      <div class="app-card">
+        <div class="app-icon icon-s">📊</div>
+        <h3 class="app-name">Bảng Quản Trị Khách Mời & RSVP</h3>
+        <p class="app-desc">
+          Theo dõi 4 thẻ KPI số người sẽ đến, ước tính số mâm cỗ đặt tiệc nhà hàng, bộ lọc khách nhà trai/nhà gái, và 1-click xuất Excel .CSV không lỗi font.
+        </p>
+        <a href="dashboard.html" class="btn btn-outline">Mở Bảng Quản Trị ➔</a>
+      </div>
+
+      <!-- 5. Màn hình LED tiệc cưới -->
+      <div class="app-card">
+        <div class="app-icon icon-p">📺</div>
+        <h3 class="app-name">Màn Hình LED Sân Khấu Tiệc Cưới</h3>
+        <p class="app-desc">
+          Giao diện 16:9 4K dành cho máy chiếu sân khấu, trình chiếu ảnh cưới Ken Burns và tự động cuộn trực tiếp lời chúc phúc của khách mời tại sảnh.
+        </p>
+        <a href="led.html" target="_blank" class="btn btn-outline">Mở Màn Hình LED ➔</a>
+      </div>
+
+      <!-- 6. Kỷ niệm hành trình yêu -->
+      <div class="app-card">
+        <div class="app-icon icon-g">💖</div>
+        <h3 class="app-name">Kỷ Niệm Tình Yêu & Đếm Ngày</h3>
+        <p class="app-desc">
+          Đồng hồ đếm thời gian bên nhau thời gian thực (ngày, giờ, phút, giây) cùng dòng thời gian 5 cột mốc từ ngày đầu gặp gỡ đến ngày cưới.
+        </p>
+        <a href="love_story.html" target="_blank" class="btn btn-outline">Xem Hành Trình Yêu ➔</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; margin-bottom: 8px;">
+      CineLove Autonomous Suite
+    </div>
+    <p style="margin-bottom: 16px;">
+      Nền tảng thiệp cưới số độc lập 100% · Không phụ thuộc máy chủ · Miễn phí trọn đời
+    </p>
+    <div>
+      <a href="templates.html">Kho Mẫu</a> ·
+      <a href="editor.html">Thiết Kế</a> ·
+      <a href="dashboard.html">Quản Trị RSVP</a> ·
+      <a href="led.html">Màn Hình LED</a> ·
+      <a href="compress.html">Nén Ảnh</a> ·
+      <a href="DEPLOY_GUIDE.md" target="_blank">Hướng Dẫn Triển Khai</a>
+    </div>
+  </footer>
+
+</body>
+</html>

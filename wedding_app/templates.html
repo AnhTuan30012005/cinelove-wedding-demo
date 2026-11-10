@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho Mẫu Thiệp Cưới Online Độc Quyền | CineLove Studio</title>
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #80142b;
+      --primary-hover: #671022;
+      --gold: #c5a059;
+      --gold-hover: #b08d47;
+      --bg: #fcfaf7;
+      --card: #ffffff;
+      --text: #2c2825;
+      --muted: #756d63;
+      --border: #e8e2d8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'CineLove SN Pro', 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #faf6f0; border-color: var(--gold); }
+
+    /* Hero Section */
+    .hero-catalog {
+      text-align: center;
+      padding: 56px 20px 40px;
+      background: radial-gradient(circle at center, #fff6f8 0%, var(--bg) 80%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: #fff;
+      border: 1px solid #e8d7bb;
+      border-radius: 30px;
+      font-size: 0.76rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Filter Bar */
+    .filter-bar-wrap {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover { border-color: var(--gold); }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Template Grid */
+    .catalog-container {
+      max-width: 1200px;
+      margin: 28px auto 80px;
+      padding: 0 24px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+    }
+
+    .template-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .template-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #f0ebe4;
+      overflow: hidden;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .template-card:hover .thumb-img {
+      transform: scale(1.04);
+    }
+
+    .badge-type {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .badge-premium { background: linear-gradient(135deg, #dfb76c, #b08d47); color: #fff; }
+    .badge-basic { background: rgba(255, 255, 255, 0.9); color: var(--primary); }
+
+    .badge-code {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .template-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .template-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #999;
+      margin-bottom: 14px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Modal Live Demo Simulator */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-phone-box {
+      width: 390px;
+      height: 800px;
+      max-height: 92vh;
+      background: #111;
+      border-radius: 46px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-notch {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 22px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      border: none;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+    }
+
+    .modal-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .modal-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <header class="top-nav">
+    <a href="templates.html" class="brand-wrap">
+      <div class="brand-logo">💍</div>
+      <div>
+        <div class="brand-name">CineLove Studio</div>
+        <div class="brand-tag">Kho Mẫu Thiệp Cưới Độc Quyền</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="editor.html" class="btn btn-outline">
+        <span>✏️ Tự Thiết Kế</span>
+      </a>
+      <a href="dashboard.html" class="btn btn-outline">
+        <span>📊 Quản Trị RSVP</span>
+      </a>
+      <a href="led.html" target="_blank" class="btn btn-gold">
+        <span>📺 Màn Hình LED</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-catalog">
+    <div class="hero-badge">
+      <span>✨</span>
+      <span>Đầy Đủ 10 Mẫu Thiệp Được Yêu Thích Nhất Của CineLove</span>
+    </div>
+    <h1 class="hero-title">Chọn Mẫu Thiệp Cưới Hoàn Hảo</h1>
+    <p class="hero-sub">
+      Tất cả mẫu thiệp đều đã được bóc tách và mở khóa 100% tính năng VIP: Phong bì 3D chạm mở, cá nhân hóa tên khách mời từ link Zalo, hộp mừng VietQR tự động và lưu trữ vĩnh viễn miễn phí.
+    </p>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar-wrap">
+    <div class="filter-pills">
+      <button type="button" class="filter-pill active" onclick="filterTemplates('ALL')">Tất Cả Mẫu (10)</button>
+      <button type="button" class="filter-pill" onclick="filterTemplates('PREMIUM')">⭐ Mẫu VIP Đã Mở Khóa (4)</button>
+      <button type="button" class="filter-pill" onclick="filterTemplates('BASIC')">Mẫu Phổ Biến (6)</button>
+    </div>
+    <div style="font-size: 0.82rem; color: var(--muted);">
+      Hiển thị: <strong id="visibleCount" style="color: var(--primary);">10</strong> mẫu thiệp
+    </div>
+  </div>
+
+  <!-- Template Catalog Grid -->
+  <main class="catalog-container">
+    <div class="templates-grid" id="templatesGrid">
+      <!-- Render động từ danh mục templates_catalog.json -->
+    </div>
+  </main>
+
+  <!-- Modal Phone Live Demo Simulator -->
+  <div class="modal-overlay" id="demoModal" onclick="closeDemoModal(event)">
+    <div class="modal-phone-box" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close-btn" onclick="closeDemoModal(event)">&times;</button>
+      <div class="modal-notch"></div>
+      <div class="modal-screen">
+        <iframe id="demoIframe" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu 10 mẫu thiệp trích xuất từ templates_catalog.json của CineLove
+    const TEMPLATES_DATA = [
+      {
+        code: "C44",
+        name: "Thiệp Cưới Phong Bì Kem Hoa Cúc",
+        type: "PREMIUM",
+        usage: "28,312",
+        views: "30,430",
+        thumb: "https://assets.cinelove.me/templates/assets/0189eb35-5cf1-4525-a8d0-867f70e0bf67/b51f0c79-7294-4c57-a8f2-227681a33969.jpg",
+        desc: "Phong bì kem dấu sáp 3D chạm để mở, dải ảnh kiểu cuộn phim, khắc tên riêng từng khách mời, VietQR tự động và nhạc nền.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C61",
+        name: "Thiệp Cưới Tạp Chí Our Love Begins",
+        type: "BASIC",
+        usage: "12,435",
+        views: "12,146",
+        thumb: "https://assets.cinelove.me/templates/assets/aaff9931-20bd-4982-9db6-6c39ac52fdc9/18019917-8748-4b66-b2c1-29a80b47ea46.jpg",
+        desc: "Thiệp cưới nền kem trình bày như tạp chí sang trọng với chữ vàng Our Love Begins, chuyên mục kỷ niệm và gallery ảnh cưới.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C39",
+        name: "Thiệp Cưới Hoa Hồng Đỏ Our Love Story",
+        type: "BASIC",
+        usage: "50,483",
+        views: "24,840",
+        thumb: "https://assets.cinelove.me/templates/assets/a2f11727-8717-46db-ada4-ff29271ce53b/0b6a64d0-658b-4bb9-916b-9fa6a26c68bc.jpeg",
+        desc: "Nền trắng kem với ảnh cưới bên hoa hồng đỏ lãng mạn, giấy note kỷ niệm, xác nhận tham dự và bản đồ chỉ đường.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C47",
+        name: "Thiệp Cưới Minh Hoạ Xe Hoa",
+        type: "PREMIUM",
+        usage: "31,045",
+        views: "24,216",
+        thumb: "https://assets.cinelove.me/templates/assets/6c40c8a5-5ead-4723-abff-bcb98f19d403/b05ac3fe-06d9-49a0-81d1-0b9cef3d5959.jpeg",
+        desc: "Nét vẽ minh họa xe hoa cổ điển rực rỡ, hiệu ứng chuyển cảnh mượt mà, đồng hồ đếm ngược và sổ lưu bút thả tim.",
+        themePreset: "vintage-rustic"
+      },
+      {
+        code: "C42",
+        name: "Thiệp Cưới Hồng Pastel Marry Me",
+        type: "BASIC",
+        usage: "55,727",
+        views: "32,201",
+        thumb: "https://assets.cinelove.me/templates/assets/5731de59-c0f3-4fa7-9860-e5e47b829ce3/0660702c-af3c-42e6-8978-b23bf1e51c39.jpg",
+        desc: "Gam màu hồng pastel nhẹ nhàng tinh tế chuẩn phong cách Hàn Quốc, album ảnh cưới trượt cảm ứng và hộp mừng quà.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C2",
+        name: "Thiệp Cưới Đồng Cỏ Fall In Love",
+        type: "PREMIUM",
+        usage: "14,706",
+        views: "21,164",
+        thumb: "https://assets.cinelove.me/templates/assets/7e275458-268a-4dad-b147-1af6ad9abb46/3704682f-7302-4bc3-a129-e54716e3dc29.webp",
+        desc: "Phong cách Bohemian phóng khoáng với gam màu nâu đồng cỏ mộc mạc, phù hợp với tiệc cưới ngoài trời và sân vườn.",
+        themePreset: "vintage-rustic"
+      },
+      {
+        code: "C38",
+        name: "Thiệp Cưới Đỏ Đô Chữ Viết Tay Trắng",
+        type: "BASIC",
+        usage: "29,739",
+        views: "15,965",
+        thumb: "https://assets.cinelove.me/templates/assets/7e64b0eb-9b5b-497f-b09e-3d3024571dfa/2f1eef29-d3ae-4fdc-b01e-584310b764b0.png",
+        desc: "Màu đỏ rượu vang truyền thống kết hợp chữ thư pháp hiện đại, sang trọng và chuẩn mực cho lễ cưới gia đình hai họ.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C46",
+        name: "Thiệp Cưới Vòm Trắng Đỏ Đô",
+        type: "BASIC",
+        usage: "44,167",
+        views: "17,507",
+        thumb: "https://assets.cinelove.me/templates/assets/efd815e3-41ff-4eb3-b31b-c25b202bc08c/be6435a9-ec6c-4a04-837f-b37fefbfe30e.jpg",
+        desc: "Thiết kế mái vòm kiến trúc châu Âu kết hợp tông màu đỏ đô hoàng gia, tôn vinh ảnh cưới sắc nét của cô dâu chú rể.",
+        themePreset: "classic-ivory"
+      },
+      {
+        code: "C1",
+        name: "Thiệp Cưới Biển Xanh Dải Phim",
+        type: "PREMIUM",
+        usage: "9,594",
+        views: "11,129",
+        thumb: "https://assets.cinelove.me/templates/assets/f7f5d1dc-1da6-4004-a0a5-9676073df472/d8597cf6-9879-44ae-80c2-f7c3070fb37c.webp",
+        desc: "Tông màu xanh đại dương hiện đại, thiết kế dải phim điện ảnh cinematic, đem lại cảm giác tươi mát và độc bản.",
+        themePreset: "modern-navy"
+      },
+      {
+        code: "C36",
+        name: "Thiệp Cưới Trắng Bạc Khung Vòm",
+        type: "BASIC",
+        usage: "26,567",
+        views: "14,342",
+        thumb: "https://assets.cinelove.me/templates/assets/e554cdff-72d4-4657-863a-68cf83b61fe3/7f59b85a-f61a-47b2-b0ca-e575e058a0fc.jpeg",
+        desc: "Tối giản, trang nhã với tông màu trắng bạc ánh kim, bố cục khung vòm thanh lịch phù hợp mọi phong cách tiệc cưới.",
+        themePreset: "classic-ivory"
+      }
+    ];
+
+    let currentFilter = "ALL";
+
+    function renderTemplates() {
+      const grid = document.getElementById("templatesGrid");
+      grid.innerHTML = "";
+
+      const filtered = TEMPLATES_DATA.filter(t => {
+        if (currentFilter === "ALL") return true;
+        return t.type === currentFilter;
+      });
+
+      document.getElementById("visibleCount").innerText = filtered.length;
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "template-card";
+
+        const badgeClass = item.type === "PREMIUM" ? "badge-premium" : "badge-basic";
+        const badgeLabel = item.type === "PREMIUM" ? "⭐ VIP Mở Khóa" : "Miễn Phí";
+
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${item.thumb}" alt="${item.name}" class="thumb-img" loading="lazy">
+            <span class="badge-code">${item.code}</span>
+            <span class="badge-type ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="template-name">${item.name}</h3>
+            <p class="template-desc">${item.desc}</p>
+            <div class="card-meta">
+              <span>👥 ${item.usage} cặp đôi</span>
+              <span>👁️ ${item.views} lượt xem</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline" style="padding: 7px 10px; font-size: 0.78rem;" onclick="openDemo('${item.themePreset}')">
+                👁️ Xem Thử
+              </button>
+              <a href="editor.html?theme=${item.themePreset}&template=${item.code}" class="btn btn-primary" style="padding: 7px 10px; font-size: 0.78rem;">
+                Dùng Mẫu ➔
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterTemplates(type) {
+      currentFilter = type;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      event.target.classList.add("active");
+      renderTemplates();
+    }
+
+    function openDemo(theme) {
+      const modal = document.getElementById("demoModal");
+      const iframe = document.getElementById("demoIframe");
+      iframe.src = `index.html?theme=${theme}&to=Khách+Mời+Trân+Quý`;
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDemoModal(e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById("demoModal");
+      const iframe = document.getElementById("demoIframe");
+      iframe.src = "";
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    window.addEventListener("DOMContentLoaded", renderTemplates);
+  </script>
+</body>
+</html>
+

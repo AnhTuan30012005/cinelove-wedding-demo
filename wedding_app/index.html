@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Trường Huy & Phương Thảo - Thiệp Cưới Online</title>
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Trường Huy & Phương Thảo - Lễ Thành Hôn">
+  <meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi!">
+  <meta property="og:image" content="assets/images/hero.webp">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trường Huy & Phương Thảo - Lễ Thành Hôn">
+  <meta name="twitter:description" content="Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi!">
+  <meta name="twitter:image" content="assets/images/hero.webp">
+
+  <!-- Mobile Browser Theme Color -->
+  <meta name="theme-color" content="#790b0b">
+
+  <!-- Structured Data: Schema.org WeddingEvent -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Lễ Thành Hôn - Trường Huy & Phương Thảo",
+    "startDate": "2026-11-28T18:00:00+07:00",
+    "endDate": "2026-11-28T21:30:00+07:00",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+      "@type": "Place",
+      "name": "Trung tâm Hội nghị Tiệc cưới White Palace",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "194 Hoàng Văn Thụ, Phường 9",
+        "addressLocality": "Quận Phú Nhuận",
+        "addressRegion": "TP. Hồ Chí Minh",
+        "addressCountry": "VN"
+      }
+    },
+    "image": [
+      "assets/images/hero.webp",
+      "assets/images/groom-bride.jpg"
+    ],
+    "description": "Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại nhất cuộc đời.",
+    "organizer": {
+      "@type": "Person",
+      "name": "Nguyễn Trường Huy & Lê Phương Thảo"
+    }
+  }
+  </script>
+
+  <!-- PWA Manifest & Offline Support -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ========================================================================
+       PHONG BÌ THƯ TƯƠNG TÁC 3D (OVERLAY ENVELOPE)
+       Khi vừa vào trang, phong bì che toàn màn hình. Khách chạm vào con dấu sáp
+       để mở nắp thư, nhấc lá thiệp lên và tự động phát nhạc nền.
+       ======================================================================== -->
+  <div id="overlayEnvelope" class="overlay-envelope">
+    <div class="envelope-stage">
+      <div class="envelope-shadow"></div>
+      <div id="envelopeWrapper" class="envelope-wrapper close">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+
+        <!-- Con Dấu Sáp Mạ Vàng -->
+        <div id="waxSeal" class="wax-seal" style="background-image: url('assets/images/wax-seal.webp');"></div>
+
+        <!-- Lá Thư Bên Trong Phong Bì -->
+        <div class="envelope-letter">
+          <p class="envelope-letter-title">Thiệp Mời Cưới</p>
+          <h2 id="envelopeCoupleNames" class="envelope-letter-names">Trường Huy & Phương Thảo</h2>
+          <p class="envelope-letter-sub">Save The Date · 28.11.2026</p>
+        </div>
+
+        <!-- Trái Tim Bay Khi Mở Thư -->
+        <div class="hearts-container">
+          <div class="heart heart-1"></div>
+          <div class="heart heart-2"></div>
+          <div class="heart heart-3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="envelope-hint">
+      <span>✉️</span> Chạm vào con dấu sáp để mở thiệp
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       NÚT ĐĨA NHẠC NỔI (FLOATING MUSIC CONTROLLER)
+       ======================================================================== -->
+  <div id="musicController" class="music-controller" title="Bật/Tắt nhạc nền">
+    <div class="sound-ripple"></div>
+    <div id="musicDisc" class="music-disc">
+      <div class="music-disc-center"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       KHUNG THIỆP CƯỚI CHÍNH (MOBILE CONTAINER)
+       ======================================================================== -->
+  <main class="wedding-app-container">
+
+    <!-- Thanh Chào Khách Mời Cá Nhân Hóa (Hiện khi có ?to=TenKhach) -->
+    <div id="guestGreetingBar" class="guest-greeting-bar">
+      Kính mời: <span id="guestNameDisplay" class="guest-name-highlight">Quý Khách</span> cùng gia đình đến chung vui!
+    </div>
+
+    <!-- 1. Hero Section -->
+    <header class="hero-section">
+      <p class="hero-subtitle">Wedding Invitation</p>
+      <h1 id="heroCoupleNames" class="hero-title">
+        Trường Huy <span>&</span> Phương Thảo
+      </h1>
+
+      <div class="hero-image-wrapper">
+        <img src="assets/images/hero.webp" alt="Ảnh Cưới Cô Dâu Chú Rể" class="hero-image">
+      </div>
+
+      <div>
+        <div id="heroSolarDate" class="hero-date-pill">Thứ Bảy, 28 Tháng 11, 2026</div>
+        <p id="heroLunarDate" class="hero-lunar-date">Ngày 20 tháng 10 năm Bính Ngọ (Âm lịch)</p>
+      </div>
+    </header>
+
+    <!-- 2. Thông tin Phụ mẫu Hai Bên -->
+    <section>
+      <div class="section-header">
+        <span class="section-label">Gia Đình</span>
+        <h2 class="section-title">Hai Bên Phụ Mẫu</h2>
+      </div>
+
+      <div class="parents-card">
+        <!-- Nhà Trai -->
+        <div class="family-box">
+          <h4>Nhà Trai</h4>
+          <p>Ông: <strong id="groomFather">Nguyễn Văn Hùng</strong></p>
+          <p>Bà: <strong id="groomMother">Trần Thị Mai</strong></p>
+          <div class="family-child">
+            <small id="groomChildRole">Trưởng nam</small><br>
+            <span id="groomFullName">Nguyễn Trường Huy</span>
+          </div>
+        </div>
+
+        <!-- Nhà Gái -->
+        <div class="family-box">
+          <h4>Nhà Gái</h4>
+          <p>Ông: <strong id="brideFather">Lê Minh Tuấn</strong></p>
+          <p>Bà: <strong id="brideMother">Phạm Thu Hương</strong></p>
+          <div class="family-child">
+            <small id="brideChildRole">Ái nữ</small><br>
+            <span id="brideFullName">Lê Phương Thảo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Đồng Hồ Đếm Ngược -->
+    <section class="countdown-container">
+      <h3 class="countdown-title">Đếm Ngược Đến Ngày Chung Đôi</h3>
+      <div class="countdown-grid">
+        <div class="countdown-box">
+          <div id="cdDays" class="countdown-number">00</div>
+          <div class="countdown-label">Ngày</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cdHours" class="countdown-number">00</div>
+          <div class="countdown-label">Giờ</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cdMinutes" class="countdown-number">00</div>
+          <div class="countdown-label">Phút</div>
+        </div>
+        <div class="countdown-box">
+          <div id="cdSeconds" class="countdown-number">00</div>
+          <div class="countdown-label">Giây</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Lịch Trình Hôn Lễ (Sự Kiện & Chỉ Đường) -->
+    <section>
+      <div class="section-header">
+        <span class="section-label">Lịch Trình</span>
+        <h2 class="section-title">Thời Gian & Địa Điểm</h2>
+      </div>
+      <div id="eventsContainer" class="events-wrapper">
+        <!-- Javascript tự render từ config.js -->
+      </div>
+    </section>
+
+    <!-- 5. Album Ảnh Cưới -->
+    <section>
+      <div class="section-header">
+        <span class="section-label">Kỷ Niệm</span>
+        <h2 class="section-title">Khoảnh Khắc Hạnh Phúc</h2>
+      </div>
+      <div id="galleryGrid" class="gallery-grid">
+        <!-- Render từ WEDDING_CONFIG.gallery -->
+      </div>
+      <div style="margin: -10px 20px 30px; text-align: center;">
+        <a href="love_story.html" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--accent-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>💖 Xem Hành Trình Yêu & Kỷ Niệm Của Chúng Tôi ➔</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Hộp Mừng Cưới VietQR Động (Napas 24/7) -->
+    <section class="gift-section">
+      <div class="section-header" style="margin-top: 0;">
+        <span class="section-label">Mừng Cưới</span>
+        <h2 class="section-title">Hộp Quà & Chúc Phúc</h2>
+      </div>
+      <p class="gift-desc">Sự hiện diện và lời chúc phúc của quý khách là món quà trân quý nhất dành cho chúng tôi.</p>
+
+      <div id="bankCardsContainer" class="bank-cards-grid">
+        <!-- Javascript tự render từ config.js -->
+      </div>
+    </section>
+
+    <!-- 7. Xác Nhận Tham Dự (RSVP) -->
+    <section class="rsvp-section">
+      <div class="section-header" style="margin-top: 0;">
+        <span class="section-label">Xác Nhận</span>
+        <h2 class="section-title">Phản Hồi Tham Dự</h2>
+      </div>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label for="rsvpName" class="form-label">Tên của bạn *</label>
+          <input type="text" id="rsvpName" class="form-input" placeholder="Nhập họ và tên..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpPhone" class="form-label">Số điện thoại (để gửi ảnh kỷ niệm)</label>
+          <input type="tel" id="rsvpPhone" class="form-input" placeholder="Ví dụ: 0912 345 678">
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpSession" class="form-label">Bạn là khách của ai?</label>
+          <select id="rsvpSession" class="form-input">
+            <option value="Khách Nhà Trai">Khách Nhà Trai (Chú Rể)</option>
+            <option value="Khách Nhà Gái">Khách Nhà Gái (Cô Dâu)</option>
+            <option value="Bạn Chung Cả Hai">Bạn Chung Của Cả Hai</option>
+          </select>
+        </div>
+
+        <div class="rsvp-choice-grid">
+          <button type="button" class="choice-btn active" data-choice="attending">
+            ❤️ Sẽ tham dự
+          </button>
+          <button type="button" class="choice-btn" data-choice="not_attending">
+            💌 Rất tiếc không thể đến
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpCompanions" class="form-label">Số người đi cùng</label>
+          <select id="rsvpCompanions" class="form-input">
+            <option value="0">Đi 1 mình</option>
+            <option value="1">Đi cùng 1 người (+1)</option>
+            <option value="2">Đi cùng 2 người (+2)</option>
+            <option value="3">Gia đình (+3 trở lên)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rsvpWish" class="form-label">Lời chúc gửi đến Cô dâu & Chú rể</label>
+          <textarea id="rsvpWish" class="form-input" rows="3" placeholder="Gửi lời chúc hạnh phúc..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 0.95rem;">
+          Gửi Xác Nhận & Lời Chúc
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="wedding-footer">
+      <p>Trường Huy & Phương Thảo Wedding</p>
+      <p style="margin-top: 4px; font-size: 0.75rem; color: #9c9180;">Cảm ơn vì đã là một phần trong câu chuyện tình yêu của chúng tôi!</p>
+      <div style="margin-top: 16px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <a href="templates.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+          🎨 Kho Mẫu Thiệp Cưới
+        </a>
+        <a href="editor.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+          ✏️ Thiết Kế
+        </a>
+        <a href="dashboard.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+          ⚙️ Quản Trị RSVP
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Lightbox Gallery Modal (Module 1.5) -->
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <button type="button" class="lightbox-nav prev" onclick="navigateLightbox(-1, event)">&#10094;</button>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Ảnh cưới phóng to">
+    </div>
+    <button type="button" class="lightbox-nav next" onclick="navigateLightbox(1, event)">&#10095;</button>
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/rsvp.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Đăng ký Service Worker cho trải nghiệm Offline PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          console.log("[PWA] Service Worker đã đăng ký thành công:", reg.scope);
+        }).catch((err) => {
+          console.log("[PWA] Đăng ký Service Worker thất bại:", err);
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

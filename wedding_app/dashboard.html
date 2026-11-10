@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Quản Trị Khách Mời & RSVP | CineLove Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f8f6f0;
+      --bg-card: #ffffff;
+      --primary: #80142b;
+      --primary-light: #fbebed;
+      --gold: #c5a059;
+      --gold-light: #fcf8ee;
+      --text-main: #2b2b2b;
+      --text-muted: #6e6e6e;
+      --border-color: #e5ded3;
+      --success: #2e7d32;
+      --success-bg: #edf7ed;
+      --danger: #c62828;
+      --danger-bg: #ffebee;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #a3243d);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(128, 20, 43, 0.25);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(128, 20, 43, 0.2);
+    }
+
+    .btn-primary:hover {
+      background-color: #6a1023;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);
+    }
+
+    .btn-gold:hover {
+      background-color: #b08d47;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background-color: #f7f4ee;
+      border-color: var(--gold);
+    }
+
+    .btn-danger-outline {
+      background-color: #ffffff;
+      border-color: #f5c6cb;
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--danger-bg);
+    }
+
+    /* Main Container */
+    .dashboard-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Page Header */
+    .header-panel {
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-info h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .header-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .kpi-card.gold::before { background: var(--gold); }
+    .kpi-card.success::before { background: var(--success); }
+    .kpi-card.danger::before { background: var(--danger); }
+
+    .kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-primary { background: var(--primary-light); color: var(--primary); }
+    .icon-gold { background: var(--gold-light); color: var(--gold); }
+    .icon-success { background: var(--success-bg); color: var(--success); }
+    .icon-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .kpi-content {
+      flex: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2px 0;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Generator Box (Tạo link cá nhân hóa) */
+    .link-generator-card {
+      background: linear-gradient(135deg, #ffffff 0%, #faf6ef 100%);
+      border: 1px solid #ebdcc5;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .link-generator-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .link-generator-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .link-generator-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+      background-color: #ffffff;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+    }
+
+    .generated-link-wrap {
+      margin-top: 12px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--gold);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .generated-link-wrap.active {
+      display: flex;
+    }
+
+    /* Content Area & Table */
+    .content-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-toolbar {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 220px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .select-filter {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-filter:focus {
+      border-color: var(--gold);
+    }
+
+    /* Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background-color: #faf8f5;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background-color: #fdfcf9;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 30px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-success {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-danger {
+      background-color: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge-gray {
+      background-color: #edeae4;
+      color: #635f59;
+    }
+
+    .badge-gold {
+      background-color: var(--gold-light);
+      color: #8c6a28;
+    }
+
+    /* Wish text snippet */
+    .wish-text {
+      max-width: 240px;
+      font-style: italic;
+      color: #555;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background-color: #fce8e8;
+      border-color: #f5c6cb;
+      color: var(--danger);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      color: #cfc6b8;
+    }
+
+    /* Modal Form */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      background: #fbf9f5;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 14px 24px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2b2b2b;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .top-nav { padding: 12px 16px; }
+      .dashboard-container { padding: 18px 14px 40px; }
+      .header-info h1 { font-size: 1.6rem; }
+      .table-toolbar { flex-direction: column; align-items: stretch; }
+      .search-box { max-width: 100%; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="brand-wrap">
+      <div class="brand-logo">💍</div>
+      <div>
+        <div class="brand-title">CineLove Studio</div>
+        <div class="brand-sub">Hệ Thống Quản Trị Khách Mời & RSVP</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="editor.html" target="_blank" class="btn btn-outline">
+        <span>✏️ Trình Thiết Kế</span>
+      </a>
+      <a href="led.html" target="_blank" class="btn btn-gold">
+        <span>📺 Màn Hình LED</span>
+      </a>
+      <a href="compress.html" target="_blank" class="btn btn-outline">
+        <span>⚡ Nén Ảnh</span>
+      </a>
+      <a href="index.html" target="_blank" class="btn btn-outline">
+        <span>👁️ Xem Thiệp</span>
+      </a>
+      <button type="button" class="btn btn-primary" onclick="openAddModal()">
+        <span>+ Thêm Khách</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-container">
+    
+    <!-- Page Header -->
+    <div class="header-panel">
+      <div class="header-info">
+        <h1>Bảng Điều Khiển Lễ Thành Hôn</h1>
+        <p id="weddingSubtitle">Trường Huy & Phương Thảo · 28 Tháng 12, 2026</p>
+      </div>
+      <div>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Quy mô tính mâm:</span>
+        <select id="tableSizeSelect" class="select-filter" style="margin-left: 6px;" onchange="updateDashboard()">
+          <option value="10">Mâm 10 Khách</option>
+          <option value="6">Mâm 6 Khách</option>
+          <option value="12">Mâm 12 Khách</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon icon-primary">📊</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Tổng Lượt Phản Hồi</div>
+          <div id="kpiTotal" class="kpi-value">0</div>
+          <div class="kpi-sub">Lượt khách đã gửi phản hồi</div>
+        </div>
+      </div>
+
+      <div class="kpi-card success">
+        <div class="kpi-icon icon-success">💚</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Khách Xác Nhận Đến</div>
+          <div id="kpiAttending" class="kpi-value">0</div>
+          <div id="kpiAttendeesDetail" class="kpi-sub">Bao gồm 0 người đi cùng</div>
+        </div>
+      </div>
+
+      <div class="kpi-card danger">
+        <div class="kpi-icon icon-danger">💔</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Khách Báo Bận</div>
+          <div id="kpiDeclined" class="kpi-value">0</div>
+          <div class="kpi-sub">Gửi lời chúc từ xa</div>
+        </div>
+      </div>
+
+      <div class="kpi-card gold">
+        <div class="kpi-icon icon-gold">🍲</div>
+        <div class="kpi-content">
+          <div class="kpi-label">Ước Tính Mâm Cỗ</div>
+          <div id="kpiTables" class="kpi-value">0</div>
+          <div id="kpiTableDetail" class="kpi-sub">Dự trù đặt cỗ nhà hàng</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generator: Tạo Link Cá Nhân Hóa Đích Danh (Module 1.3 & 2.3) -->
+    <section class="link-generator-card">
+      <div class="link-generator-header">
+        <span>⚡</span>
+        <h3>Tạo Nhanh Link Mời Đích Danh Gửi Zalo / Messenger</h3>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">
+        Nhập tên khách mời để hệ thống tự động sinh link mở phong bì khắc tên riêng của khách (Không lo bị trùng tên hay chung chung).
+      </p>
+      <div class="link-generator-form">
+        <input type="text" id="guestNameInput" class="input-field" placeholder="Ví dụ: Anh Nam & Chị Linh, Bác Hùng, Bạn Tuấn...">
+        <button type="button" class="btn btn-gold" onclick="generatePersonalizedLink()">
+          <span>🔗 Tạo & Sao Chép Link</span>
+        </button>
+      </div>
+      <div id="generatedLinkBox" class="generated-link-wrap">
+        <span style="font-weight: 600; color: var(--gold);">Đã tạo:</span>
+        <span id="generatedUrlText" style="flex: 1;"></span>
+        <button type="button" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.76rem;" onclick="copyCurrentLink()">
+          Sao chép
+        </button>
+        <a id="previewLinkBtn" href="#" target="_blank" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.76rem;">
+          Mở thử
+        </a>
+      </div>
+    </section>
+
+    <!-- Data Table Card -->
+    <section class="content-card">
+      <div class="table-toolbar">
+        <div class="filter-group">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo tên hoặc SĐT..." oninput="handleFilterChange()">
+          </div>
+
+          <select id="statusFilter" class="select-filter" onchange="handleFilterChange()">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="Tham dự">Sẽ tham dự</option>
+            <option value="Không thể tham dự">Báo bận / Vắng</option>
+          </select>
+
+          <select id="groupFilter" class="select-filter" onchange="handleFilterChange()">
+            <option value="ALL">Tất cả họ nhà</option>
+            <option value="Khách Nhà Trai">Khách Nhà Trai</option>
+            <option value="Khách Nhà Gái">Khách Nhà Gái</option>
+            <option value="Bạn Chung">Bạn Chung</option>
+          </select>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-outline" onclick="exportToCSV()" title="Xuất file Excel tiếng Việt không lỗi font">
+            <span>📥 Xuất Excel (.CSV)</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" onclick="confirmResetData()" title="Khôi phục lại dữ liệu mẫu">
+            <span>↺ Reset Mẫu</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">STT</th>
+              <th>Khách Mời</th>
+              <th>Số Điện Thoại</th>
+              <th>Phân Loại</th>
+              <th>Trạng Thái</th>
+              <th>Đi Kèm</th>
+              <th>Tổng Suất</th>
+              <th>Lời Chúc Phúc</th>
+              <th>Thời Gian</th>
+              <th style="text-align: center; width: 80px;">Xử Lý</th>
+            </tr>
+          </thead>
+          <tbody id="rsvpTableBody">
+            <!-- Render từ JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon">📭</div>
+        <h4>Chưa có phản hồi nào phù hợp bộ lọc</h4>
+        <p style="font-size: 0.82rem; margin-top: 4px;">Hãy thử tìm kiếm với từ khóa khác hoặc bấm nút thêm khách mới.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Thêm Khách Mời Thủ Công -->
+  <div id="addModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Ghi Nhận Phản Hồi Khách Mời</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()">&times;</button>
+      </div>
+      <form id="manualAddForm" onsubmit="handleManualAdd(event)">
+        <div class="modal-body">
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Họ và Tên Khách Mời *</label>
+            <input type="text" id="mName" class="input-field" style="width: 100%;" required placeholder="Ví dụ: Nguyễn Văn A">
+          </div>
+
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Số Điện Thoại</label>
+            <input type="tel" id="mPhone" class="input-field" style="width: 100%;" placeholder="Ví dụ: 0912 345 678">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Phân Loại</label>
+              <select id="mSession" class="select-filter" style="width: 100%;">
+                <option value="Khách Nhà Trai">Khách Nhà Trai</option>
+                <option value="Khách Nhà Gái">Khách Nhà Gái</option>
+                <option value="Bạn Chung Cả Hai">Bạn Chung Cả Hai</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Trạng Thái</label>
+              <select id="mStatus" class="select-filter" style="width: 100%;">
+                <option value="Tham dự">Sẽ tham dự</option>
+                <option value="Không thể tham dự">Không thể tham dự</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Số Người Đi Cùng</label>
+            <select id="mCompanions" class="select-filter" style="width: 100%;">
+              <option value="0">Đi 1 mình (0 đi kèm)</option>
+              <option value="1">Đi cùng 1 người (+1)</option>
+              <option value="2">Đi cùng 2 người (+2)</option>
+              <option value="3">Gia đình (+3)</option>
+              <option value="4">Gia đình (+4)</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 6px;">Lời Chúc</label>
+            <textarea id="mWish" class="input-field" style="width: 100%; height: 75px; resize: none;" placeholder="Lời nhắn hoặc chúc phúc..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeAddModal()">Hủy Bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu Phản Hồi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toastMsg">Thông báo</span>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // Dữ liệu mẫu khởi tạo sẵn nếu chưa có phản hồi nào
+    const DEFAULT_SEED_DATA = [
+      {
+        id: "rsvp-1",
+        name: "Trần Quốc Bảo",
+        phone: "0908 123 456",
+        session: "Khách Nhà Trai",
+        status: "Tham dự",
+        companions: "1",
+        wish: "Chúc hai bạn sớm sinh quý tử, trăm năm hòa hợp!",
+        timestamp: "10/11/2026 09:30:15"
+      },
+      {
+        id: "rsvp-2",
+        name: "Chị Mai & Gia đình",
+        phone: "0918 789 654",
+        session: "Khách Nhà Gái",
+        status: "Tham dự",
+        companions: "3",
+        wish: "Mừng ngày hạnh phúc của hai em! Luôn ngọt ngào như ngày đầu nhé.",
+        timestamp: "10/11/2026 10:15:40"
+      },
+      {
+        id: "rsvp-3",
+        name: "Hoàng Tuấn (Đồng nghiệp FPT)",
+        phone: "0977 445 221",
+        session: "Khách Nhà Trai",
+        status: "Tham dự",
+        companions: "0",
+        wish: "Chúc chú rể Trường Huy vững vàng làm chỗ dựa cho vợ đẹp nha!",
+        timestamp: "10/11/2026 11:00:22"
+      },
+      {
+        id: "rsvp-4",
+        name: "Lê Minh Trí (Du học sinh)",
+        phone: "0934 889 001",
+        session: "Bạn Chung Cả Hai",
+        status: "Không thể tham dự",
+        companions: "0",
+        wish: "Rất tiếc vì đang ở Nhật không về dự được. Đã gửi phong bao qua QR nhé, chúc mừng hạnh phúc hai bạn!",
+        timestamp: "10/11/2026 12:45:00"
+      },
+      {
+        id: "rsvp-5",
+        name: "Bác Hùng & Bác Gái",
+        phone: "0912 334 556",
+        session: "Khách Nhà Gái",
+        status: "Tham dự",
+        companions: "1",
+        wish: "Chúc hai cháu đầu bạc răng long, con đàn cháu đống.",
+        timestamp: "10/11/2026 14:20:10"
+      }
+    ];
+
+    let rsvpList = [];
+
+    // Khởi tạo
+    window.addEventListener("DOMContentLoaded", () => {
+      // Đọc tiêu đề từ config
+      if (typeof WEDDING_CONFIG !== "undefined") {
+        document.getElementById("weddingSubtitle").innerText = 
+          `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} · ${WEDDING_CONFIG.eventDate.solar.day} Tháng ${WEDDING_CONFIG.eventDate.solar.month}, ${WEDDING_CONFIG.eventDate.solar.year}`;
+      }
+
+      loadData();
+      updateDashboard();
+    });
+
+    function loadData() {
+      const stored = localStorage.getItem("wedding_rsvps");
+      if (!stored || stored === "[]") {
+        rsvpList = [...DEFAULT_SEED_DATA];
+        localStorage.setItem("wedding_rsvps", JSON.stringify(rsvpList));
+      } else {
+        try {
+          rsvpList = JSON.parse(stored);
+        } catch (e) {
+          rsvpList = [...DEFAULT_SEED_DATA];
+        }
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem("wedding_rsvps", JSON.stringify(rsvpList));
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").innerText = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function updateDashboard() {
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+      const groupFilter = document.getElementById("groupFilter").value;
+      const tableCapacity = parseInt(document.getElementById("tableSizeSelect").value, 10) || 10;
+
+      // Tính toán KPIs trên toàn bộ tập dữ liệu
+      let totalResponses = rsvpList.length;
+      let totalAttendingGuests = 0;
+      let totalAttendeesCount = 0; // Gồm khách + người đi cùng
+      let totalDeclined = 0;
+
+      rsvpList.forEach(item => {
+        const isAttending = item.status === "Tham dự";
+        if (isAttending) {
+          totalAttendingGuests += 1;
+          const companions = parseInt(item.companions, 10) || 0;
+          totalAttendeesCount += (1 + companions);
+        } else {
+          totalDeclined += 1;
+        }
+      });
+
+      const estimatedTables = (totalAttendeesCount / tableCapacity).toFixed(1);
+
+      document.getElementById("kpiTotal").innerText = totalResponses;
+      document.getElementById("kpiAttending").innerText = totalAttendeesCount;
+      document.getElementById("kpiAttendeesDetail").innerText = `${totalAttendingGuests} thiệp mời + ${totalAttendeesCount - totalAttendingGuests} người đi cùng`;
+      document.getElementById("kpiDeclined").innerText = totalDeclined;
+      document.getElementById("kpiTables").innerText = estimatedTables;
+      document.getElementById("kpiTableDetail").innerText = `Dự kiến ~${Math.ceil(totalAttendeesCount / tableCapacity)} mâm (${tableCapacity} người/mâm)`;
+
+      // Lọc danh sách hiển thị
+      const filtered = rsvpList.filter(item => {
+        const matchSearch = !search || 
+          (item.name && item.name.toLowerCase().includes(search)) || 
+          (item.phone && item.phone.toLowerCase().includes(search));
+
+        const matchStatus = statusFilter === "ALL" || item.status === statusFilter;
+        const matchGroup = groupFilter === "ALL" || (item.session && item.session.includes(groupFilter));
+
+        return matchSearch && matchStatus && matchGroup;
+      });
+
+      renderTable(filtered);
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById("rsvpTableBody");
+      const empty = document.getElementById("emptyState");
+      tbody.innerHTML = "";
+
+      if (list.length === 0) {
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      list.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        const companions = parseInt(item.companions, 10) || 0;
+        const totalPersons = item.status === "Tham dự" ? (1 + companions) : 0;
+
+        const statusBadge = item.status === "Tham dự"
+          ? `<span class="badge badge-success">✓ Sẽ đến</span>`
+          : `<span class="badge badge-danger">✗ Báo bận</span>`;
+
+        const groupBadge = item.session && item.session.includes("Trai")
+          ? `<span class="badge badge-gold">Nhà Trai</span>`
+          : item.session && item.session.includes("Gái")
+          ? `<span class="badge badge-primary" style="background:#f9e8ec; color:#80142b;">Nhà Gái</span>`
+          : `<span class="badge badge-gray">${item.session || "Khách"}</span>`;
+
+        tr.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>
+            <div style="font-weight: 600; color: var(--primary);">${escapeHtml(item.name)}</div>
+          </td>
+          <td>${item.phone ? `<a href="tel:${escapeHtml(item.phone)}" style="color: inherit; text-decoration: none;">${escapeHtml(item.phone)}</a>` : '<span style="color:#aaa;">Chưa có</span>'}</td>
+          <td>${groupBadge}</td>
+          <td>${statusBadge}</td>
+          <td>+${companions}</td>
+          <td><strong>${totalPersons}</strong> suất</td>
+          <td>
+            <div class="wish-text" title="${escapeHtml(item.wish || '')}">${escapeHtml(item.wish || '—')}</div>
+          </td>
+          <td style="font-size: 0.74rem; color: var(--text-muted);">${escapeHtml(item.timestamp || '—')}</td>
+          <td style="text-align: center;">
+            <div class="action-icons">
+              <button type="button" class="action-btn" onclick="deleteRsvp('${item.id}')" title="Xóa phản hồi">
+                🗑️
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleFilterChange() {
+      updateDashboard();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str.replace(/[&<>"']/g, function(m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m];
+      });
+    }
+
+    function deleteRsvp(id) {
+      if (confirm("Bạn có chắc chắn muốn xóa phản hồi này không?")) {
+        rsvpList = rsvpList.filter(item => item.id !== id);
+        saveData();
+        updateDashboard();
+        toast("Đã xóa phản hồi thành công!");
+      }
+    }
+
+    function confirmResetData() {
+      if (confirm("Khôi phục danh sách về dữ liệu mẫu ban đầu? (Dữ liệu hiện tại sẽ được thay thế)")) {
+        rsvpList = [...DEFAULT_SEED_DATA];
+        saveData();
+        updateDashboard();
+        toast("Đã đặt lại dữ liệu mẫu!");
+      }
+    }
+
+    // Modal Thêm Khách
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("active");
+      document.getElementById("mName").focus();
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("active");
+      document.getElementById("manualAddForm").reset();
+    }
+
+    function handleManualAdd(e) {
+      e.preventDefault();
+      const name = document.getElementById("mName").value.trim();
+      const phone = document.getElementById("mPhone").value.trim();
+      const session = document.getElementById("mSession").value;
+      const status = document.getElementById("mStatus").value;
+      const companions = document.getElementById("mCompanions").value;
+      const wish = document.getElementById("mWish").value.trim();
+
+      const newRecord = {
+        id: "rsvp-" + Date.now(),
+        name,
+        phone,
+        session,
+        status,
+        companions,
+        wish,
+        timestamp: new Date().toLocaleString("vi-VN")
+      };
+
+      rsvpList.unshift(newRecord);
+      saveData();
+      closeAddModal();
+      updateDashboard();
+      toast(`Đã thêm khách: ${name}`);
+    }
+
+    // Generator Link Zalo Cá Nhân Hóa (Module 1.3 & 2.3)
+    let lastGeneratedUrl = "";
+    function generatePersonalizedLink() {
+      const nameInput = document.getElementById("guestNameInput");
+      const guestName = nameInput.value.trim();
+      if (!guestName) {
+        toast("Vui lòng nhập tên khách mời!");
+        nameInput.focus();
+        return;
+      }
+
+      const baseUrl = window.location.origin + window.location.pathname.replace("dashboard.html", "index.html");
+      const finalUrl = `${baseUrl}?to=${encodeURIComponent(guestName)}`;
+      lastGeneratedUrl = finalUrl;
+
+      document.getElementById("generatedUrlText").innerText = finalUrl;
+      document.getElementById("previewLinkBtn").href = finalUrl;
+      document.getElementById("generatedLinkBox").classList.add("active");
+
+      // Copy luôn vào clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalUrl).then(() => {
+          toast(`Đã tạo & sao chép link mời cho: ${guestName}`);
+        });
+      } else {
+        toast(`Đã tạo link mời cho: ${guestName}`);
+      }
+    }
+
+    function copyCurrentLink() {
+      if (lastGeneratedUrl && navigator.clipboard) {
+        navigator.clipboard.writeText(lastGeneratedUrl).then(() => {
+          toast("Đã sao chép link vào clipboard!");
+        });
+      }
+    }
+
+    // Xuất Excel (.CSV với UTF-8 BOM chuẩn 100% không vỡ font tiếng Việt)
+    function exportToCSV() {
+      if (rsvpList.length === 0) {
+        toast("Không có dữ liệu để xuất!");
+        return;
+      }
+
+      let csvContent = "\uFEFF"; // UTF-8 BOM để Excel tự nhận diện Unicode
+      csvContent += "STT,Họ Và Tên,Số Điện Thoại,Họ Nhà,Trạng Thái,Người Đi Cùng,Tổng Suất Ăn,Lời Chúc Phúc,Thời Gian Gửi\r\n";
+
+      rsvpList.forEach((item, idx) => {
+        const companions = parseInt(item.companions, 10) || 0;
+        const total = item.status === "Tham dự" ? (1 + companions) : 0;
+        const safeName = `"${(item.name || '').replace(/"/g, '""')}"`;
+        const safePhone = `"'${item.phone || ''}"`; // Thêm nháy đơn giữ số 0
+        const safeSession = `"${(item.session || '').replace(/"/g, '""')}"`;
+        const safeStatus = `"${(item.status || '').replace(/"/g, '""')}"`;
+        const safeWish = `"${(item.wish || '').replace(/"/g, '""')}"`;
+        const safeTime = `"${(item.timestamp || '').replace(/"/g, '""')}"`;
+
+        csvContent += `${idx + 1},${safeName},${safePhone},${safeSession},${safeStatus},${companions},${total},${safeWish},${safeTime}\r\n`;
+      });
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.setAttribute("download", `DS_KhachMoi_DamCuoi_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      toast("Đã xuất file Excel (.CSV) thành công!");
+    }
+  </script>
+</body>
+</html>
+

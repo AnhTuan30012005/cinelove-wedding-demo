@@ -1,0 +1,991 @@
+/* ==========================================================================
+   STYLE.CSS - BỐ CỤC & THIẾT KẾ THIỆP CƯỚI CAO CẤP (MOBILE-FIRST)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-cream: #faf7f2;
+  --bg-card: #ffffff;
+  --text-dark: #2a2723;
+  --text-muted: #7d7568;
+  --color-primary: #790b0b; /* Màu đỏ rượu vang / đỏ nhung đám cưới */
+  --color-primary-light: #942525;
+  --accent-gold: #c5a059;   /* Màu vàng kim sang trọng */
+  --accent-gold-light: #f4ecdc;
+  --border-subtle: #eae3d7;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(42, 39, 35, 0.08);
+  --shadow-lg: 0 16px 40px rgba(42, 39, 35, 0.12);
+}
+
+/* ==========================================================================
+   THEME PRESETS (GIAI ĐOẠN 4: MULTI-THEMES)
+   ========================================================================== */
+/* 1. Classic Ivory (Mặc định) */
+body[data-theme="classic-ivory"], body:not([data-theme]) {
+  --bg-cream: #faf7f2;
+  --bg-card: #ffffff;
+  --text-dark: #2a2723;
+  --text-muted: #7d7568;
+  --color-primary: #790b0b;
+  --color-primary-light: #942525;
+  --accent-gold: #c5a059;
+  --accent-gold-light: #f4ecdc;
+  --border-subtle: #eae3d7;
+}
+
+/* 2. Modern Navy (Xanh Navy Sang Trọng) */
+body[data-theme="modern-navy"] {
+  --bg-cream: #f2f5f9;
+  --bg-card: #ffffff;
+  --text-dark: #1b263b;
+  --text-muted: #64748b;
+  --color-primary: #1e3a8a;
+  --color-primary-light: #2563eb;
+  --accent-gold: #d4af37;
+  --accent-gold-light: #fef9e7;
+  --border-subtle: #dbe4ee;
+}
+
+/* 3. Vintage Rustic (Mộc Mạc Hoài Cổ) */
+body[data-theme="vintage-rustic"] {
+  --bg-cream: #f4eee5;
+  --bg-card: #fcf9f4;
+  --text-dark: #3e2723;
+  --text-muted: #795548;
+  --color-primary: #5d4037;
+  --color-primary-light: #795548;
+  --accent-gold: #a1887f;
+  --accent-gold-light: #efebe9;
+  --border-subtle: #d7ccc8;
+}
+
+/* 4. Cinematic Dark (Huyền Bí Điện Ảnh) */
+body[data-theme="cinematic-dark"] {
+  --bg-cream: #141417;
+  --bg-card: #1f1f24;
+  --text-dark: #f3f3f6;
+  --text-muted: #9e9ea7;
+  --color-primary: #d4af37;
+  --color-primary-light: #e6c86e;
+  --accent-gold: #e63946;
+  --accent-gold-light: #2a2224;
+  --border-subtle: #2d2d35;
+}
+
+body[data-theme="cinematic-dark"] .envelope-preview-section {
+  background: #0d0d0f;
+}
+
+body[data-theme="cinematic-dark"] .bank-card,
+body[data-theme="cinematic-dark"] .event-card,
+body[data-theme="cinematic-dark"] .blessing-card {
+  background: #1c1c22;
+  color: #f3f3f6;
+  border-color: #2e2e38;
+}
+
+body[data-theme="cinematic-dark"] .form-input {
+  background: #25252d;
+  color: #f3f3f6;
+  border-color: #383844;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'CineLove SN Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #211f1c; /* Nền tối ở màn hình lớn để làm nổi bật khung điện thoại */
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. KHUNG THIỆP DI ĐỘNG (MOBILE CONTAINER)
+   ========================================================================== */
+.wedding-app-container {
+  width: 100%;
+  max-width: 480px; /* Chuẩn tỷ lệ màn hình điện thoại cao cấp */
+  background-color: var(--bg-cream);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* ==========================================================================
+   2. NÚT NHẠC NỀN XOAY ĐĨA (FLOATING AUDIO CONTROLLER)
+   ========================================================================== */
+.music-controller {
+  position: fixed;
+  top: 20px;
+  right: calc(50% - 220px);
+  z-index: 999;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .music-controller {
+    right: 16px;
+  }
+}
+
+.music-disc {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: url('../assets/images/audio-disc.png') center/contain no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+.music-disc-center {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+}
+
+/* ==========================================================================
+   3. PHONG BÌ THƯ TƯƠNG TÁC 3D (OVERLAY ENVELOPE)
+   ========================================================================== */
+.overlay-envelope {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, rgba(30, 28, 25, 0.95), rgba(15, 14, 12, 0.98));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-stage {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-shadow {
+  position: absolute;
+  width: 300px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(6px);
+  animation: shadowScale 3s ease-in-out infinite;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: var(--color-primary);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+/* Nắp trên phong bì */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 110px solid var(--color-primary);
+  border-bottom: 90px solid transparent;
+  z-index: 5;
+}
+
+/* Túi phong bì */
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid var(--color-primary-light);
+  border-right: 150px solid var(--color-primary-light);
+  border-bottom: 100px solid #6b0808;
+  border-top: 100px solid transparent;
+  border-radius: 0 0 8px 8px;
+  z-index: 3;
+}
+
+/* Con dấu sáp */
+.wax-seal {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 10;
+  border-radius: 50%;
+  animation: sealPulse 2s infinite;
+}
+
+/* Lá thư nằm trong phong bì */
+.envelope-letter {
+  position: absolute;
+  width: 270px;
+  height: 180px;
+  left: 15px;
+  bottom: 10px;
+  background: #ffffff;
+  border-radius: 6px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.envelope-letter-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.envelope-letter-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
+.envelope-letter-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* Trái tim bay */
+.hearts-container {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #d00000;
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #d00000;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -8px;
+  left: 0;
+}
+
+.heart::after {
+  left: 8px;
+  top: 0;
+}
+
+.heart-1 { left: 20%; }
+.heart-2 { left: 50%; }
+.heart-3 { left: 80%; }
+
+.envelope-hint {
+  margin-top: 32px;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   4. NỘI DUNG THIỆP CHÍNH (MAIN INVITATION CONTENT)
+   ========================================================================== */
+
+/* Banner Chào Khách Mời Cá Nhân Hóa (?to=...) */
+.guest-greeting-bar {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: #fff;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.guest-name-highlight {
+  font-weight: 700;
+  color: #ffd89b;
+  text-transform: capitalize;
+  font-size: 1rem;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.hero-title span {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin: 4px 0;
+}
+
+.hero-image-wrapper {
+  position: relative;
+  margin: 0 auto 30px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4 / 5;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hero-date-pill {
+  display: inline-block;
+  background: var(--bg-card);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.hero-lunar-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Section Title Chung */
+.section-header {
+  text-align: center;
+  margin: 40px 20px 24px;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Thông tin hai họ */
+.parents-card {
+  margin: 0 20px 30px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  text-align: center;
+}
+
+.family-box h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.family-box p {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+}
+
+.family-box .family-child {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   5. BỘ ĐẾM NGƯỢC (COUNTDOWN TIMER)
+   ========================================================================== */
+.countdown-container {
+  margin: 0 20px 30px;
+  background: linear-gradient(145deg, #ffffff, #f7f3ec);
+  border-radius: var(--radius-lg);
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.countdown-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-box {
+  background: var(--bg-card);
+  padding: 12px 6px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.countdown-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   6. LỊCH TRÌNH SỰ KIỆN (EVENT CARDS)
+   ========================================================================== */
+.events-wrapper {
+  margin: 0 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-gold);
+}
+
+.event-time-badge {
+  display: inline-block;
+  background: var(--accent-gold-light);
+  color: #79571b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+}
+
+.event-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.event-venue {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.event-address {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.event-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-light);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-gold-light);
+}
+
+/* ==========================================================================
+   7. ALBUM ẢNH CƯỚI (GALLERY)
+   ========================================================================== */
+.gallery-grid {
+  margin: 0 20px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Lightbox Modal (Module 1.5) */
+.lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.lightbox-modal.active {
+  display: flex;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.25s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10002;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 10002;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.lightbox-nav.prev {
+  left: 15px;
+}
+
+.lightbox-nav.next {
+  right: 15px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 20px;
+  color: #ddd;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+  width: 100%;
+  z-index: 10002;
+}
+
+/* ==========================================================================
+   8. HỘP MỪNG CƯỚI VIETQR ĐỘNG (GIFT BOX & BANK QR)
+   ========================================================================== */
+.gift-section {
+  margin: 0 20px 30px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.gift-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.bank-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bank-card {
+  background: var(--bg-cream);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.bank-qr-img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  margin: 10px auto;
+  display: block;
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.bank-owner-badge {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.bank-info-row {
+  font-size: 0.85rem;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.copy-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   9. FORM XÁC NHẬN THAM DỰ (RSVP FORM)
+   ========================================================================== */
+.rsvp-section {
+  margin: 0 20px 30px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+}
+
+.rsvp-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.choice-btn {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-cream);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.choice-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* Toast Thông báo */
+.toast-notice {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(33, 31, 28, 0.95);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 10000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+.toast-notice.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Footer */
+.wedding-footer {
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PRINT STYLES (@media print) - IN THIỆP GIẤY HOẶC XUẤT FILE PDF
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .wedding-app-container {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .overlay-envelope,
+  .music-controller,
+  .toast-notice,
+  .lightbox-modal,
+  .rsvp-section,
+  .btn,
+  .wedding-footer div,
+  footer {
+    display: none !important;
+  }
+
+  .main-invitation {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .event-card, .bank-card, .family-info-card {
+    page-break-inside: avoid;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+}
+

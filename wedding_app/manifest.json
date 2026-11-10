@@ -1,0 +1,22 @@
+{
+  "name": "Trường Huy & Phương Thảo - Lễ Thành Hôn",
+  "short_name": "Thiệp Cưới",
+  "description": "Thiệp cưới số cao cấp - Trường Huy & Phương Thảo",
+  "start_url": "index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f2",
+  "theme_color": "#790b0b",
+  "icons": [
+    {
+      "src": "assets/images/wax-seal.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "assets/images/wax-seal.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

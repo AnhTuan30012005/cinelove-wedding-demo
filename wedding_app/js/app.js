@@ -1,0 +1,241 @@
+/**
+ * APP.JS - BỘ ĐIỀU PHỐI CHÍNH CỦA THIỆP CƯỚI
+ * Ráp nối cấu hình config.js, cá nhân hóa URL (?to=...), VietQR, và các module
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  // 0. Khởi tạo Theme giao diện (Multi-themes: classic-ivory, modern-navy, vintage-rustic, cinematic-dark)
+  const urlTheme = new URLSearchParams(window.location.search).get("theme");
+  const selectedTheme = urlTheme || WEDDING_CONFIG.theme || "classic-ivory";
+  document.body.setAttribute("data-theme", selectedTheme);
+
+  // 1. Khởi tạo Trình phát nhạc nền
+  const audioApp = new WeddingAudio(WEDDING_CONFIG.music.src);
+
+  // 2. Khởi tạo Phong bì thư 3D
+  initEnvelope(audioApp);
+
+  // 3. Khởi tạo Đồng hồ đếm ngược
+  initCountdown(WEDDING_CONFIG.eventDate.solar);
+
+  // 4. Khởi tạo RSVP & Clipboard
+  initRSVP();
+
+  // 5. Cá nhân hóa tên khách mời từ URL (?to=... hoặc ?guest=...)
+  handlePersonalizedGuestName();
+
+  // 6. Hiển thị thông tin thiệp từ WEDDING_CONFIG
+  renderWeddingData();
+});
+
+/**
+ * MODULE 1.3: CÁ NHÂN HÓA TÊN KHÁCH MỜI
+ * Đọc tham số ?to=Anh+Nam hoặc ?guest=Chị+Lan trên URL
+ */
+function handlePersonalizedGuestName() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const rawGuestName = urlParams.get("to") || urlParams.get("guest");
+
+  const guestNameElement = document.getElementById("guestNameDisplay");
+  const guestGreetingBar = document.getElementById("guestGreetingBar");
+  const rsvpNameInput = document.getElementById("rsvpName");
+
+  if (rawGuestName) {
+    const cleanGuestName = decodeURIComponent(rawGuestName.replace(/\+/g, " ")).trim();
+    if (guestNameElement) {
+      guestNameElement.innerText = cleanGuestName;
+    }
+    if (rsvpNameInput) {
+      rsvpNameInput.value = cleanGuestName;
+    }
+  } else {
+    if (guestGreetingBar) {
+      guestGreetingBar.style.display = "none";
+    }
+  }
+}
+
+/**
+ * HIỂN THỊ DỮ LIỆU TỪ WEDDING_CONFIG VÀO DOM
+ */
+function renderWeddingData() {
+  // Tên cặp đôi
+  const coupleNames = `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name}`;
+  document.title = `${coupleNames} - Thiệp Cưới Online`;
+
+  const heroNamesEl = document.getElementById("heroCoupleNames");
+  if (heroNamesEl) {
+    heroNamesEl.innerHTML = `${WEDDING_CONFIG.groom.name} <span>&</span> ${WEDDING_CONFIG.bride.name}`;
+  }
+
+  // Phong bì thư
+  const envCoupleEl = document.getElementById("envelopeCoupleNames");
+  if (envCoupleEl) {
+    envCoupleEl.innerHTML = `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name}`;
+  }
+
+  // Ngày cưới hiển thị
+  const solarDateEl = document.getElementById("heroSolarDate");
+  const lunarDateEl = document.getElementById("heroLunarDate");
+  if (solarDateEl) solarDateEl.innerText = WEDDING_CONFIG.eventDate.solarDisplay;
+  if (lunarDateEl) lunarDateEl.innerText = WEDDING_CONFIG.eventDate.lunarDisplay;
+
+  // Thông tin phụ mẫu hai bên
+  const groomFatherEl = document.getElementById("groomFather");
+  const groomMotherEl = document.getElementById("groomMother");
+  const groomChildRole = document.getElementById("groomChildRole");
+  const groomNameEl = document.getElementById("groomFullName");
+
+  if (groomFatherEl) groomFatherEl.innerText = WEDDING_CONFIG.groom.father;
+  if (groomMotherEl) groomMotherEl.innerText = WEDDING_CONFIG.groom.mother;
+  if (groomChildRole) groomChildRole.innerText = WEDDING_CONFIG.groom.role;
+  if (groomNameEl) groomNameEl.innerText = WEDDING_CONFIG.groom.fullName;
+
+  const brideFatherEl = document.getElementById("brideFather");
+  const brideMotherEl = document.getElementById("brideMother");
+  const brideChildRole = document.getElementById("brideChildRole");
+  const brideNameEl = document.getElementById("brideFullName");
+
+  if (brideFatherEl) brideFatherEl.innerText = WEDDING_CONFIG.bride.father;
+  if (brideMotherEl) brideMotherEl.innerText = WEDDING_CONFIG.bride.mother;
+  if (brideChildRole) brideChildRole.innerText = WEDDING_CONFIG.bride.role;
+  if (brideNameEl) brideNameEl.innerText = WEDDING_CONFIG.bride.fullName;
+
+  // Render Danh sách sự kiện (Lễ Vu Quy & Tiệc Cưới)
+  renderEvents();
+
+  // Render Hộp mừng cưới VietQR
+  renderBankCards();
+
+  // Render Album Ảnh Cưới (Module 1.5)
+  renderGallery();
+}
+
+/**
+ * RENDER DANH SÁCH LỊCH TRÌNH SỰ KIỆN
+ */
+function renderEvents() {
+  const container = document.getElementById("eventsContainer");
+  if (!container) return;
+
+  container.innerHTML = "";
+  WEDDING_CONFIG.events.forEach((ev) => {
+    const card = document.createElement("div");
+    card.className = "event-card";
+    const iconSrc = (ev.title && ev.title.includes("VU QUY")) ? "assets/images/icon-ring.png" : "assets/images/icon-cheers.png";
+    card.innerHTML = `
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <span class="event-time-badge">${ev.time}</span>
+        <img src="${iconSrc}" alt="Event Icon" style="width: 34px; height: 34px; object-fit: contain;" />
+      </div>
+      <h3 class="event-name">${ev.title}</h3>
+      <p class="event-venue">${ev.venue}</p>
+      <p class="event-address">${ev.address}</p>
+      <div class="event-actions">
+        <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          📍 Chỉ đường Google Maps
+        </a>
+        <button type="button" class="btn btn-primary" onclick="downloadCalendarEvent('${ev.calendarTitle}', '${ev.venue}', '${ev.address}', '${WEDDING_CONFIG.eventDate.solar}')">
+          📅 Thêm vào Lịch
+        </button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/**
+ * RENDER HỘP MỪNG CƯỚI VIETQR ĐỘNG (CHUẨN NAPAS 24/7)
+ */
+function renderBankCards() {
+  const container = document.getElementById("bankCardsContainer");
+  if (!container) return;
+
+  container.innerHTML = "";
+  WEDDING_CONFIG.bankAccounts.forEach((acc) => {
+    // URL sinh mã VietQR chuẩn Napas 24/7 tự động
+    const qrUrl = `https://img.vietqr.io/image/${acc.bankBin}-${acc.accountNumber}-compact2.png?amount=0&addInfo=Mung%20cuoi%20${encodeURIComponent(WEDDING_CONFIG.groom.name + " " + WEDDING_CONFIG.bride.name)}&accountName=${encodeURIComponent(acc.name)}`;
+
+    const card = document.createElement("div");
+    card.className = "bank-card";
+    card.innerHTML = `
+      <span class="bank-owner-badge">Mừng cưới ${acc.owner}</span>
+      <img src="${qrUrl}" alt="VietQR ${acc.bankName}" class="bank-qr-img" loading="lazy" />
+      <div class="bank-info-row">
+        <strong>Ngân hàng:</strong> <span>${acc.bankName}</span>
+      </div>
+      <div class="bank-info-row">
+        <strong>Chủ TK:</strong> <span>${acc.name}</span>
+      </div>
+      <div class="bank-info-row">
+        <strong>Số TK:</strong> <span>${acc.accountNumber}</span>
+        <button type="button" class="copy-btn" onclick="copyAccountNumber('${acc.accountNumber}', '${acc.bankName}')">Sao chép</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/**
+ * MODULE 1.5: ALBUM ẢNH CƯỚI & TRÌNH XEM PHÓNG TO (LIGHTBOX GALLERY)
+ */
+let currentLightboxIndex = 0;
+
+function renderGallery() {
+  const container = document.getElementById("galleryGrid");
+  if (!container || !WEDDING_CONFIG.gallery) return;
+
+  container.innerHTML = "";
+  WEDDING_CONFIG.gallery.forEach((src, idx) => {
+    const item = document.createElement("div");
+    item.className = "gallery-item";
+    item.innerHTML = `<img src="${src}" alt="Ảnh cưới ${idx + 1}" loading="lazy" />`;
+    item.addEventListener("click", () => openLightbox(idx));
+    container.appendChild(item);
+  });
+}
+
+function openLightbox(index) {
+  const gallery = WEDDING_CONFIG.gallery || [];
+  if (!gallery.length) return;
+
+  currentLightboxIndex = (index + gallery.length) % gallery.length;
+  const modal = document.getElementById("lightboxModal");
+  const img = document.getElementById("lightboxImg");
+  const caption = document.getElementById("lightboxCaption");
+
+  if (modal && img) {
+    img.src = gallery[currentLightboxIndex];
+    if (caption) {
+      caption.innerText = `Khoảnh khắc ${currentLightboxIndex + 1} / ${gallery.length}`;
+    }
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden"; // Khóa cuộn trang khi đang xem ảnh
+  }
+}
+
+function closeLightbox(e) {
+  if (e) e.stopPropagation();
+  const modal = document.getElementById("lightboxModal");
+  if (modal) {
+    modal.classList.remove("active");
+    document.body.style.overflow = ""; // Khôi phục cuộn trang
+  }
+}
+
+function navigateLightbox(dir, e) {
+  if (e) e.stopPropagation();
+  const gallery = WEDDING_CONFIG.gallery || [];
+  if (!gallery.length) return;
+
+  openLightbox(currentLightboxIndex + dir);
+}
+
+// Bắt phím ESC và Mũi tên bàn phím cho Lightbox
+document.addEventListener("keydown", (e) => {
+  const modal = document.getElementById("lightboxModal");
+  if (!modal || !modal.classList.contains("active")) return;
+
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") navigateLightbox(-1);
+  if (e.key === "ArrowRight") navigateLightbox(1);
+});
