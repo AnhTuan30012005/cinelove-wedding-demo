@@ -21,3 +21,4 @@ print(f"Total lines in semantic tree: {len(lines)}")
 for i, line in enumerate(lines):
     if any(k in line.lower() for k in ['lời chúc', 'mừng cưới', 'chia sẻ', 'hoa bay', 'chỉ đường', 'quà mừng']):
         print(f"Line {i}: {line}")
+

@@ -61,314 +61,421 @@
   <link rel="stylesheet" href="assets/fonts/font.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cinelove_core.css">
 </head>
 
 <body>
 
   <!-- ========================================================================
-       PHONG BÌ THƯ TƯƠNG TÁC 3D (OVERLAY ENVELOPE)
-       Khi vừa vào trang, phong bì che toàn màn hình. Khách chạm vào con dấu sáp
-       để mở nắp thư, nhấc lá thiệp lên và tự động phát nhạc nền.
+       CINELOVE AUTHENTIC 3-COLUMN DESKTOP SHELL (FEED LAYOUT)
        ======================================================================== -->
-  <div id="overlayEnvelope" class="overlay-envelope">
-    <div class="envelope-stage">
-      <div class="envelope-shadow"></div>
-      <div id="envelopeWrapper" class="envelope-wrapper close">
-        <div class="envelope-flap"></div>
-        <div class="envelope-pocket"></div>
+  <div class="pc-container feedLayout_feed__jIIvL">
 
-        <!-- Con Dấu Sáp Mạ Vàng -->
-        <div id="waxSeal" class="wax-seal" style="background-image: url('assets/images/wax-seal.webp');"></div>
+    <!-- 1. CỘT TRÁI (LEFT SIDEBAR): THƯƠNG HIỆU & THÔNG TIN TIỆC CƯỚI -->
+    <aside class="feedLayout_side__cEJ5f">
+      <a href="portal.html" class="feedLayout_brand__jp8cJ" title="CineLove Wedding">
+        <img src="assets/images/logo-symbol.svg" alt="CineLove Logo" width="30" height="30">
+        <span>CineLove</span>
+      </a>
 
-        <!-- Lá Thư Bên Trong Phong Bì -->
-        <div class="envelope-letter">
-          <p class="envelope-letter-title">Thiệp Mời Cưới</p>
-          <h2 id="envelopeCoupleNames" class="envelope-letter-names">Trường Huy & Phương Thảo</h2>
-          <p class="envelope-letter-sub">Save The Date · 28.11.2026</p>
-        </div>
-
-        <!-- Trái Tim Bay Khi Mở Thư (CineLove a1, a2, a3) -->
-        <div class="hearts-container">
-          <div class="heart heart-1 a1"></div>
-          <div class="heart heart-2 a2"></div>
-          <div class="heart heart-3 a3"></div>
-        </div>
-      </div>
-    </div>
-    <div class="envelope-hint">
-      <span>- Chạm vào thiệp để mở -</span>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       NÚT ĐĨA NHẠC NỔI CHUẨN CINELOVE (FLOATING AUDIO TOGGLE)
-       ======================================================================== -->
-  <div id="audioControlWrapper" class="audio-control-wrapper" title="Bật/Tắt nhạc nền">
-    <div class="audio-toggle mrotate" id="audioToggle">
-      <img src="assets/images/audio-disc.png" alt="music icon" class="music-icon" />
-      <div class="icon-cancel" id="audioCancelSlash" style="display: none;">
-        <div class="icon-line"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       KHUNG THIỆP CƯỚI CHÍNH (MOBILE CONTAINER)
-       ======================================================================== -->
-  <main class="wedding-app-container">
-
-    <!-- Thanh Chào Khách Mời Cá Nhân Hóa (Hiện khi có ?to=TenKhach) -->
-    <div id="guestGreetingBar" class="guest-greeting-bar">
-      Kính mời: <span id="guestNameDisplay" class="guest-name-highlight">Quý Khách</span> cùng gia đình đến chung vui!
-    </div>
-
-    <!-- 1. Hero Section -->
-    <header class="hero-section">
-      <p class="hero-subtitle">Wedding Invitation</p>
-      <h1 id="heroCoupleNames" class="hero-title">
-        Trường Huy <span>&</span> Phương Thảo
-      </h1>
-
-      <div class="hero-image-wrapper">
-        <img src="assets/images/hero.webp" alt="Ảnh Cưới Cô Dâu Chú Rể" class="hero-image">
+      <div class="feedLayout_info__sg8Nb">
+        <img class="feedLayout_infoCover__g9FMQ" id="sideCoverImg" src="assets/images/hero.webp" alt="Wedding Cover">
+        <h1 class="feedLayout_infoTitle__srkTO" id="sideWeddingTitle">Trường Huy & Phương Thảo Wedding</h1>
+        <p class="feedLayout_infoDesc__WayYb">Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi trong ngày trọng đại nhất cuộc đời.</p>
       </div>
 
-      <div>
-        <div id="heroSolarDate" class="hero-date-pill">Thứ Bảy, 28 Tháng 11, 2026</div>
-        <p id="heroLunarDate" class="hero-lunar-date">Ngày 20 tháng 10 năm Bính Ngọ (Âm lịch)</p>
-      </div>
-    </header>
+      <!-- Quick Navigation Links to Ecosystem Pages -->
+      <nav class="feedLayout_sideNav">
+        <a href="portal.html" class="feedLayout_sideLink">🏛️ Cổng Thiệp Cưới</a>
+        <a href="templates.html" class="feedLayout_sideLink">🎨 Kho 60 Mẫu Thiệp</a>
+        <a href="editor.html" class="feedLayout_sideLink">✏️ Trình Thiết Kế Thiệp</a>
+        <a href="dashboard.html" class="feedLayout_sideLink">📊 Quản Trị RSVP</a>
+        <a href="led.html" class="feedLayout_sideLink">📺 Màn Hình LED Tiệc Cưới</a>
+        <a href="love_story.html" class="feedLayout_sideLink">💖 Chuyện Tình Yêu</a>
+      </nav>
 
-    <!-- 2. Thông tin Phụ mẫu Hai Bên -->
-    <section>
-      <div class="section-header">
-        <span class="section-label">Gia Đình</span>
-        <h2 class="section-title">Hai Bên Phụ Mẫu</h2>
-      </div>
+      <p class="feedLayout_sideFoot__AckKV">© 2026 CineLove · All Rights Reserved</p>
+    </aside>
 
-      <div class="parents-card">
-        <!-- Nhà Trai -->
-        <div class="family-box">
-          <h4>Nhà Trai</h4>
-          <p>Ông: <strong id="groomFather">Nguyễn Văn Hùng</strong></p>
-          <p>Bà: <strong id="groomMother">Trần Thị Mai</strong></p>
-          <div class="family-child">
-            <small id="groomChildRole">Trưởng nam</small><br>
-            <span id="groomFullName">Nguyễn Trường Huy</span>
-          </div>
-        </div>
+    <!-- 2. SÂN KHẤU TRUNG TÂM (STAGE & 500PX MOBILE PHONE SIMULATOR) -->
+    <main class="feedLayout_stage__zQjhY">
+      <div class="feedLayout_cardRow__36Grw">
 
-        <!-- Nhà Gái -->
-        <div class="family-box">
-          <h4>Nhà Gái</h4>
-          <p>Ông: <strong id="brideFather">Lê Minh Tuấn</strong></p>
-          <p>Bà: <strong id="brideMother">Phạm Thu Hương</strong></p>
-          <div class="family-child">
-            <small id="brideChildRole">Ái nữ</small><br>
-            <span id="brideFullName">Lê Phương Thảo</span>
-          </div>
-        </div>
-      </div>
-    </section>
+        <!-- Khung Mô Phỏng Điện Thoại (Phone Simulator Card) -->
+        <div class="pc-content feedLayout_card__Nx6Wg">
+          <div class="feedLayout_cardInner">
 
-    <!-- 3. Đồng Hồ Đếm Ngược -->
-    <section class="countdown-container">
-      <h3 class="countdown-title">Đếm Ngược Đến Ngày Chung Đôi</h3>
-      <div class="countdown-grid">
-        <div class="countdown-box">
-          <div id="cdDays" class="countdown-number">00</div>
-          <div class="countdown-label">Ngày</div>
-        </div>
-        <div class="countdown-box">
-          <div id="cdHours" class="countdown-number">00</div>
-          <div class="countdown-label">Giờ</div>
-        </div>
-        <div class="countdown-box">
-          <div id="cdMinutes" class="countdown-number">00</div>
-          <div class="countdown-label">Phút</div>
-        </div>
-        <div class="countdown-box">
-          <div id="cdSeconds" class="countdown-number">00</div>
-          <div class="countdown-label">Giây</div>
-        </div>
-      </div>
-    </section>
+            <!-- Đĩa Nhạc Quay Nổi Góc Phải Trong Phone Card -->
+            <div id="audio-control-wrapper" class="cursor-pointer" title="Bật/Tắt nhạc nền">
+              <div class="audio-toggle mrotate" id="audioToggle">
+                <img src="assets/images/audio-disc.png" alt="music icon" class="music-icon">
+                <div class="icon-cancel" id="audioCancelSlash" style="display: none;">
+                  <div class="icon-line"></div>
+                </div>
+              </div>
+            </div>
+            <audio id="weddingAudio" src="assets/music/wedding-song.mp3" preload="auto" loop></audio>
 
-    <!-- 4. Lịch Trình Hôn Lễ (Sự Kiện & Chỉ Đường) -->
-    <section id="eventsSection">
-      <div class="section-header">
-        <span class="section-label">Lịch Trình</span>
-        <h2 class="section-title">Thời Gian & Địa Điểm</h2>
-      </div>
-      <div id="eventsContainer" class="events-wrapper">
-        <!-- Javascript tự render từ config.js -->
-      </div>
-    </section>
+            <!-- Lớp Phủ Mở Phong Bì 3D Chuẩn CineLove (Envelope Overlay Stage) -->
+            <div id="envelopeStageOverlay" class="envelope-overlay-stage" title="Chạm để mở thiệp cưới">
+              <div class="envelope-hint-text">- Chạm vào thiệp để mở -</div>
+              <div class="animated-envelope-component">
+                <div class="envelope-shadow"></div>
+                <div id="envelopeContainer" class="envelope-container close">
+                  <div class="front flap"></div>
+                  <div class="front pocket"></div>
+                  <div class="wax-seal" style="background-image: url('assets/images/wax-seal.webp');"></div>
+                  <div class="letter">
+                    <div class="words line1"></div>
+                    <div class="words line2"></div>
+                    <div class="words line3"></div>
+                    <div class="words line4"></div>
+                  </div>
+                  <div class="hearts">
+                    <div class="heart a1"></div>
+                    <div class="heart a2"></div>
+                    <div class="heart a3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <!-- 4.1 Dải Ảnh Cuộn Phim 35mm (CineLove C44 Signature Filmstrip) -->
-    <section class="filmstrip-section">
-      <div class="filmstrip-sprockets"></div>
-      <div class="filmstrip-track" id="filmstripTrack">
-        <!-- Render động từ WEDDING_CONFIG.gallery -->
-      </div>
-      <div class="filmstrip-sprockets"></div>
-    </section>
+            <!-- Khung Cuộn Nội Dung Thiệp Cưới (Scroll Container) -->
+            <div id="appScrollRoot" class="styles_customScroll__X5r6w">
 
-    <!-- 5. Album Ảnh Cưới -->
-    <section>
-      <div class="section-header">
-        <span class="section-label">Kỷ Niệm</span>
-        <h2 class="section-title">Khoảnh Khắc Hạnh Phúc</h2>
-      </div>
-      <div id="galleryGrid" class="gallery-grid">
-        <!-- Render từ WEDDING_CONFIG.gallery -->
-      </div>
-      <div style="margin: -10px 20px 30px; text-align: center;">
-        <a href="love_story.html" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--accent-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>💖 Xem Hành Trình Yêu & Kỷ Niệm Của Chúng Tôi ➔</span>
-        </a>
-      </div>
-    </section>
+              <!-- Thanh Chào Khách Mời Cá Nhân Hóa (Hiện khi có ?to=TenKhach) -->
+              <div id="guestGreetingBar" class="guest-greeting-bar" style="display: none;">
+                Kính mời: <span id="guestNameDisplay" class="guest-name-highlight">Quý Khách</span> cùng gia đình đến chung vui!
+              </div>
 
-    <!-- 6. Hộp Mừng Cưới VietQR Động (Napas 24/7) -->
-    <section class="gift-section">
-      <div class="section-header" style="margin-top: 0;">
-        <span class="section-label">Mừng Cưới</span>
-        <h2 class="section-title">Hộp Quà & Chúc Phúc</h2>
-      </div>
-      <p class="gift-desc">Sự hiện diện và lời chúc phúc của quý khách là món quà trân quý nhất dành cho chúng tôi.</p>
+              <!-- NỘI DUNG THIỆP CHÍNH -->
+              <div class="wedding-app-container">
 
-      <div id="bankCardsContainer" class="bank-cards-grid">
-        <!-- Javascript tự render từ config.js -->
-      </div>
-    </section>
+                <!-- 1. Hero Section -->
+                <header class="hero-section">
+                  <p class="hero-subtitle">Wedding Invitation</p>
+                  <h1 id="heroCoupleNames" class="hero-title">
+                    Trường Huy <span>&</span> Phương Thảo
+                  </h1>
 
-    <!-- 7. Xác Nhận Tham Dự (RSVP) -->
-    <section class="rsvp-section">
-      <div class="section-header" style="margin-top: 0;">
-        <span class="section-label">Xác Nhận</span>
-        <h2 class="section-title">Phản Hồi Tham Dự</h2>
-      </div>
+                  <div class="hero-image-wrapper">
+                    <img src="assets/images/hero.webp" alt="Ảnh Cưới Cô Dâu Chú Rể" class="hero-image">
+                  </div>
 
-      <form id="rsvpForm">
-        <div class="form-group">
-          <label for="rsvpName" class="form-label">Tên của bạn *</label>
-          <input type="text" id="rsvpName" class="form-input" placeholder="Nhập họ và tên..." required>
-        </div>
+                  <div>
+                    <div id="heroSolarDate" class="hero-date-pill">Thứ Bảy, 28 Tháng 11, 2026</div>
+                    <p id="heroLunarDate" class="hero-lunar-date">Ngày 20 tháng 10 năm Bính Ngọ (Âm lịch)</p>
+                  </div>
+                </header>
 
-        <div class="form-group">
-          <label for="rsvpPhone" class="form-label">Số điện thoại (để gửi ảnh kỷ niệm)</label>
-          <input type="tel" id="rsvpPhone" class="form-input" placeholder="Ví dụ: 0912 345 678">
-        </div>
+                <!-- 2. Thông tin Phụ mẫu Hai Bên -->
+                <section>
+                  <div class="section-header">
+                    <span class="section-label">Gia Đình</span>
+                    <h2 class="section-title">Hai Bên Phụ Mẫu</h2>
+                  </div>
 
-        <div class="form-group">
-          <label for="rsvpSession" class="form-label">Bạn là khách của ai?</label>
-          <select id="rsvpSession" class="form-input">
-            <option value="Khách Nhà Trai">Khách Nhà Trai (Chú Rể)</option>
-            <option value="Khách Nhà Gái">Khách Nhà Gái (Cô Dâu)</option>
-            <option value="Bạn Chung Cả Hai">Bạn Chung Của Cả Hai</option>
-          </select>
-        </div>
+                  <div class="parents-card">
+                    <!-- Nhà Trai -->
+                    <div class="family-box">
+                      <h4>Nhà Trai</h4>
+                      <p>Ông: <strong id="groomFather">Nguyễn Văn Hùng</strong></p>
+                      <p>Bà: <strong id="groomMother">Trần Thị Mai</strong></p>
+                      <div class="family-child">
+                        <small id="groomChildRole">Trưởng nam</small><br>
+                        <span id="groomFullName">Nguyễn Trường Huy</span>
+                      </div>
+                    </div>
 
-        <div class="rsvp-choice-grid">
-          <button type="button" class="choice-btn active" data-choice="attending">
-            ❤️ Sẽ tham dự
+                    <!-- Nhà Gái -->
+                    <div class="family-box">
+                      <h4>Nhà Gái</h4>
+                      <p>Ông: <strong id="brideFather">Lê Minh Tuấn</strong></p>
+                      <p>Bà: <strong id="brideMother">Phạm Thu Hương</strong></p>
+                      <div class="family-child">
+                        <small id="brideChildRole">Ái nữ</small><br>
+                        <span id="brideFullName">Lê Phương Thảo</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 3. Đồng Hồ Đếm Ngược -->
+                <section class="countdown-container">
+                  <h3 class="countdown-title">Đếm Ngược Đến Ngày Chung Đôi</h3>
+                  <div class="countdown-grid">
+                    <div class="countdown-box">
+                      <div id="cdDays" class="countdown-number">00</div>
+                      <div class="countdown-label">Ngày</div>
+                    </div>
+                    <div class="countdown-box">
+                      <div id="cdHours" class="countdown-number">00</div>
+                      <div class="countdown-label">Giờ</div>
+                    </div>
+                    <div class="countdown-box">
+                      <div id="cdMinutes" class="countdown-number">00</div>
+                      <div class="countdown-label">Phút</div>
+                    </div>
+                    <div class="countdown-box">
+                      <div id="cdSeconds" class="countdown-number">00</div>
+                      <div class="countdown-label">Giây</div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 4. Lịch Trình Hôn Lễ (Sự Kiện & Chỉ Đường) -->
+                <section id="eventsSection">
+                  <div class="section-header">
+                    <span class="section-label">Lịch Trình</span>
+                    <h2 class="section-title">Thời Gian & Địa Điểm</h2>
+                  </div>
+                  <div id="eventsContainer" class="events-wrapper">
+                    <!-- Javascript tự render từ config.js -->
+                  </div>
+                </section>
+
+                <!-- 4.1 Dải Ảnh Cuộn Phim 35mm (CineLove C44 Signature Filmstrip) -->
+                <section class="filmstrip-section">
+                  <div class="filmstrip-sprockets"></div>
+                  <div class="filmstrip-track" id="filmstripTrack">
+                    <!-- Render động từ WEDDING_CONFIG.gallery -->
+                  </div>
+                  <div class="filmstrip-sprockets"></div>
+                </section>
+
+                <!-- 5. Album Ảnh Cưới -->
+                <section>
+                  <div class="section-header">
+                    <span class="section-label">Kỷ Niệm</span>
+                    <h2 class="section-title">Khoảnh Khắc Hạnh Phúc</h2>
+                  </div>
+                  <div id="galleryGrid" class="gallery-grid">
+                    <!-- Render từ WEDDING_CONFIG.gallery -->
+                  </div>
+                  <div style="margin: -10px 20px 30px; text-align: center;">
+                    <a href="love_story.html" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--color-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                      <span>💖 Xem Hành Trình Yêu & Kỷ Niệm Của Chúng Tôi ➔</span>
+                    </a>
+                  </div>
+                </section>
+
+                <!-- 6. Hộp Mừng Cưới VietQR Động (Napas 24/7) -->
+                <section class="gift-section">
+                  <div class="section-header" style="margin-top: 0;">
+                    <span class="section-label">Mừng Cưới</span>
+                    <h2 class="section-title">Hộp Quà & Chúc Phúc</h2>
+                  </div>
+                  <p class="gift-desc">Sự hiện diện và lời chúc phúc của quý khách là món quà trân quý nhất dành cho chúng tôi.</p>
+
+                  <div id="bankCardsContainer" class="bank-cards-grid">
+                    <!-- Javascript tự render từ config.js -->
+                  </div>
+                </section>
+
+                <!-- 7. Xác Nhận Tham Dự (RSVP) -->
+                <section class="rsvp-section">
+                  <div class="section-header" style="margin-top: 0;">
+                    <span class="section-label">Xác Nhận</span>
+                    <h2 class="section-title">Phản Hồi Tham Dự</h2>
+                  </div>
+
+                  <form id="rsvpForm">
+                    <div class="form-group">
+                      <label for="rsvpName" class="form-label">Tên của bạn *</label>
+                      <input type="text" id="rsvpName" class="form-input" placeholder="Nhập họ và tên..." required>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="rsvpPhone" class="form-label">Số điện thoại (để gửi ảnh kỷ niệm)</label>
+                      <input type="tel" id="rsvpPhone" class="form-input" placeholder="Ví dụ: 0912 345 678">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="rsvpSession" class="form-label">Bạn là khách của ai?</label>
+                      <select id="rsvpSession" class="form-input">
+                        <option value="Khách Nhà Trai">Khách Nhà Trai (Chú Rể)</option>
+                        <option value="Khách Nhà Gái">Khách Nhà Gái (Cô Dâu)</option>
+                        <option value="Bạn Chung Cả Hai">Bạn Chung Của Cả Hai</option>
+                      </select>
+                    </div>
+
+                    <div class="rsvp-choice-grid">
+                      <button type="button" class="choice-btn active" data-choice="attending">
+                        ❤️ Sẽ tham dự
+                      </button>
+                      <button type="button" class="choice-btn" data-choice="not_attending">
+                        💌 Rất tiếc không thể đến
+                      </button>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="rsvpCompanions" class="form-label">Số người đi cùng</label>
+                      <select id="rsvpCompanions" class="form-input">
+                        <option value="0">Đi 1 mình</option>
+                        <option value="1">Đi cùng 1 người (+1)</option>
+                        <option value="2">Đi cùng 2 người (+2)</option>
+                        <option value="3">Gia đình (+3 trở lên)</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="rsvpWish" class="form-label">Lời chúc gửi đến Cô dâu & Chú rể</label>
+                      <textarea id="rsvpWish" class="form-input" rows="3" placeholder="Gửi lời chúc hạnh phúc..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 0.95rem;">
+                      Gửi Xác Nhận & Lời Chúc
+                    </button>
+                  </form>
+                </section>
+
+                <!-- Footer -->
+                <footer class="wedding-footer">
+                  <p>Trường Huy & Phương Thảo Wedding</p>
+                  <p style="margin-top: 4px; font-size: 0.75rem; color: #9c9180;">Cảm ơn vì đã là một phần trong câu chuyện tình yêu của chúng tôi!</p>
+                  <div style="margin-top: 16px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                    <a href="templates.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+                      🎨 Kho Mẫu Thiệp Cưới
+                    </a>
+                    <a href="editor.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+                      ✏️ Thiết Kế
+                    </a>
+                    <a href="dashboard.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
+                      ⚙️ Quản Trị RSVP
+                    </a>
+                  </div>
+                </footer>
+
+              </div> <!-- End wedding-app-container -->
+
+            </div> <!-- End appScrollRoot -->
+
+            <!-- Thanh Công Cụ Nổi Dưới Đáy Màn Hình Di Động (Floating Bottom Dock) -->
+            <nav class="floating-bottom-dock" id="floatingBottomDock">
+              <button type="button" class="dock-item" onclick="openWishesModal()">
+                <span class="dock-item-icon">💬</span>
+                <span>Lời chúc</span>
+              </button>
+              <button type="button" class="dock-item highlight" onclick="openGiftModal()">
+                <span class="dock-item-icon">🎁</span>
+                <span>Mừng cưới</span>
+              </button>
+              <button type="button" class="dock-item" onclick="openShareModal()">
+                <span class="dock-item-icon">🔗</span>
+                <span>Chia sẻ</span>
+              </button>
+              <a href="#eventsSection" class="dock-item">
+                <span class="dock-item-icon">📍</span>
+                <span>Chỉ đường</span>
+              </a>
+              <button type="button" class="dock-item" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt cánh hoa bay">
+                <span class="dock-item-icon">🌸</span>
+                <span>Cánh hoa</span>
+              </button>
+            </nav>
+
+          </div> <!-- End feedLayout_cardInner -->
+        </div> <!-- End feedLayout_card__Nx6Wg -->
+
+        <!-- Thanh Nút Thao Tác Đứng Cạnh Khung Điện Thoại (Navigation Rail) -->
+        <div class="feedLayout_rail__LjcAO">
+          <img class="feedLayout_railAvatar__51VhB" id="railAvatar" src="assets/images/hero.webp" alt="Avatar" title="Cuộn lên đầu trang" onclick="scrollToTop()">
+          <button type="button" class="feedLayout_railAction__ChcBD" aria-label="Lời chúc" onclick="activateTab('wishes')">
+            <span class="feedLayout_railIcon__6eBqk">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+            </span>
+            <span class="feedLayout_railLabel__teHXs">Lời chúc</span>
           </button>
-          <button type="button" class="choice-btn" data-choice="not_attending">
-            💌 Rất tiếc không thể đến
+          <button type="button" class="feedLayout_railAction__ChcBD" aria-label="Chia sẻ" onclick="openShareModal()">
+            <span class="feedLayout_railIcon__6eBqk">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="m16 6-4-4-4 4"></path><path d="M12 2v13"></path></svg>
+            </span>
+            <span class="feedLayout_railLabel__teHXs">Chia sẻ</span>
+          </button>
+          <button type="button" class="feedLayout_railAction__ChcBD" aria-label="Mã QR" onclick="activateTab('phone')">
+            <span class="feedLayout_railIcon__6eBqk">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>
+            </span>
+            <span class="feedLayout_railLabel__teHXs">Mã QR</span>
           </button>
         </div>
 
-        <div class="form-group">
-          <label for="rsvpCompanions" class="form-label">Số người đi cùng</label>
-          <select id="rsvpCompanions" class="form-input">
-            <option value="0">Đi 1 mình</option>
-            <option value="1">Đi cùng 1 người (+1)</option>
-            <option value="2">Đi cùng 2 người (+2)</option>
-            <option value="3">Gia đình (+3 trở lên)</option>
-          </select>
-        </div>
+      </div> <!-- End feedLayout_cardRow__36Grw -->
 
-        <div class="form-group">
-          <label for="rsvpWish" class="form-label">Lời chúc gửi đến Cô dâu & Chú rể</label>
-          <textarea id="rsvpWish" class="form-input" rows="3" placeholder="Gửi lời chúc hạnh phúc..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 0.95rem;">
-          Gửi Xác Nhận & Lời Chúc
+      <!-- Nút Cuộn Trang Lên / Xuống Nổi Bên Phải (Floating Scroll Navigation) -->
+      <div class="feedLayout_nav__kz5dq">
+        <button type="button" class="feedLayout_navBtn__zS4dx" aria-label="Cuộn thiệp lên" onclick="scrollCardStep(-450)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
         </button>
-      </form>
-    </section>
-
-    <!-- Footer -->
-    <footer class="wedding-footer">
-      <p>Trường Huy & Phương Thảo Wedding</p>
-      <p style="margin-top: 4px; font-size: 0.75rem; color: #9c9180;">Cảm ơn vì đã là một phần trong câu chuyện tình yêu của chúng tôi!</p>
-      <div style="margin-top: 16px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="templates.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
-          🎨 Kho Mẫu Thiệp Cưới
-        </a>
-        <a href="editor.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
-          ✏️ Thiết Kế
-        </a>
-        <a href="dashboard.html" style="font-size: 0.75rem; color: #b5a895; text-decoration: none; border-bottom: 1px dotted #b5a895;">
-          ⚙️ Quản Trị RSVP
-        </a>
+        <button type="button" class="feedLayout_navBtn__zS4dx" aria-label="Cuộn thiệp xuống" onclick="scrollCardStep(450)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
       </div>
-    </footer>
 
-  </main>
+    </main>
+
+    <!-- 3. CỘT PHẢI (RIGHT PANEL): LỜI CHÚC TRỰC TUYẾN & XEM TRÊN ĐIỆN THOẠI -->
+    <aside class="feedLayout_panel__amdTn">
+      <div class="feedLayout_tabs__lzkAk" role="tablist">
+        <button type="button" role="tab" id="tabBtnWishes" aria-selected="true" class="feedLayout_tab__7xtYZ active" onclick="activateTab('wishes')">Lời chúc</button>
+        <button type="button" role="tab" id="tabBtnPhone" aria-selected="false" class="feedLayout_tab__7xtYZ" onclick="activateTab('phone')">Xem trên điện thoại</button>
+      </div>
+
+      <!-- Tab 1: Danh sách Lời Chúc -->
+      <div class="feedLayout_panelBody__k__ER" id="panelBodyWishes">
+        <p class="feedLayout_count__r6jnL" id="sideWishesCount">Đang tải lời chúc…</p>
+        <ul class="feedLayout_wishes__B6nuM" id="sideWishesList">
+          <!-- Render động từ js/app.js -->
+        </ul>
+      </div>
+
+      <!-- Tab 2: Xem Trên Điện Thoại (Mã QR & Copy Link) -->
+      <div class="feedLayout_panelBody__k__ER" id="panelBodyPhone" style="display: none;">
+        <div class="feedLayout_phone__0XPzZ">
+          <img class="feedLayout_qr__vIsmk" id="sidePhoneQr" src="" alt="Mã QR xem trên điện thoại" width="190" height="190">
+          <h4 class="feedLayout_phoneTitle__qyxXB">Quét mã xem trên điện thoại</h4>
+          <p class="feedLayout_phoneText__JxlqR">Sử dụng Camera điện thoại hoặc Zalo để quét mã và trải nghiệm thiệp cưới với đầy đủ nhạc nền, hiệu ứng lật mở 3D.</p>
+          <button type="button" class="feedLayout_copyBtn__FyuBY" onclick="copyShareLink()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <span>Sao chép liên kết</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh Soạn Lời Chúc Nhanh Dưới Cùng Cột Phải -->
+      <div class="feedLayout_composer__jG6zI">
+        <input type="text" id="sideComposerInput" class="feedLayout_composerInput__z_xii" placeholder="Gửi lời chúc mừng đôi uyên ương…" onkeydown="if(event.key==='Enter') sendSideWish()">
+        <button type="button" class="feedLayout_composerSend___t0vF" id="sideComposerSend" aria-label="Gửi lời chúc" onclick="sendSideWish()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+        </button>
+      </div>
+    </aside>
+
+  </div> <!-- End pc-container -->
 
   <!-- ========================================================================
-       THANH CÔNG CỤ NỔI CHÂN TRANG CHUẨN CINELOVE (FLOATING BOTTOM DOCK)
-       ======================================================================== -->
-  <nav class="floating-bottom-dock" id="floatingBottomDock">
-    <button type="button" class="dock-item" onclick="openWishesModal()">
-      <span class="dock-item-icon">💬</span>
-      <span>Lời chúc</span>
-    </button>
-    <button type="button" class="dock-item highlight" onclick="openGiftModal()">
-      <span class="dock-item-icon">🎁</span>
-      <span>Mừng cưới</span>
-    </button>
-    <button type="button" class="dock-item" onclick="openShareModal()">
-      <span class="dock-item-icon">🔗</span>
-      <span>Chia sẻ</span>
-    </button>
-    <a href="#eventsSection" class="dock-item">
-      <span class="dock-item-icon">📍</span>
-      <span>Chỉ đường</span>
-    </a>
-    <button type="button" class="dock-item" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt cánh hoa bay">
-      <span class="dock-item-icon">🌸</span>
-      <span id="petalToggleLabel">Hoa bay</span>
-    </button>
-  </nav>
-
-  <!-- ========================================================================
-       MODAL 1: SỔ LƯU BÚT LỜI CHÚC (WISHES BOTTOM SHEET)
+       MODAL 1: SỔ LƯU BÚT LỜI CHÚC (WISHES DIALOG)
        ======================================================================== -->
   <div id="wishesModal" class="cinelove-modal-overlay" onclick="closeWishesModal(event)">
-    <div class="cinelove-bottom-sheet" onclick="event.stopPropagation()">
-      <div class="sheet-drag-handle"></div>
+    <div class="cinelove-dialog-box" onclick="event.stopPropagation()">
       <div class="sheet-header">
-        <h3 class="sheet-title">Sổ Lưu Bút Chúc Phúc</h3>
+        <h3 class="sheet-title">Sổ Lưu Bút Lời Chúc</h3>
         <button type="button" class="sheet-close-btn" onclick="closeWishesModal(event)">&times;</button>
       </div>
-      <div class="sheet-body">
-        <!-- Quick Blessing Tags -->
-        <p style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">Lời chúc nhanh:</p>
-        <div class="quick-tags-wrap">
-          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Trăm năm hạnh phúc, đầu bạc răng long! 💍')">Trăm năm hạnh phúc 💍</button>
-          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Chúc hai bạn sớm có quý tử, vạn sự cát tường! 👶')">Sớm có quý tử 👶</button>
-          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Hạnh phúc viên mãn, mãi mãi yêu thương nhau! ❤️')">Hạnh phúc viên mãn ❤️</button>
-          <button type="button" class="quick-tag-pill" onclick="insertQuickWish('Mừng ngày chung đôi, chúc tổ ấm luôn ngập tràn tiếng cười! 🥂')">Mừng chung đôi 🥂</button>
-        </div>
 
-        <!-- Form Gửi Lời Chúc -->
-        <form id="modalWishForm" style="margin-bottom: 20px;">
-          <input type="text" id="modalWishSender" class="form-input" style="margin-bottom: 8px; font-size: 0.85rem;" placeholder="Tên của bạn..." required>
-          <textarea id="modalWishContent" class="form-input" rows="2" style="margin-bottom: 8px; font-size: 0.85rem;" placeholder="Viết lời chúc yêu thương..." required></textarea>
+      <div class="sheet-body">
+        <!-- Form Gửi Lời Chúc Nhanh Trong Modal -->
+        <form id="modalWishForm" class="modal-wish-form">
+          <input type="text" id="modalWishSender" class="form-input" placeholder="Tên của bạn..." required style="margin-bottom: 8px;">
+          <textarea id="modalWishContent" class="form-input" rows="2" placeholder="Viết lời chúc phúc chân thành..." required style="margin-bottom: 8px;"></textarea>
+
+          <!-- Gợi ý Lời Chúc Nhanh (1 Chạm) -->
+          <div class="quick-wishes-tags">
+            <span class="quick-wish-tag" onclick="insertQuickWish('Chúc hai bạn trăm năm hạnh phúc, đầu bạc răng long! 💍')">💍 Trăm năm hạnh phúc</span>
+            <span class="quick-wish-tag" onclick="insertQuickWish('Chúc gia đình nhỏ luôn tràn ngập tiếng cười và niềm vui! 🏡')">🏡 Gia đình êm ấm</span>
+            <span class="quick-wish-tag" onclick="insertQuickWish('Chúc tình yêu của hai bạn mãi nồng nàn và bền chặt! ❤️')">❤️ Mãi mãi yêu thương</span>
+          </div>
+
           <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">
             💌 Gửi Lời Chúc Ngay
           </button>
@@ -417,7 +524,7 @@
             Quét mã QR bằng Camera điện thoại hoặc Zalo để mở thiệp ngay:
           </p>
           <img id="shareQrImg" src="" alt="QR Code Thiệp Cưới" class="share-qr-img">
-          
+
           <div class="copy-link-input-group">
             <input type="text" id="shareLinkInput" class="copy-link-input" readonly>
             <button type="button" class="copy-link-btn" onclick="copyShareLink()">Sao Chép</button>
@@ -431,7 +538,7 @@
     </div>
   </div>
 
-  <!-- Lightbox Gallery Modal (Module 1.5) -->
+  <!-- Lightbox Gallery Modal -->
   <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">
     <button type="button" class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
     <button type="button" class="lightbox-nav prev" onclick="navigateLightbox(-1, event)">&#10094;</button>

@@ -483,3 +483,127 @@ function triggerNativeShare() {
   }
 }
 
+
+
+// ============================================================================
+// CINELOVE DESKTOP 3-COLUMN FEED CONTROLLER
+// ============================================================================
+
+function activateTab(tabName) {
+  const tabWishes = document.getElementById('tabBtnWishes');
+  const tabPhone = document.getElementById('tabBtnPhone');
+  const panelWishes = document.getElementById('panelBodyWishes');
+  const panelPhone = document.getElementById('panelBodyPhone');
+  const composer = document.querySelector('.feedLayout_composer__jG6zI');
+
+  if (tabName === 'wishes') {
+    if (tabWishes) { tabWishes.classList.add('active'); tabWishes.setAttribute('aria-selected', 'true'); }
+    if (tabPhone) { tabPhone.classList.remove('active'); tabPhone.setAttribute('aria-selected', 'false'); }
+    if (panelWishes) panelWishes.style.display = 'block';
+    if (panelPhone) panelPhone.style.display = 'none';
+    if (composer) composer.style.display = 'flex';
+  } else {
+    if (tabWishes) { tabWishes.classList.remove('active'); tabWishes.setAttribute('aria-selected', 'false'); }
+    if (tabPhone) { tabPhone.classList.add('active'); tabPhone.setAttribute('aria-selected', 'true'); }
+    if (panelWishes) panelWishes.style.display = 'none';
+    if (panelPhone) panelPhone.style.display = 'block';
+    if (composer) composer.style.display = 'none';
+  }
+}
+
+function renderSideWishes() {
+  const listEl = document.getElementById('sideWishesList');
+  const countEl = document.getElementById('sideWishesCount');
+  if (!listEl) return;
+
+  const wishes = getStoredWishes();
+  if (countEl) {
+    countEl.textContent = `${wishes.length} lời chúc hạnh phúc`;
+  }
+
+  listEl.innerHTML = wishes.map((w) => {
+    const initial = (w.sender || 'K').charAt(0).toUpperCase();
+    return `
+      <li class="feedLayout_wish__lDCH6">
+        <div class="feedLayout_wishAvatar__C_nQe">${initial}</div>
+        <div class="feedLayout_wishBody__NrIPu">
+          <p class="feedLayout_wishName__6ssZ1">${escapeHtml(w.sender || 'Khách Quý')}</p>
+          <p class="feedLayout_wishText__OhxWy">${escapeHtml(w.message)}</p>
+          <p class="feedLayout_wishTime__rVU4P">${escapeHtml(w.time || 'Vừa xong')}</p>
+        </div>
+      </li>
+    `;
+  }).join('');
+}
+
+function sendSideWish() {
+  const input = document.getElementById('sideComposerInput');
+  if (!input) return;
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const urlGuest = new URLSearchParams(window.location.search).get('to');
+  const sender = urlGuest || 'Khách Quý';
+
+  const wishes = getStoredWishes();
+  wishes.unshift({
+    sender: sender,
+    message: msg,
+    time: 'Vừa xong'
+  });
+
+  try {
+    localStorage.setItem('cinelove_wishes_stream', JSON.stringify(wishes));
+  } catch (err) {
+    console.error('Storage error:', err);
+  }
+
+  input.value = '';
+  renderSideWishes();
+  renderWishesStream();
+  if (typeof launchWeddingConfetti === 'function') {
+    launchWeddingConfetti();
+  }
+}
+
+function scrollCardStep(amount) {
+  const scroller = document.getElementById('appScrollRoot');
+  if (scroller) {
+    scroller.scrollBy({ top: amount, behavior: 'smooth' });
+  }
+}
+
+function scrollToTop() {
+  const scroller = document.getElementById('appScrollRoot');
+  if (scroller) {
+    scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// Expose globally
+window.activateTab = activateTab;
+window.renderSideWishes = renderSideWishes;
+window.sendSideWish = sendSideWish;
+window.scrollCardStep = scrollCardStep;
+window.scrollToTop = scrollToTop;
+
+// Hook desktop feed elements on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+  const sideTitle = document.getElementById('sideWeddingTitle');
+  if (sideTitle && window.WEDDING_CONFIG) {
+    sideTitle.textContent = `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} Wedding`;
+  }
+  const sideCover = document.getElementById('sideCoverImg');
+  if (sideCover && window.WEDDING_CONFIG && WEDDING_CONFIG.media) {
+    sideCover.src = WEDDING_CONFIG.media.heroCover;
+  }
+  const railAvatar = document.getElementById('railAvatar');
+  if (railAvatar && window.WEDDING_CONFIG && WEDDING_CONFIG.media) {
+    railAvatar.src = WEDDING_CONFIG.media.heroCover;
+  }
+  const sidePhoneQr = document.getElementById('sidePhoneQr');
+  if (sidePhoneQr) {
+    sidePhoneQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href)}`;
+  }
+  renderSideWishes();
+});

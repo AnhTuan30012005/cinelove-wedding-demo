@@ -1,29 +1,32 @@
 /**
- * AUDIO.JS - TRÌNH PHÁT NHẠC NỀN THÔNG MINH ĐỒNG BỘ CHUẨN CINELOVE
- * Hỗ trợ cấm Autoplay iOS Safari, Android Chrome và hiệu ứng đĩa quay mrotate
+ * AUDIO.JS - TRÌNH PHÁT NHẠC NỀN THÔNG MINH ĐỒNG BỘ CHUẨN CINELOVE C44
+ * Tự động phát khi mở thiệp, hỗ trợ cấm Autoplay iOS Safari, Android Chrome và hiệu ứng đĩa quay mrotate
  */
 class WeddingAudio {
   constructor(audioSrc) {
-    this.audio = new Audio(audioSrc);
+    // Tìm audio element có sẵn hoặc tạo mới
+    const existingAudio = document.getElementById("weddingAudio");
+    this.audio = existingAudio || new Audio(audioSrc);
     this.audio.loop = true;
     this.isPlaying = false;
-    
-    // Hỗ trợ cả 2 dạng selector (CineLove authentic và legacy)
-    this.wrapper = document.getElementById("audioControlWrapper") || document.getElementById("musicController");
-    this.toggleBtn = document.getElementById("audioToggle") || document.getElementById("musicDisc");
-    this.cancelSlash = document.getElementById("audioCancelSlash");
+    this.shouldAutoPlay = false;
+
+    // Hỗ trợ cả hai selector
+    this.wrapper = document.getElementById("audio-control-wrapper") || document.getElementById("audioControlWrapper");
+    this.toggleBtn = document.getElementById("audioToggle") || document.querySelector(".audio-toggle");
+    this.cancelSlash = document.getElementById("audioCancelSlash") || document.querySelector(".icon-cancel");
 
     this.init();
   }
 
   init() {
-    if (!this.wrapper && !this.toggleBtn) return;
-
     const triggerEl = this.toggleBtn || this.wrapper;
-    triggerEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      this.toggle();
-    });
+    if (triggerEl) {
+      triggerEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.toggle();
+      });
+    }
 
     // Lắng nghe sự kiện audio thực tế
     this.audio.addEventListener("play", () => {
@@ -36,7 +39,7 @@ class WeddingAudio {
       this.updateVisuals(false);
     });
 
-    // Fallback: khi người dùng tương tác lần đầu trên trang, tự động kích hoạt nếu trước đó bị block
+    // Fallback: tương tác đầu tiên trên window
     const resumeOnInteraction = () => {
       if (!this.isPlaying && this.shouldAutoPlay) {
         this.play();
@@ -46,13 +49,14 @@ class WeddingAudio {
     };
     window.addEventListener("click", resumeOnInteraction, { once: true });
     window.addEventListener("touchstart", resumeOnInteraction, { once: true });
+
+    window.toggleAudio = () => this.toggle();
   }
 
   updateVisuals(playing) {
     if (this.toggleBtn) {
       if (playing) {
         this.toggleBtn.classList.add("mrotate");
-        this.toggleBtn.classList.add("spinning");
         this.toggleBtn.classList.remove("paused");
       } else {
         this.toggleBtn.classList.remove("mrotate");
@@ -61,7 +65,7 @@ class WeddingAudio {
     }
 
     if (this.cancelSlash) {
-      this.cancelSlash.style.display = playing ? "none" : "block";
+      this.cancelSlash.style.display = playing ? "none" : "flex";
     }
   }
 
@@ -76,7 +80,7 @@ class WeddingAudio {
           this.updateVisuals(true);
         })
         .catch((err) => {
-          console.log("[Audio] Chờ tương tác người dùng để phát nhạc:", err);
+          console.log("[Audio] Chờ tương tác để phát nhạc:", err);
           this.updateVisuals(false);
         });
     }

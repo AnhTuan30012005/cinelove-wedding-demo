@@ -41,3 +41,4 @@ res_tpl = subprocess.run(cmd_tpl, capture_output=True, text=True)
 print("Templates returncode:", res_tpl.returncode)
 print("Templates semantic tree preview (first 1000 chars):")
 print(res_tpl.stdout[:1000])
+
