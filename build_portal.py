@@ -1497,7 +1497,7 @@ html_template = f'''<!DOCTYPE html>
                 <button class="btn-preview-card" onclick="openSimModal('${{t.code}}'); event.stopPropagation();">
                   <span>📱 Xem trước tương tác</span>
                 </button>
-                <a href="https://cinelove.me/template/iframe/${{t.slug}}" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
+                <a href="preview.html?slug=${{encodeURIComponent(t.slug)}}&code=${{encodeURIComponent(t.code)}}&name=${{encodeURIComponent(t.name)}}" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
                   <span>🚀 Mở toàn màn hình</span>
                 </a>
               </div>
@@ -1538,7 +1538,7 @@ html_template = f'''<!DOCTYPE html>
 
       document.getElementById("simCodeBadge").innerText = found.code;
       document.getElementById("simTitle").innerText = found.name;
-      document.getElementById("btnSimOpenFull").href = `https://cinelove.me/template/iframe/${{found.slug}}`;
+      document.getElementById("btnSimOpenFull").href = `preview.html?slug=${{encodeURIComponent(found.slug)}}&code=${{encodeURIComponent(found.code)}}&name=${{encodeURIComponent(found.name)}}`;
       const editBtn = document.getElementById("btnSimEditStudio");
       if (editBtn) editBtn.href = `wedding_app/editor.html?template=${{encodeURIComponent(found.code)}}&slug=${{encodeURIComponent(found.slug)}}`;
 
@@ -1611,7 +1611,7 @@ html_template = f'''<!DOCTYPE html>
 
     function copyShareLink() {{
       if (!activeTemplate) return;
-      const fullUrl = `https://cinelove.me/template/iframe/${{activeTemplate.slug}}`;
+      const fullUrl = new URL(`preview.html?slug=${{encodeURIComponent(activeTemplate.slug)}}&code=${{encodeURIComponent(activeTemplate.code)}}&name=${{encodeURIComponent(activeTemplate.name)}}`, window.location.href).href;
       
       navigator.clipboard.writeText(fullUrl).then(() => {{
         const toast = document.getElementById("toastBox");
@@ -1698,6 +1698,8 @@ templates_sub_html = (
     .replace('href="thiep-cuoi-khach-hang.html"', 'href="../thiep-cuoi-khach-hang.html"')
     .replace('href="pricing-plans.html"', 'href="../pricing-plans.html"')
     .replace('href="contact.html"', 'href="../contact.html"')
+    .replace('href="preview.html?', 'href="../preview.html?')
+    .replace('`preview.html?', '`../preview.html?')
     .replace('wedding_app/', '')
     .replace('.replace("index.html", "")', '.replace("templates.html", "")')
 )

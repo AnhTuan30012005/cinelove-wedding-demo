@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem Trước Toàn Màn Hình | CineLove Studio</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at top, #2a211c 0%, #14100d 70%);
+      color: #f8f4ee;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+    .pv-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+    .pv-topbar {
+      height: 54px;
+      flex-shrink: 0;
+      padding: 0 16px;
+      background: rgba(24, 19, 16, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+    .pv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pv-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f4ee;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.2s;
+    }
+    .pv-back:hover { background: rgba(255, 255, 255, 0.16); }
+    .pv-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #c5a059, #a67c37);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pv-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pv-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8f4ee;
+      transition: all 0.2s;
+    }
+    .pv-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .pv-btn-primary {
+      background: #80142b;
+      border-color: rgba(197, 160, 89, 0.45);
+      color: #fff;
+    }
+    .pv-btn-primary:hover { background: #9b1a36; }
+
+    .pv-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+    }
+    .pv-frame-wrap {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .pv-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+    @media (max-width: 640px) {
+      .pv-topbar { padding: 0 10px; gap: 8px; height: 50px; }
+      .pv-title, .pv-badge { display: none; }
+      .pv-stage { padding: 0; }
+      .pv-frame-wrap {
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .pv-btn-text-hide { display: none; }
+      .clb-fab { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pv-shell">
+    <header class="pv-topbar">
+      <div class="pv-left">
+        <a href="index.html" class="pv-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Kho Mẫu</span>
+        </a>
+        <span class="pv-badge" id="pvCode">C42</span>
+        <span class="pv-title" id="pvTitle">Xem Trước Thiệp Cưới</span>
+      </div>
+
+      <div class="pv-actions">
+        <button type="button" class="pv-btn" onclick="openPreviewFeedback()" title="Góp ý về mẫu này">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="pv-btn-text-hide">Góp ý</span>
+        </button>
+        <button type="button" class="pv-btn" onclick="copyCurrentPreviewUrl()" title="Sao chép liên kết xem trước">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="pv-btn-text-hide" id="pvCopyText">Sao chép link</span>
+        </button>
+        <a id="pvEditLink" href="wedding_app/editor.html" class="pv-btn pv-btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Tùy Chỉnh Mẫu</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="pv-stage">
+      <div class="pv-frame-wrap">
+        <iframe id="pvIframe" class="pv-iframe" src="" allow="autoplay"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawSlug = (params.get("slug") || "thiep-cuoi-42").trim().toLowerCase();
+      const safeSlug = /^[a-z0-9-]+$/.test(rawSlug) ? rawSlug : "thiep-cuoi-42";
+      const code = (params.get("code") || "").trim().toUpperCase();
+      const name = (params.get("name") || "").trim();
+
+      const badgeEl = document.getElementById("pvCode");
+      const titleEl = document.getElementById("pvTitle");
+      if (code) {
+        badgeEl.textContent = code;
+      } else {
+        badgeEl.style.display = "none";
+      }
+      if (name) {
+        titleEl.textContent = name;
+        document.title = name + " | CineLove Studio";
+      }
+
+      const editLink = document.getElementById("pvEditLink");
+      if (editLink) {
+        editLink.href = `wedding_app/editor.html?template=${encodeURIComponent(code)}&slug=${encodeURIComponent(safeSlug)}`;
+      }
+
+      document.getElementById("pvIframe").src = `https://cinelove.me/template/iframe/${encodeURIComponent(safeSlug)}`;
+
+      window.openPreviewFeedback = function () {
+        if (window.openClientFeedbackModal) {
+          const targetLabel = code ? `Mẫu ${code}${name ? " - " + name : ""}` : (name || safeSlug);
+          window.openClientFeedbackModal(targetLabel);
+        }
+      };
+
+      window.copyCurrentPreviewUrl = function () {
+        const url = window.location.href;
+        const label = document.getElementById("pvCopyText");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            if (label) {
+              label.textContent = "Đã sao chép!";
+              setTimeout(() => { label.textContent = "Sao chép link"; }, 2000);
+            }
+          });
+        }
+      };
+    })();
+  </script>
+  <script src="wedding_app/js/client_demo_bridge.js"></script>
+</body>
+</html>
