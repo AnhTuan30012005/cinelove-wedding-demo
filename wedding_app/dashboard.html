@@ -630,13 +630,41 @@
       transform: translateY(0);
     }
 
+    @media (max-width: 960px) {
+      .top-nav {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 1.2rem; }
+      .brand-logo { width: 32px; height: 32px; font-size: 0.95rem; }
+      .nav-actions {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .nav-actions::-webkit-scrollbar { display: none; }
+      .nav-actions .btn {
+        flex-shrink: 0;
+        padding: 7px 11px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+      }
+    }
+
     @media (max-width: 768px) {
-      .top-nav { padding: 12px 16px; }
-      .dashboard-container { padding: 18px 14px 40px; }
-      .header-info h1 { font-size: 1.6rem; }
+      .dashboard-container { padding: 16px 12px 76px; }
+      .header-info h1 { font-size: 1.55rem; }
       .table-toolbar { flex-direction: column; align-items: stretch; }
       .search-box { max-width: 100%; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { padding: 14px 12px; gap: 10px; }
+      .kpi-icon { width: 38px; height: 38px; }
+      .kpi-value { font-size: 1.4rem; }
     }
 
     @media (max-width: 480px) {
@@ -649,31 +677,19 @@
   <!-- Top Navigation -->
   <header class="top-nav">
     <div class="brand-wrap">
-      <div class="brand-logo">💍</div>
+      <div class="brand-logo">C</div>
       <div>
         <div class="brand-title">CineLove Studio</div>
-        <div class="brand-sub">Hệ Thống Quản Trị Khách Mời & RSVP</div>
+        <div class="brand-sub">Hệ Thống Quản Trị Khách Mời &amp; RSVP</div>
       </div>
     </div>
     <div class="nav-actions">
-      <a href="../index.html" class="btn btn-outline">
-        <span>💌 Kho 109 Mẫu</span>
-      </a>
-      <a href="editor.html" class="btn btn-outline">
-        <span>✏️ Trình Thiết Kế</span>
-      </a>
-      <a href="led.html" class="btn btn-gold">
-        <span>📺 Màn Hình LED</span>
-      </a>
-      <a href="compress.html" class="btn btn-outline">
-        <span>⚡ Nén Ảnh</span>
-      </a>
-      <a href="index.html" class="btn btn-outline">
-        <span>👁️ Xem Thiệp</span>
-      </a>
-      <button type="button" class="btn btn-primary" onclick="openAddModal()">
-        <span>+ Thêm Khách</span>
-      </button>
+      <a href="../index.html" class="btn btn-outline"><span>Kho 109 Mẫu</span></a>
+      <a href="editor.html" class="btn btn-outline"><span>Trình Thiết Kế</span></a>
+      <a href="led.html" class="btn btn-gold"><span>Màn Hình LED</span></a>
+      <a href="compress.html" class="btn btn-outline"><span>Nén Ảnh</span></a>
+      <a href="index.html" class="btn btn-outline"><span>Xem Thiệp</span></a>
+      <button type="button" class="btn btn-primary" onclick="openAddModal()"><span>+ Thêm Khách</span></button>
     </div>
   </header>
 
@@ -684,7 +700,7 @@
     <div class="header-panel">
       <div class="header-info">
         <h1>Bảng Điều Khiển Lễ Thành Hôn</h1>
-        <p id="weddingSubtitle">Trường Huy & Phương Thảo · Thứ Bảy, 26 Tháng 12, 2026</p>
+        <p id="weddingSubtitle">Trường Huy &amp; Phương Thảo · Thứ Bảy, 26 Tháng 12, 2026</p>
       </div>
       <div>
         <span style="font-size: 0.8rem; color: var(--text-muted);">Quy mô tính mâm:</span>
@@ -699,7 +715,9 @@
     <!-- 4 KPI Cards -->
     <section class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-icon icon-primary">📊</div>
+        <div class="kpi-icon icon-primary">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </div>
         <div class="kpi-content">
           <div class="kpi-label">Tổng Lượt Phản Hồi</div>
           <div id="kpiTotal" class="kpi-value">0</div>
@@ -708,7 +726,9 @@
       </div>
 
       <div class="kpi-card success">
-        <div class="kpi-icon icon-success">💚</div>
+        <div class="kpi-icon icon-success">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
         <div class="kpi-content">
           <div class="kpi-label">Khách Xác Nhận Đến</div>
           <div id="kpiAttending" class="kpi-value">0</div>
@@ -717,7 +737,9 @@
       </div>
 
       <div class="kpi-card danger">
-        <div class="kpi-icon icon-danger">💔</div>
+        <div class="kpi-icon icon-danger">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
         <div class="kpi-content">
           <div class="kpi-label">Khách Báo Bận</div>
           <div id="kpiDeclined" class="kpi-value">0</div>
@@ -726,7 +748,9 @@
       </div>
 
       <div class="kpi-card gold">
-        <div class="kpi-icon icon-gold">🍲</div>
+        <div class="kpi-icon icon-gold">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
         <div class="kpi-content">
           <div class="kpi-label">Ước Tính Mâm Cỗ</div>
           <div id="kpiTables" class="kpi-value">0</div>

@@ -507,30 +507,36 @@
 
     .badge-vip {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--gold-gradient);
-      color: #fff;
-      padding: 4px 12px;
+      top: 10px;
+      right: 10px;
+      background: rgba(24, 20, 18, 0.82);
+      backdrop-filter: blur(8px);
+      color: #f7dc9c;
+      padding: 4px 10px;
       border-radius: var(--radius-full);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      box-shadow: 0 3px 8px rgba(176, 141, 71, 0.35);
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(223, 186, 115, 0.45);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
       z-index: 2;
     }
 
     .badge-free {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(38, 128, 86, 0.9);
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
-      color: #fff;
+      color: #2b2522;
       padding: 4px 10px;
       border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
       z-index: 2;
     }
 
@@ -945,41 +951,114 @@
       gap: 8px;
     }
 
-    .source-option-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #ddd;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      text-align: left;
+    .btn-mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
       cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 59px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      padding: 14px 16px 20px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100dvh - 59px);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: all 0.2s;
-    }
-
-    .source-option-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .source-option-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
       font-weight: 600;
+      background: #faf7f2;
+      border: 1px solid rgba(197, 160, 89, 0.18);
+    }
+
+    .mobile-drawer a.active {
+      color: var(--primary);
+      background: #fcf4f6;
+      border-color: rgba(128, 20, 43, 0.25);
+    }
+
+    .mobile-drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sim-features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sim-feature-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      color: #e6dfd6;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.25;
+    }
+
+    .sim-feature-chip svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .sim-sidebar-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .btn-sim-action-full {
       background: var(--gold-gradient);
       color: #fff;
       border: none;
-      padding: 12px;
+      padding: 12px 16px;
       border-radius: var(--radius-full);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       text-align: center;
       text-decoration: none;
       box-shadow: 0 4px 14px rgba(197, 160, 89, 0.3);
@@ -989,6 +1068,32 @@
     .btn-sim-action-full:hover {
       transform: translateY(-1px);
       opacity: 0.95;
+    }
+
+    .source-option-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #eee;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .source-option-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    body.sim-open .clb-fab {
+      display: none !important;
     }
 
     /* Toast Notification */
@@ -1009,63 +1114,129 @@
       gap: 10px;
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
+    /* Responsive — Matched to CineLove Mobile & Desktop Parity */
+    @media (max-width: 960px) {
       .header-nav {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-        gap: 8px;
+        padding: 10px 16px;
+        gap: 10px;
       }
-      .brand-wrap { gap: 8px; flex-shrink: 0; }
-      .brand-symbol { width: 32px; height: 32px; font-size: 1.05rem; }
-      .brand-title { font-size: 1.2rem; }
+      .brand-symbol { width: 32px; height: 32px; font-size: 1.05rem; border-radius: 9px; }
+      .brand-title { font-size: 1.25rem; }
       .brand-badge-vip { display: none; }
-      .header-actions {
-        flex: 1 1 auto;
-        justify-content: flex-end;
-        min-width: 0;
-        gap: 5px;
-        overflow-x: auto;
-        scrollbar-width: none;
-      }
-      .header-actions::-webkit-scrollbar { display: none; }
+      .header-menu { display: none; }
       .header-actions .nav-link,
-      .header-actions .btn-action-led,
-      .header-actions .btn-action-nav {
-        padding: 6px 9px;
-        font-size: 0.74rem;
-      }
-      .header-menu {
-        order: 3;
-        width: 100%;
+      .header-actions .btn-action-led { display: none; }
+      .header-actions .btn-action-nav { padding: 7px 12px; font-size: 0.78rem; }
+      .btn-mobile-menu { display: inline-flex; }
+      .header-stats { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-banner { padding: 20px 16px 12px; }
+      .hero-pill { display: none; }
+      .hero-title { font-size: 1.65rem; margin-bottom: 6px; }
+      .hero-sub { font-size: 0.88rem; line-height: 1.45; }
+
+      .controls-container { margin-top: 8px; padding: 0 12px; }
+      .filter-card { padding: 12px; gap: 10px; border-radius: 16px; }
+      .filter-row-top { flex-direction: column; align-items: stretch; gap: 10px; }
+      .search-sort-group { order: -1; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      .search-input-box { width: 100%; }
+      .search-input, .search-input:focus { width: 100%; font-size: 0.84rem; padding: 8px 12px 8px 36px; }
+      .sort-select { padding: 8px 12px; font-size: 0.8rem; max-width: 155px; }
+      .filter-pills {
+        flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         padding-bottom: 2px;
         gap: 6px;
       }
-      .header-menu::-webkit-scrollbar { display: none; }
-      .header-menu .nav-link {
-        padding: 6px 10px;
-        font-size: 0.78rem;
-        background: rgba(255, 255, 255, 0.75);
-        border: 1px solid rgba(197, 160, 89, 0.25);
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .pill-btn { flex-shrink: 0; padding: 6px 12px; font-size: 0.8rem; }
+      .trend-tags-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-top: 8px;
+        gap: 6px;
       }
-      .hero-banner { padding: 28px 16px 16px; }
-      .hero-title { font-size: 1.85rem; }
-      .simulator-modal-backdrop { padding: 8px; }
-      .simulator-modal-box { border-radius: 18px; height: 94vh; max-height: 94vh; }
-      .sim-header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
-      .sim-header-left { width: 100%; min-width: 0; gap: 8px; }
+      .trend-tags-bar::-webkit-scrollbar { display: none; }
+      .trend-label { display: none; }
+      .trend-tag { flex-shrink: 0; font-size: 0.76rem; padding: 4px 10px; }
+
+      .grid-container { margin: 16px auto 80px; padding: 0 12px; }
+      .grid-info-bar { font-size: 0.8rem; margin-bottom: 12px; }
+      .grid-hint-desktop { display: none; }
+
+      /* Full-screen Edge-to-Edge Mobile Simulator Modal (No Double Phone Bezel!) */
+      .simulator-modal-backdrop { padding: 0; }
+      .simulator-modal-box { border-radius: 0; height: 100dvh; max-height: 100dvh; border: none; }
+      .sim-header { padding: 8px 12px; gap: 8px; height: 50px; flex-wrap: nowrap; }
+      .sim-header-left { flex: 1; min-width: 0; gap: 8px; }
       .sim-code-pill { flex-shrink: 0; font-size: 0.72rem; padding: 2px 8px; }
-      .sim-title { font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .sim-header-controls { width: 100%; justify-content: space-between; gap: 8px; }
-      .device-btn { padding: 4px 10px; font-size: 0.74rem; white-space: nowrap; }
+      .sim-title { font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sim-device-pills { display: none; }
+      .btn-sim-close { width: 32px; height: 32px; font-size: 1rem; flex-shrink: 0; }
       .sim-body { flex-direction: column; }
-      .sim-stage { padding: 12px; min-height: 0; }
-      .sim-sidebar { width: 100%; height: auto; max-height: 230px; }
-      .phone-mockup-frame { width: min(320px, 100%); height: 480px; border-width: 8px; border-radius: 32px; }
-      .header-stats { display: none; }
+      .sim-stage { padding: 0; flex: 1; min-height: 0; overflow: hidden; }
+      .phone-mockup-frame {
+        width: 100% !important;
+        height: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      .phone-dynamic-island { display: none !important; }
+      .sim-sidebar {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 10px 12px;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: #1b1613;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .sim-features-wrap { display: none; }
+      .sim-sidebar-actions {
+        flex-direction: row;
+        width: 100%;
+        margin-top: 0;
+        gap: 8px;
+      }
+      .sim-sidebar-actions .btn-sim-action-full {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 0.82rem;
+      }
+      .sim-sidebar-actions .btn-sim-open-tab { display: none; }
+      .sim-sidebar-actions .source-option-btn {
+        padding: 10px 12px;
+        flex-shrink: 0;
+      }
+      .sim-sidebar-actions .source-option-btn .btn-label-desktop { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .templates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .template-card { border-radius: 14px; }
+      .card-thumb-wrap { height: auto; aspect-ratio: 3 / 4.2; }
+      .card-hover-overlay { display: none; }
+      .badge-code { top: 8px; left: 8px; padding: 2px 7px; font-size: 0.68rem; }
+      .badge-vip, .badge-free { top: 8px; right: 8px; padding: 3px 8px; font-size: 0.68rem; }
+      .card-body { padding: 10px; }
+      .card-meta-stats, .card-desc { display: none; }
+      .card-title { font-size: 0.92rem; line-height: 1.3; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; }
+      .card-footer { padding-top: 8px; }
+      .btn-fav svg { width: 16px; height: 16px; }
+      .btn-card-text-preview { font-size: 0.78rem; gap: 4px; }
     }
   </style>
 </head>
@@ -1077,55 +1248,55 @@
       <div class="brand-symbol">C</div>
       <div class="brand-text">
         <span class="brand-title">CineLove</span>
-        <span class="brand-badge-vip">Nền Tảng Thiệp Cưới & Sân Khấu Số</span>
+        <span class="brand-badge-vip">Nền Tảng Thiệp Cưới &amp; Sân Khấu Số</span>
       </div>
     </a>
 
     <nav class="header-menu">
-      <a href="index.html" class="nav-link active">
-        <span>💌 Mẫu Thiệp</span>
-      </a>
-      <a href="man-hinh-led-dam-cuoi.html" class="nav-link" title="Màn hình LED đám cưới CineLove">
-        <span>📺 Màn Hình LED</span>
-      </a>
-      <a href="video-dam-ngo.html" class="nav-link" title="Kho video dạm ngõ và phóng sự cưới">
-        <span>🎬 Video Dạm Ngõ</span>
-      </a>
-      <a href="tools-nen-anh.html" class="nav-link" title="Công cụ nén ảnh cưới miễn phí">
-        <span>⚡ Nén Ảnh</span>
-      </a>
-      <a href="thiep-cuoi-khach-hang.html" class="nav-link" title="Kho thiệp cưới thực tế đã thực hiện">
-        <span>💍 Khách Hàng</span>
-      </a>
-      <a href="pricing-plans.html" class="nav-link" title="Bảng giá các gói dịch vụ">
-        <span>💎 Bảng Giá</span>
-      </a>
-      <a href="contact.html" class="nav-link" title="Liên hệ hỗ trợ">
-        <span>📞 Liên Hệ</span>
-      </a>
+      <a href="index.html" class="nav-link active"><span>Mẫu thiệp</span></a>
+      <a href="man-hinh-led-dam-cuoi.html" class="nav-link"><span>Màn hình LED</span></a>
+      <a href="video-dam-ngo.html" class="nav-link"><span>Video dạm ngõ</span></a>
+      <a href="tools-nen-anh.html" class="nav-link"><span>Nén ảnh</span></a>
+      <a href="thiep-cuoi-khach-hang.html" class="nav-link"><span>Khách hàng</span></a>
+      <a href="pricing-plans.html" class="nav-link"><span>Bảng giá</span></a>
+      <a href="contact.html" class="nav-link"><span>Liên hệ</span></a>
     </nav>
 
     <div class="header-actions">
-      <a href="wedding_app/dashboard.html" class="nav-link" title="Quản trị khách mời & RSVP">
-        <span>📊 RSVP</span>
+      <a href="wedding_app/dashboard.html" class="nav-link"><span>RSVP</span></a>
+      <a href="wedding_app/led.html" class="btn-action-led"><span>Trình chiếu LED</span></a>
+      <a href="wedding_app/editor.html" class="btn-action-nav">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Studio Thiệp</span>
       </a>
-      <a href="wedding_app/led.html" class="btn-action-led" title="Mở trực tiếp sân khấu LED 4K">
-        <span>✨ Trình Chiếu LED</span>
-      </a>
-      <a href="wedding_app/editor.html" class="btn-action-nav" title="Mở studio thiết kế thiệp">
-        <span>✏️ Studio Thiệp</span>
-      </a>
+      <button type="button" class="btn-mobile-menu" id="mobileMenuBtn" onclick="toggleMobileNav()" aria-label="Mở menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobileNavDrawer">
+    <a href="index.html" class="active"><span>Kho 109 Mẫu Thiệp</span></a>
+    <a href="man-hinh-led-dam-cuoi.html"><span>Màn Hình LED Tiệc Cưới</span></a>
+    <a href="video-dam-ngo.html"><span>Video &amp; Phông TV Dạm Ngõ</span></a>
+    <a href="tools-nen-anh.html"><span>Công Cụ Nén Ảnh Cưới</span></a>
+    <a href="thiep-cuoi-khach-hang.html"><span>Kho Thiệp Khách Hàng</span></a>
+    <a href="pricing-plans.html"><span>Bảng Giá Dịch Vụ</span></a>
+    <a href="contact.html"><span>Liên Hệ Hỗ Trợ</span></a>
+    <div class="mobile-drawer-actions">
+      <a href="wedding_app/dashboard.html"><span>Quản Trị RSVP</span></a>
+      <a href="wedding_app/led.html"><span>Sân Khấu LED 4K</span></a>
+    </div>
+  </div>
 
   <!-- 2. Hero Introduction -->
   <section class="hero-banner">
     <div class="hero-pill">
-      <span>✨ NỀN TẢNG THIỆP CƯỚI SỐ TỰ CHỦ · 100% MIỄN PHÍ VĨNH VIỄN</span>
+      <span>NỀN TẢNG THIỆP CƯỚI SỐ TỰ CHỦ · KHÔNG WATERMARK</span>
     </div>
-    <h1 class="hero-title">Kho 109 Mẫu Thiệp Cưới Độc Quyền & Tương Tác Trực Tiếp</h1>
+    <h1 class="hero-title">Kho 109 Mẫu Thiệp Cưới Online</h1>
     <p class="hero-sub">
-      Tự do trải nghiệm tất cả mẫu thiệp cưới số sang trọng nhất. Không giới hạn quyền, không watermark, xem trước tương tác thời gian thực trên mô phỏng điện thoại sống động.
+      Tự do xem trước 109 mẫu thiết kế, tùy chỉnh thông tin cặp đôi và gửi thiệp mời trực tuyến tức thì.
     </p>
   </section>
 
@@ -1133,61 +1304,55 @@
   <section class="controls-container">
     <div class="filter-card">
       <div class="filter-row-top">
-        
-        <!-- Category Filter Pills -->
         <div class="filter-pills" id="filterPillsGroup">
           <button class="pill-btn active" data-filter="all">
-            <span>🌟 Tất cả</span>
+            <span>Tất cả</span>
             <span class="pill-count" id="countAll">109</span>
           </button>
           <button class="pill-btn" data-filter="vip">
-            <span>💎 Gói VIP (Đã mở khóa)</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+            <span>Gói VIP</span>
             <span class="pill-count" id="countVip">49</span>
           </button>
           <button class="pill-btn" data-filter="free">
-            <span>🎁 Miễn Phí (Basic)</span>
+            <span>Miễn phí</span>
             <span class="pill-count" id="countFree">60</span>
           </button>
           <button class="pill-btn" data-filter="trending">
-            <span>🔥 Hay Dùng Nhất</span>
+            <span>Xu hướng</span>
             <span class="pill-count" id="countTrending">24</span>
           </button>
           <button class="pill-btn" data-filter="favs">
-            <span>❤️ Đã Thích</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+            <span>Đã thích</span>
             <span class="pill-count" id="countFavs">0</span>
           </button>
         </div>
 
-        <!-- Search & Sort Box -->
         <div class="search-sort-group">
           <div class="search-input-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo tên hoặc mã C61, C39...">
           </div>
 
           <select id="sortSelect" class="sort-select">
-            <option value="usage_desc">🔥 Lượt dùng nhiều nhất</option>
-            <option value="views_desc">👁️ Xem nhiều nhất</option>
-            <option value="favs_desc">❤️ Yêu thích nhất</option>
-            <option value="newest">🆕 Mới cập nhật</option>
+            <option value="usage_desc">Đề xuất / Dùng nhiều</option>
+            <option value="views_desc">Xem nhiều nhất</option>
+            <option value="favs_desc">Yêu thích nhất</option>
+            <option value="newest">Mới cập nhật</option>
             <option value="code_asc">Mã thiệp (C1 - C109)</option>
           </select>
         </div>
-
       </div>
 
-      <!-- Quick Trending Tags -->
       <div class="trend-tags-bar">
-        <span class="trend-label">⚡ Xu hướng nổi bật:</span>
-        <button class="trend-tag" onclick="filterByKeyword('hoa hồng')">🌹 Hoa hồng đỏ (C39)</button>
-        <button class="trend-tag" onclick="filterByKeyword('tạp chí')">📰 Tạp chí thời thượng (C61)</button>
-        <button class="trend-tag" onclick="filterByKeyword('xe hoa')">🚗 Minh họa xe hoa (C47)</button>
-        <button class="trend-tag" onclick="filterByKeyword('phong bì')">✉️ Phong bì hoa cúc (C44)</button>
-        <button class="trend-tag" onclick="filterByKeyword('khung vòm')">🏛️ Khung vòm sang trọng (C36)</button>
-        <button class="trend-tag" onclick="filterByKeyword('biển')">🌊 Biển xanh dải phim (C1)</button>
+        <span class="trend-label">Phong cách nổi bật:</span>
+        <button class="trend-tag" onclick="filterByKeyword('hoa hồng')">Hoa hồng đỏ (C39)</button>
+        <button class="trend-tag" onclick="filterByKeyword('tạp chí')">Tạp chí thời thượng (C61)</button>
+        <button class="trend-tag" onclick="filterByKeyword('xe hoa')">Minh họa xe hoa (C47)</button>
+        <button class="trend-tag" onclick="filterByKeyword('phong bì')">Phong bì hoa cúc (C44)</button>
+        <button class="trend-tag" onclick="filterByKeyword('khung vòm')">Khung vòm sang trọng (C36)</button>
+        <button class="trend-tag" onclick="filterByKeyword('biển')">Biển xanh dải phim (C1)</button>
       </div>
     </div>
   </section>
@@ -1195,8 +1360,8 @@
   <!-- 4. Template Grid Section -->
   <main class="grid-container">
     <div class="grid-info-bar">
-      <div>Đang hiển thị: <strong id="visibleCount" style="color: var(--primary);">109</strong> mẫu thiệp cưới</div>
-      <div>⚡ Chạm vào ảnh bất kỳ để mở trình mô phỏng tương tác 3D</div>
+      <div>Đang hiển thị <strong id="visibleCount" style="color: var(--primary);">109</strong> mẫu thiệp</div>
+      <div class="grid-hint-desktop">Chọn mẫu bất kỳ để xem trước tương tác</div>
     </div>
 
     <div class="templates-grid" id="templatesGrid">
@@ -1245,53 +1410,38 @@
           </div>
         </div>
 
-        <!-- Sidebar Customizer (Right) -->
+        <!-- Sidebar Info & Actions -->
         <aside class="sim-sidebar">
-          
-          <!-- Dynamic Guest Customizer -->
-          <div>
-            <div class="sim-section-title">Cá nhân hóa khách mời</div>
-            <div class="control-box">
-              <label class="control-label">Nhập tên khách mời xem thiệp:</label>
-              <input type="text" id="simGuestInput" class="sim-input" placeholder="Ví dụ: Anh Tuấn & Người Thương" value="Anh Tuấn & Bạn Gái" oninput="applySimGuest()">
-              <small style="font-size:0.75rem; color:#aaa;">Khung điện thoại sẽ cập nhật ngay lời chào cá nhân!</small>
+          <div class="sim-features-wrap">
+            <div class="sim-section-title">Có trong mẫu này</div>
+            <div class="sim-features-grid">
+              <div class="sim-feature-chip"><span>Xác nhận tham dự (RSVP)</span></div>
+              <div class="sim-feature-chip"><span>Hộp lời chúc &amp; Quà cưới</span></div>
+              <div class="sim-feature-chip"><span>Bản đồ Google Maps</span></div>
+              <div class="sim-feature-chip"><span>Đếm ngược ngày cưới</span></div>
+              <div class="sim-feature-chip"><span>Nhạc nền tự động</span></div>
+              <div class="sim-feature-chip"><span>Hiệu ứng mở phong bì</span></div>
             </div>
           </div>
 
-          <!-- Quick Audio Switcher -->
-          <div>
-            <div class="sim-section-title">Nhạc nền đám cưới</div>
-            <div class="control-box">
-              <label class="control-label">Đổi bài hát MP3 bản quyền:</label>
-              <select id="simAudioSelect" class="sim-input" onchange="changeSimAudio()">
-                <option value="wedding-song.mp3">Bài 1: Beautiful in White (Gốc)</option>
-                <option value="f6d43906-8c24-4236-b385-0a708c7ffe0d.mp3">Bài 2: Until I Found You (Acoustic)</option>
-                <option value="0e470330-e4d4-4fdc-8d99-830aab66916c.mp3">Bài 3: I Do - 911 (Wedding Edit)</option>
-                <option value="5f4c5139-a13a-4ff0-82a2-e3a61240042f.mp3">Bài 4: A Thousand Years (Piano)</option>
-                <option value="4220ba09-0b2b-4495-95b4-713d034cbfef.mp3">Bài 5: Can't Help Falling In Love</option>
-                <option value="6314d887-8f65-408f-b870-a2dea3dc0ce8.mp3">Bài 6: Perfect - Ed Sheeran</option>
-                <option value="73be7aac-7b1d-4a55-8354-f2ea6c6d2048.mp3">Bài 7: Sugar - Maroon 5 (Acoustic)</option>
-                <option value="90257554-ad60-4361-bb23-d3607028afd4.mp3">Bài 8: Marry You - Bruno Mars</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- External Actions -->
-          <div style="margin-top: auto; display:flex; flex-direction:column; gap:8px;">
+          <div class="sim-sidebar-actions">
             <a id="btnSimEditStudio" href="wedding_app/editor.html" class="btn-sim-action-full">
-              ✏️ Tùy Chỉnh Nội Dung Mẫu Này
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Tùy Chỉnh Mẫu Này</span>
             </a>
-            <a id="btnSimOpenFull" href="#" target="_blank" class="source-option-btn" style="text-align:center; justify-content:center;">
-              🚀 Mở Toàn Màn Hình
+            <a id="btnSimOpenFull" href="#" target="_blank" class="source-option-btn btn-sim-open-tab">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span>Mở Toàn Màn Hình</span>
             </a>
-            <button type="button" onclick="if(window.openClientFeedbackModal && activeTemplate) openClientFeedbackModal('Mẫu ' + activeTemplate.code + ' - ' + activeTemplate.name)" class="source-option-btn" style="text-align:center; justify-content:center;">
-              💬 Gửi Góp Ý Về Mẫu Này
+            <button type="button" onclick="if(window.openClientFeedbackModal && activeTemplate) openClientFeedbackModal('Mẫu ' + activeTemplate.code + ' - ' + activeTemplate.name)" class="source-option-btn" title="Gửi góp ý">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span class="btn-label-desktop">Gửi Góp Ý Mẫu Này</span>
             </button>
-            <button type="button" onclick="copyShareLink()" class="source-option-btn" style="text-align:center; justify-content:center;">
-              🔗 Sao chép liên kết thiệp này
+            <button type="button" onclick="copyShareLink()" class="source-option-btn" title="Sao chép link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span class="btn-label-desktop">Sao chép liên kết</span>
             </button>
           </div>
-
         </aside>
       </div>
 
@@ -1300,7 +1450,7 @@
 
   <!-- Toast Notification -->
   <div class="toast-box" id="toastBox">
-    <span>✅ Đã sao chép liên kết vào bộ nhớ tạm!</span>
+    <span>Đã sao chép liên kết vào bộ nhớ tạm!</span>
   </div>
 
   <!-- ========================================================================
@@ -1421,16 +1571,21 @@
             <p style="font-size: 1.2rem; margin-bottom: 8px;">Không tìm thấy mẫu thiệp nào phù hợp trong bộ lọc này.</p>
             <p style="font-size: 0.9rem; margin-bottom: 16px;">Hãy thử xóa từ khóa tìm kiếm hoặc bấm nút bên dưới để mở toàn bộ 109 mẫu.</p>
             <button type="button" onclick="resetSearchAndFilters()" class="btn-action-nav" style="cursor: pointer; border: none; margin: 0 auto;">
-              <span>🌟 Xem Lại Toàn Bộ 109 Mẫu</span>
+              <span>Xem Lại Toàn Bộ 109 Mẫu</span>
             </button>
           </div>
         `;
         return;
       }
 
+      const svgCrown = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>';
+      const svgHeartOn = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#d6336c" stroke="#d6336c" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
+      const svgHeartOff = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
+      const svgEye = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const svgHeartStat = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
+
       grid.innerHTML = list.map(t => {
         const isFaved = !!favs[t.code];
-        // Image local vs cdn fallback
         const localThumb = "temp/" + t.thumb;
         const cdnThumb = "https://assets.cinelove.me/" + t.thumb;
 
@@ -1439,7 +1594,7 @@
             
             <div class="card-thumb-wrap">
               <span class="badge-code">${t.code}</span>
-              ${t.isVip ? '<span class="badge-vip">💎 VIP</span>' : '<span class="badge-free">🎁 FREE</span>'}
+              ${t.isVip ? `<span class="badge-vip">${svgCrown}<span>VIP</span></span>` : '<span class="badge-free">Basic</span>'}
               
               <img 
                 src="${localThumb}" 
@@ -1451,19 +1606,19 @@
 
               <div class="card-hover-overlay">
                 <button class="btn-preview-card" onclick="openSimModal('${t.code}'); event.stopPropagation();">
-                  <span>📱 Xem trước tương tác</span>
+                  <span>Xem trước tương tác</span>
                 </button>
                 <a href="preview.html?slug=${encodeURIComponent(t.slug)}&code=${encodeURIComponent(t.code)}&name=${encodeURIComponent(t.name)}" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
-                  <span>🚀 Mở toàn màn hình</span>
+                  <span>Mở toàn màn hình</span>
                 </a>
               </div>
             </div>
 
             <div class="card-body">
               <div class="card-meta-stats">
-                <span class="stat-badge hot">🔥 ${fmtNum(t.usage)} dùng</span>
-                <span class="stat-badge">👁️ ${fmtNum(t.views)}</span>
-                <span class="stat-badge">❤️ ${fmtNum(t.favs)}</span>
+                <span class="stat-badge hot">${fmtNum(t.usage)} dùng</span>
+                <span class="stat-badge">${svgEye} ${fmtNum(t.views)}</span>
+                <span class="stat-badge">${svgHeartStat} ${fmtNum(t.favs)}</span>
               </div>
 
               <h3 class="card-title">${t.name}</h3>
@@ -1471,7 +1626,7 @@
 
               <div class="card-footer">
                 <button class="btn-fav ${isFaved ? 'active' : ''}" onclick="toggleFav('${t.code}', event)" title="Yêu thích">
-                  ${isFaved ? '❤️' : '🤍'}
+                  ${isFaved ? svgHeartOn : svgHeartOff}
                 </button>
 
                 <button class="btn-card-text-preview" onclick="openSimModal('${t.code}'); event.stopPropagation();">
@@ -1485,10 +1640,18 @@
       }).join("");
     }
 
+    function toggleMobileNav() {
+      const drawer = document.getElementById("mobileNavDrawer");
+      if (drawer) drawer.classList.toggle("open");
+    }
+
     // ==========================================================================
     // SIMULATOR MODAL LOGIC
     // ==========================================================================
     function openSimModal(code) {
+      const drawer = document.getElementById("mobileNavDrawer");
+      if (drawer) drawer.classList.remove("open");
+
       const found = ALL_TEMPLATES.find(x => x.code === code) || ALL_TEMPLATES[0];
       activeTemplate = found;
 
@@ -1502,12 +1665,14 @@
 
       const modal = document.getElementById("simModal");
       modal.classList.add("active");
+      document.body.classList.add("sim-open");
       document.body.style.overflow = "hidden";
     }
 
     function closeSimModal() {
       const modal = document.getElementById("simModal");
       modal.classList.remove("active");
+      document.body.classList.remove("sim-open");
       document.getElementById("simIframe").src = "";
       document.body.style.overflow = "auto";
     }
@@ -1517,23 +1682,6 @@
       const iframe = document.getElementById("simIframe");
       iframe.removeAttribute("srcdoc");
       iframe.src = `https://cinelove.me/template/iframe/${activeTemplate.slug}`;
-    }
-
-    function applySimGuest() {
-      const guestVal = document.getElementById("simGuestInput").value.trim();
-      const iframe = document.getElementById("simIframe");
-      if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: "CHANGE_GUEST", name: guestVal }, "*");
-      }
-    }
-
-    function changeSimAudio() {
-      const sel = document.getElementById("simAudioSelect");
-      const audioFile = sel.value;
-      const iframe = document.getElementById("simIframe");
-      if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type: "CHANGE_AUDIO", file: audioFile }, "*");
-      }
     }
 
     function setSimDevice(device, btn) {

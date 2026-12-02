@@ -353,7 +353,7 @@
       fab.id = "clbFeedbackFab";
       fab.className = "clb-fab";
       const count = getFeedbackList().length;
-      fab.innerHTML = `<span>💬 Góp Ý Bản Demo</span><span class="clb-fab-badge" id="clbFabCount">${count}</span>`;
+      fab.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Góp Ý Demo</span><span class="clb-fab-badge" id="clbFabCount">${count}</span>`;
       fab.addEventListener("click", openClientFeedbackModal);
       document.body.appendChild(fab);
     }
@@ -366,7 +366,7 @@
       <div class="clb-modal" role="dialog" aria-modal="true" aria-labelledby="clbFbTitle" onclick="event.stopPropagation()">
         <div class="clb-head">
           <div>
-            <h3 id="clbFbTitle">💬 Góp Ý & Phản Hồi Bản Demo</h3>
+            <h3 id="clbFbTitle">Góp Ý &amp; Phản Hồi Bản Demo</h3>
             <p>Ghi chú chỉnh sửa mẫu thiệp, màu sắc, nhạc nền hoặc duyệt bản giao diện</p>
           </div>
           <button type="button" class="clb-close" id="clbCloseFb" aria-label="Đóng">✕</button>
@@ -405,9 +405,9 @@
           <textarea id="clbNoteInput" class="clb-textarea" rows="3" placeholder="Nhập yêu cầu chỉnh sửa hoặc nhận xét của bạn tại đây..."></textarea>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="clb-btn-primary" id="clbSubmitFbBtn" style="flex:1;">📨 Lưu Góp Ý Ngay</button>
-            <button type="button" class="clb-btn-secondary" id="clbCopyFbBtn">📋 Copy Gửi Zalo</button>
-            <a href="${APP_PREFIX}dashboard.html#clientFeedbackSection" class="clb-btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">📊 Xem Bảng Tổng Hợp</a>
+            <button type="button" class="clb-btn-primary" id="clbSubmitFbBtn" style="flex:1;">Lưu Góp Ý Ngay</button>
+            <button type="button" class="clb-btn-secondary" id="clbCopyFbBtn">Copy Gửi Zalo</button>
+            <a href="${APP_PREFIX}dashboard.html#clientFeedbackSection" class="clb-btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Xem Bảng Tổng Hợp</a>
           </div>
 
           <div class="clb-fb-list" id="clbFbHistory"></div>

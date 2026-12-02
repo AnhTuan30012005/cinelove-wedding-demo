@@ -331,6 +331,100 @@
     }
 
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    .btn-mobile-drawer-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      .editor-nav {
+        height: auto;
+        min-height: 56px;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+      }
+      .brand-group { gap: 8px; flex-shrink: 0; }
+      .brand-icon { width: 32px; height: 32px; }
+      .brand-name { font-size: 1.15rem; white-space: nowrap; }
+      .nav-actions {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+      }
+      .nav-actions::-webkit-scrollbar { display: none; }
+      .nav-actions .btn {
+        flex-shrink: 0;
+        padding: 7px 11px;
+        font-size: 0.76rem;
+        white-space: nowrap;
+      }
+      .editor-layout {
+        flex-direction: column;
+        height: auto;
+        overflow: visible;
+      }
+      .editor-sidebar {
+        width: 100%;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        height: auto;
+      }
+      .tabs-bar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .tabs-bar::-webkit-scrollbar { display: none; }
+      .tab-item {
+        flex: 0 0 auto;
+        padding: 12px 14px;
+        font-size: 0.78rem;
+      }
+      .tab-content-area {
+        overflow: visible;
+        padding: 18px 16px 26px;
+      }
+      .editor-preview-canvas {
+        padding: 64px 12px 84px;
+        min-height: 680px;
+      }
+      .phone-simulator {
+        width: min(370px, 100%);
+        height: 680px;
+        max-height: none;
+        border-radius: 34px;
+        padding: 9px;
+      }
+      .phone-screen { border-radius: 26px; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-2, .theme-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -338,26 +432,28 @@
   <!-- Top Nav -->
   <header class="editor-nav">
     <div class="brand-group">
-      <div class="brand-icon">✨</div>
+      <div class="brand-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </div>
       <div>
-        <div class="brand-name">CineLove Web Studio</div>
+        <div class="brand-name">CineLove Studio</div>
       </div>
     </div>
     <div class="nav-actions">
       <a href="../index.html" class="btn btn-outline">
-        <span>💌 Kho 109 Mẫu</span>
+        <span>Kho 109 Mẫu</span>
       </a>
       <a href="index.html" target="_blank" class="btn btn-outline">
-        <span>👁️ Mở Thiệp Live</span>
+        <span>Mở Thiệp Live</span>
       </a>
       <a href="dashboard.html" target="_blank" class="btn btn-outline">
-        <span>📊 Quản Trị RSVP</span>
+        <span>Quản Trị RSVP</span>
       </a>
       <button type="button" class="btn btn-outline" onclick="resetStudioConfig()" title="Khôi phục dữ liệu mặc định ban đầu">
-        <span>↺ Khôi Phục Gốc</span>
+        <span>Khôi Phục</span>
       </button>
       <button type="button" class="btn btn-primary" onclick="exportConfigFile()">
-        <span>💾 Tải File config.js</span>
+        <span>Tải config.js</span>
       </button>
     </div>
   </header>
@@ -567,14 +663,14 @@
           <p class="form-section-desc">Sau khi chỉnh sửa xong, tải file này về và ghi đè vào thư mục `wedding_app/config.js`.</p>
 
           <div style="margin-bottom: 14px;">
-            <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="exportConfigFile()">
-              <span>📥 Tải File config.js Về Máy</span>
+            <button type="button" class="btn btn-primary" style="width: 100%; padding: 12px; justify-content: center;" onclick="exportConfigFile()">
+              <span>Tải File config.js Về Máy</span>
             </button>
           </div>
 
           <div style="margin-bottom: 14px;">
-            <button type="button" class="btn btn-gold" style="width: 100%; padding: 12px;" onclick="copyConfigCode()">
-              <span>📋 Sao Chép Mã Cấu Hình</span>
+            <button type="button" class="btn btn-gold" style="width: 100%; padding: 12px; justify-content: center;" onclick="copyConfigCode()">
+              <span>Sao Chép Mã Cấu Hình</span>
             </button>
           </div>
 
@@ -587,7 +683,7 @@
     <!-- Right: Phone Simulator Canvas -->
     <main class="editor-preview-canvas">
       <div class="preview-toolbar">
-        <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-main);">📱 Xem Trước Trực Quan</span>
+        <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-main);">Xem Trước Trực Quan</span>
         <button type="button" class="btn btn-outline" style="padding: 2px 8px; font-size: 0.72rem;" onclick="reloadPreview()">
           Làm mới
         </button>
