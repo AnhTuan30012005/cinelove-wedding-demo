@@ -2,14 +2,37 @@
  * APP.JS - BỘ ĐIỀU PHỐI CHÍNH CỦA THIỆP CƯỚI
  * Ráp nối cấu hình config.js, cá nhân hóa URL (?to=...), VietQR, và các module
  */
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[m]);
+}
+
+function resolveThemeName(raw) {
+  if (!raw) return "";
+  const val = raw.toLowerCase().trim();
+  const valid = ["classic-ivory", "modern-navy", "vintage-rustic", "cinematic-dark"];
+  if (valid.includes(val)) return val;
+  if (["c1", "c53", "tng1"].includes(val)) return "modern-navy";
+  if (["c47", "c2", "c23", "c24", "c37", "c48", "c55", "c-xanh"].includes(val)) return "vintage-rustic";
+  if (["bw1", "c7"].includes(val)) return "cinematic-dark";
+  return "classic-ivory";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // 0. Khởi tạo Theme giao diện (Multi-themes: classic-ivory, modern-navy, vintage-rustic, cinematic-dark)
   const urlTheme = new URLSearchParams(window.location.search).get("theme");
-  const selectedTheme = urlTheme || WEDDING_CONFIG.theme || "classic-ivory";
+  const selectedTheme = resolveThemeName(urlTheme) || WEDDING_CONFIG.theme || "classic-ivory";
   document.body.setAttribute("data-theme", selectedTheme);
 
   // 1. Khởi tạo Trình phát nhạc nền
   const audioApp = new WeddingAudio(WEDDING_CONFIG.music.src);
+  window.__weddingAudioApp = audioApp;
 
   // 2. Khởi tạo Phong bì thư 3D
   initEnvelope(audioApp);
@@ -25,31 +48,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. Hiển thị thông tin thiệp từ WEDDING_CONFIG
   renderWeddingData();
+
+  // 7. Lắng nghe PostMessage từ Simulator Kho Mẫu (Đổi tên khách / Đổi nhạc)
+  window.addEventListener("message", (e) => {
+    if (!e.data) return;
+    if (e.data.type === "CHANGE_GUEST") {
+      handlePersonalizedGuestName(e.data.name || "");
+    } else if (e.data.type === "CHANGE_AUDIO" && e.data.file) {
+      const audioEl = document.getElementById("weddingAudio");
+      if (audioEl) {
+        audioEl.src = e.data.file === "wedding-song.mp3"
+          ? "assets/music/wedding-song.mp3"
+          : "../temp/mp3/" + e.data.file;
+        audioEl.play().catch(() => { });
+      }
+    }
+  });
 });
 
 /**
  * MODULE 1.3: CÁ NHÂN HÓA TÊN KHÁCH MỜI
  * Đọc tham số ?to=Anh+Nam hoặc ?guest=Chị+Lan trên URL
  */
-function handlePersonalizedGuestName() {
+function handlePersonalizedGuestName(overrideName) {
   const urlParams = new URLSearchParams(window.location.search);
-  const rawGuestName = urlParams.get("to") || urlParams.get("guest");
+  const rawGuestName = (typeof overrideName === "string")
+    ? overrideName
+    : (urlParams.get("to") || urlParams.get("guest"));
 
   const guestNameElement = document.getElementById("guestNameDisplay");
   const guestGreetingBar = document.getElementById("guestGreetingBar");
+  const envGuestBadge = document.getElementById("envelopeGuestName");
   const rsvpNameInput = document.getElementById("rsvpName");
+  const modalWishSender = document.getElementById("modalWishSender");
 
-  if (rawGuestName) {
+  if (rawGuestName && rawGuestName.trim()) {
     const cleanGuestName = decodeURIComponent(rawGuestName.replace(/\+/g, " ")).trim();
     if (guestNameElement) {
       guestNameElement.innerText = cleanGuestName;
     }
-    if (rsvpNameInput) {
+    if (guestGreetingBar) {
+      guestGreetingBar.style.display = "block";
+    }
+    if (envGuestBadge) {
+      envGuestBadge.innerText = `💌 Kính mời: ${cleanGuestName}`;
+      envGuestBadge.style.display = "inline-block";
+    }
+    if (rsvpNameInput && !rsvpNameInput.value) {
       rsvpNameInput.value = cleanGuestName;
+    }
+    if (modalWishSender && !modalWishSender.value) {
+      modalWishSender.value = cleanGuestName;
     }
   } else {
     if (guestGreetingBar) {
       guestGreetingBar.style.display = "none";
+    }
+    if (envGuestBadge) {
+      envGuestBadge.style.display = "none";
     }
   }
 }
@@ -374,6 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     localStorage.setItem("cinelove_wishes", JSON.stringify(wishes));
     renderWishesStream();
+    renderSideWishes();
 
     contentInput.value = "";
     if (typeof showToast === "function") {
@@ -553,7 +610,7 @@ function sendSideWish() {
   });
 
   try {
-    localStorage.setItem('cinelove_wishes_stream', JSON.stringify(wishes));
+    localStorage.setItem('cinelove_wishes', JSON.stringify(wishes));
   } catch (err) {
     console.error('Storage error:', err);
   }
@@ -561,6 +618,9 @@ function sendSideWish() {
   input.value = '';
   renderSideWishes();
   renderWishesStream();
+  if (typeof showToast === 'function') {
+    showToast('💌 Đã gửi lời chúc phúc thành công!');
+  }
   if (typeof launchWeddingConfetti === 'function') {
     launchWeddingConfetti();
   }
@@ -583,6 +643,10 @@ function scrollToTop() {
 // Expose globally
 window.activateTab = activateTab;
 window.renderSideWishes = renderSideWishes;
+window.renderWishesStream = renderWishesStream;
+window.renderWeddingData = renderWeddingData;
+window.renderEvents = renderEvents;
+window.renderBankCards = renderBankCards;
 window.sendSideWish = sendSideWish;
 window.scrollCardStep = scrollCardStep;
 window.scrollToTop = scrollToTop;
@@ -590,16 +654,19 @@ window.scrollToTop = scrollToTop;
 // Hook desktop feed elements on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
   const sideTitle = document.getElementById('sideWeddingTitle');
-  if (sideTitle && window.WEDDING_CONFIG) {
+  if (sideTitle && typeof WEDDING_CONFIG !== 'undefined') {
     sideTitle.textContent = `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} Wedding`;
   }
+  const coverPhoto = (typeof WEDDING_CONFIG !== 'undefined' && WEDDING_CONFIG.gallery && WEDDING_CONFIG.gallery[0])
+    ? WEDDING_CONFIG.gallery[0]
+    : 'assets/images/hero.webp';
   const sideCover = document.getElementById('sideCoverImg');
-  if (sideCover && window.WEDDING_CONFIG && WEDDING_CONFIG.media) {
-    sideCover.src = WEDDING_CONFIG.media.heroCover;
+  if (sideCover) {
+    sideCover.src = coverPhoto;
   }
   const railAvatar = document.getElementById('railAvatar');
-  if (railAvatar && window.WEDDING_CONFIG && WEDDING_CONFIG.media) {
-    railAvatar.src = WEDDING_CONFIG.media.heroCover;
+  if (railAvatar) {
+    railAvatar.src = coverPhoto;
   }
   const sidePhoneQr = document.getElementById('sidePhoneQr');
   if (sidePhoneQr) {

@@ -5,7 +5,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/assets/fonts/(.*)",
+      "source": "/temp/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -14,25 +14,27 @@
       ]
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/_next/static/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/wedding_app/portal.html" },
-    { "source": "/thiep-cuoi", "destination": "/wedding_app/index.html" },
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/thiep-live", "destination": "/wedding_app/index.html" },
     { "source": "/mau-thiep", "destination": "/wedding_app/templates.html" },
-    { "source": "/quan-tri", "destination": "/wedding_app/dashboard.html" },
-    { "source": "/thiet-ke", "destination": "/wedding_app/editor.html" },
-    { "source": "/sinh-nhat", "destination": "/wedding_app/birthday.html" },
-    { "source": "/xin-loi", "destination": "/wedding_app/apology.html" },
-    { "source": "/uoc-nguyen", "destination": "/wedding_app/dreams.html" },
-    { "source": "/led", "destination": "/wedding_app/led.html" }
+    { "source": "/led", "destination": "/wedding_app/led.html" },
+    { "source": "/man-hinh-led", "destination": "/man-hinh-led-dam-cuoi.html" },
+    { "source": "/studio", "destination": "/wedding_app/editor.html" },
+    { "source": "/rsvp", "destination": "/wedding_app/dashboard.html" },
+    { "source": "/nen-anh", "destination": "/tools-nen-anh.html" },
+    { "source": "/video", "destination": "/video-dam-ngo.html" },
+    { "source": "/bang-gia", "destination": "/pricing-plans.html" },
+    { "source": "/khach-hang", "destination": "/thiep-cuoi-khach-hang.html" },
+    { "source": "/lien-he", "destination": "/contact.html" }
   ]
 }
-

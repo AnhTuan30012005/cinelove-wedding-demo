@@ -260,10 +260,10 @@
 
   <!-- Switcher Chọn Nghi Lễ -->
   <div class="ceremony-switcher">
-    <button type="button" class="switch-btn active" onclick="setCeremony('LỄ DẠM NGÕ')">Lễ Dạm Ngõ</button>
-    <button type="button" class="switch-btn" onclick="setCeremony('LỄ ĐÍNH HÔN')">Lễ Đính Hôn (Ăn Hỏi)</button>
-    <button type="button" class="switch-btn" onclick="setCeremony('LỄ VU QUY')">Lễ Vu Quy</button>
-    <button type="button" class="switch-btn" onclick="setCeremony('LỄ TÂN HÔN')">Lễ Tân Hôn</button>
+    <button type="button" class="switch-btn active" onclick="setCeremony('LỄ DẠM NGÕ', this)">Lễ Dạm Ngõ</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ ĐÍNH HÔN', this)">Lễ Đính Hôn (Ăn Hỏi)</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ VU QUY', this)">Lễ Vu Quy</button>
+    <button type="button" class="switch-btn" onclick="setCeremony('LỄ TÂN HÔN', this)">Lễ Tân Hôn</button>
   </div>
 
   <!-- TV Stage Center -->
@@ -282,9 +282,9 @@
 
     <!-- Banner Ngày Dương & Âm Lịch -->
     <div class="tv-date-banner">
-      <div class="tv-date-text" id="solarDateText">28 · 11 · 2026</div>
+      <div class="tv-date-text" id="solarDateText">26 · 12 · 2026</div>
       <div class="tv-date-divider"></div>
-      <div class="tv-date-text" id="lunarDateText">Ngày 20 Tháng 10 Năm Bính Ngọ (Âm Lịch)</div>
+      <div class="tv-date-text" id="lunarDateText">Ngày 18 Tháng 11 Năm Bính Ngọ (Âm Lịch)</div>
     </div>
 
   </div>
@@ -294,12 +294,16 @@
     <button type="button" class="tv-btn" onclick="toggleFullScreen()">
       ⛶ Toàn Màn Hình TV (F11)
     </button>
+    <a href="../index.html" class="tv-btn" style="text-decoration: none;">
+      🏠 Kho 109 Mẫu
+    </a>
     <a href="index.html" class="tv-btn" style="text-decoration: none;">
       💌 Mở Thiệp Cưới
     </a>
   </div>
 
   <script src="config.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
     // 1. Đồng bộ dữ liệu tên và ngày từ config.js
     if (typeof WEDDING_CONFIG !== "undefined") {
@@ -318,10 +322,10 @@
     }
 
     // 2. Chuyển đổi nghi lễ (Lễ Dạm Ngõ / Đính Hôn / Vu Quy / Tân Hôn)
-    function setCeremony(title) {
+    function setCeremony(title, btnEl) {
       document.getElementById("ceremonyDisplay").innerText = title;
       document.querySelectorAll(".switch-btn").forEach(btn => btn.classList.remove("active"));
-      event.target.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
     }
 
     // 3. Toàn màn hình TV (F11)

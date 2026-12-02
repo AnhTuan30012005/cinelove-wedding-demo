@@ -243,12 +243,12 @@ function initRSVP() {
       });
       localStorage.setItem("wedding_rsvps", JSON.stringify(currentRsvps));
 
-      // 2. Thêm lời chúc vào Sổ Lưu Bút
-      if (wish) {
+      // 2. Thêm lời chúc vào Sổ Lưu Bút & Cột Phải (Đồng bộ cinelove_wishes + wedding_blessings)
+      if (payload.wish) {
         const newBlessing = {
           id: "blessing-" + Date.now(),
           sender: name,
-          content: wish,
+          content: payload.wish,
           time: "Vừa xong",
           likes: 1
         };
@@ -256,6 +256,20 @@ function initRSVP() {
         currentBlessings.unshift(newBlessing);
         localStorage.setItem("wedding_blessings", JSON.stringify(currentBlessings));
         renderBlessingWall();
+
+        try {
+          const currentSideWishes = typeof getStoredWishes === "function"
+            ? getStoredWishes()
+            : JSON.parse(localStorage.getItem("cinelove_wishes") || "[]");
+          currentSideWishes.unshift({
+            sender: name,
+            message: payload.wish,
+            time: "Vừa xong"
+          });
+          localStorage.setItem("cinelove_wishes", JSON.stringify(currentSideWishes));
+          if (typeof window.renderSideWishes === "function") window.renderSideWishes();
+          if (typeof window.renderWishesStream === "function") window.renderWishesStream();
+        } catch (_) {}
       }
 
       showToast("Cảm ơn bạn đã gửi xác nhận & lời chúc phúc!");

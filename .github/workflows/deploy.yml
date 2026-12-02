@@ -30,7 +30,7 @@ jobs:
         run: |
           python -c "
           import os
-          required = ['wedding_app/index.html', 'wedding_app/templates.html', 'wedding_app/portal.html', 'wedding_app/dashboard.html']
+          required = ['index.html', 'wedding_app/index.html', 'wedding_app/templates.html', 'wedding_app/portal.html', 'wedding_app/dashboard.html', 'temp/templates_rendered/thiep-cuoi-44.html']
           for r in required:
               assert os.path.exists(r), f'Missing {r}'
           print('Pre-flight check passed.')
@@ -46,10 +46,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Copy Root Forwarder
+      - name: Stage Full Static Site
         run: |
-          # Đảm bảo index.html ở root hoặc wedding_app được deploy trực tiếp
-          cp index.html wedding_app/home.html || true
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.vercel' --exclude='cinelove_analysis' --exclude='_site' --exclude='*.py' --exclude='*.bat' --exclude='MASTER_INSTRUCTION.md' --exclude='PROJECT_ROADMAP.md' ./ _site/
+          touch _site/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -57,7 +58,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'wedding_app'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment

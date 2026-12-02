@@ -1,9 +1,8 @@
 /**
- * SERVICE WORKER - CINELOVE AUTONOMOUS PWA
- * Hỗ trợ khách mời mở thiệp ngay cả khi ở trong sảnh tiệc tầng hầm không có sóng 4G/WiFi
+ * SERVICE WORKER - CINELOVE AUTONOMOUS PWA (Network-First + Offline Cache Fallback)
  */
 
-const CACHE_NAME = "cinelove-wedding-v2";
+const CACHE_NAME = "cinelove-wedding-v5";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -13,16 +12,13 @@ const ASSETS_TO_CACHE = [
   "./dashboard.html",
   "./editor.html",
   "./led.html",
-  "./love_story.html",
   "./compress.html",
   "./tv_backdrop.html",
-  "./crush.html",
-  "./birthday.html",
-  "./apology.html",
-  "./dreams.html",
+  "./love_story.html",
   "./config.js",
   "./manifest.json",
   "./css/style.css",
+  "./css/cinelove_core.css",
   "./css/animations.css",
   "./assets/fonts/font.css",
   "./assets/fonts/SNPro-Regular-vi.woff2",
@@ -42,27 +38,24 @@ const ASSETS_TO_CACHE = [
   "./js/envelope.js",
   "./js/countdown.js",
   "./js/rsvp.js",
-  "./js/confetti.js"
+  "./js/confetti.js",
+  "./js/client_demo_bridge.js"
 ];
 
-// Cài đặt Service Worker và lưu bộ nhớ đệm Cache
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log("[PWA] Đang lưu trữ toàn bộ tài nguyên ngoại tuyến...");
-      return cache.addAll(ASSETS_TO_CACHE);
+      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
     }).then(() => self.skipWaiting())
   );
 });
 
-// Xóa bỏ các phiên bản Cache cũ khi nâng cấp
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((k) => {
           if (k !== CACHE_NAME) {
-            console.log("[PWA] Đang dọn dẹp bộ nhớ đệm phiên bản cũ:", k);
             return caches.delete(k);
           }
         })
@@ -71,18 +64,13 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Chiến lược Cache-First: Ưu tiên nạp từ Cache để tải siêu tốc, nếu không có mới gọi mạng
+// Chiến lược Network-First: Luôn ưu tiên bản mới nhất khi có mạng, tự động fallback Cache khi offline
 self.addEventListener("fetch", (e) => {
-  // Chỉ can thiệp các request GET http/https
   if (e.request.method !== "GET" || !e.request.url.startsWith("http")) return;
 
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(e.request).then((networkResponse) => {
-        // Tự động lưu bản sao mới vào cache nếu hợp lệ
+    fetch(e.request)
+      .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
@@ -90,12 +78,14 @@ self.addEventListener("fetch", (e) => {
           });
         }
         return networkResponse;
-      }).catch(() => {
-        // Fallback khi offline hoàn toàn và không có trong cache
-        if (e.request.destination === "document") {
-          return caches.match("./index.html");
-        }
-      });
-    })
+      })
+      .catch(() => {
+        return caches.match(e.request).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          if (e.request.destination === "document") {
+            return caches.match("./index.html");
+          }
+        });
+      })
   );
 });

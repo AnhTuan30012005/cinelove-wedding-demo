@@ -349,6 +349,9 @@ body {
   animation: float 3s ease-in-out infinite;
   z-index: 1;
 }
+.envelope-container:hover {
+  animation-play-state: paused;
+}
 .front {
   position: absolute;
   width: 0;
@@ -922,7 +925,8 @@ body {
   border: none !important;
   margin: 0 !important;
   min-height: 100%;
-  background-color: #fff;
+  background-color: var(--bg-cream, #faf7f2);
+  color: var(--text-dark, #2a2723);
   padding-bottom: 30px;
 }
 

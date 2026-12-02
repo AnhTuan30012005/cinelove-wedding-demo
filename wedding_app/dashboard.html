@@ -431,14 +431,14 @@
       font-weight: 600;
       text-transform: uppercase;
       font-size: 0.72rem;
-      letter-spacing: 0.5px;
-      padding: 14px 18px;
+      letter-spacing: 0.4px;
+      padding: 13px 11px;
       border-bottom: 1px solid var(--border-color);
       white-space: nowrap;
     }
 
     td {
-      padding: 15px 18px;
+      padding: 13px 11px;
       border-bottom: 1px solid var(--border-color);
       color: var(--text-main);
       vertical-align: middle;
@@ -482,7 +482,7 @@
 
     /* Wish text snippet */
     .wish-text {
-      max-width: 240px;
+      max-width: 190px;
       font-style: italic;
       color: #555;
       white-space: nowrap;
@@ -656,16 +656,19 @@
       </div>
     </div>
     <div class="nav-actions">
-      <a href="editor.html" target="_blank" class="btn btn-outline">
+      <a href="../index.html" class="btn btn-outline">
+        <span>💌 Kho 109 Mẫu</span>
+      </a>
+      <a href="editor.html" class="btn btn-outline">
         <span>✏️ Trình Thiết Kế</span>
       </a>
-      <a href="led.html" target="_blank" class="btn btn-gold">
+      <a href="led.html" class="btn btn-gold">
         <span>📺 Màn Hình LED</span>
       </a>
-      <a href="compress.html" target="_blank" class="btn btn-outline">
+      <a href="compress.html" class="btn btn-outline">
         <span>⚡ Nén Ảnh</span>
       </a>
-      <a href="index.html" target="_blank" class="btn btn-outline">
+      <a href="index.html" class="btn btn-outline">
         <span>👁️ Xem Thiệp</span>
       </a>
       <button type="button" class="btn btn-primary" onclick="openAddModal()">
@@ -681,7 +684,7 @@
     <div class="header-panel">
       <div class="header-info">
         <h1>Bảng Điều Khiển Lễ Thành Hôn</h1>
-        <p id="weddingSubtitle">Trường Huy & Phương Thảo · 28 Tháng 12, 2026</p>
+        <p id="weddingSubtitle">Trường Huy & Phương Thảo · Thứ Bảy, 26 Tháng 12, 2026</p>
       </div>
       <div>
         <span style="font-size: 0.8rem; color: var(--text-muted);">Quy mô tính mâm:</span>
@@ -821,6 +824,25 @@
       </div>
     </section>
 
+    <!-- Client Demo Feedback Section -->
+    <section class="content-card" id="clientFeedbackSection" style="margin-top: 28px;">
+      <div class="table-toolbar">
+        <div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--primary);font-weight:700;">💬 Góp Ý & Phản Hồi Bản Demo Của Khách Hàng</h3>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Tổng hợp ghi chú chỉnh sửa hoặc duyệt giao diện từ nút "Góp Ý Bản Demo"</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="if(window.openClientFeedbackModal) openClientFeedbackModal('Trang Quản Trị')">
+            <span>+ Thêm Góp Ý</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" onclick="clearClientFeedbacks()">
+            <span>🗑️ Xóa Góp Ý</span>
+          </button>
+        </div>
+      </div>
+      <div id="clientFeedbackList" style="padding:18px 22px;display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+
   </main>
 
   <!-- Modal: Thêm Khách Mời Thủ Công -->
@@ -890,6 +912,7 @@
   </div>
 
   <script src="config.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
     // Dữ liệu mẫu khởi tạo sẵn nếu chưa có phản hồi nào
     const DEFAULT_SEED_DATA = [
@@ -951,13 +974,53 @@
     window.addEventListener("DOMContentLoaded", () => {
       // Đọc tiêu đề từ config
       if (typeof WEDDING_CONFIG !== "undefined") {
-        document.getElementById("weddingSubtitle").innerText = 
-          `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} · ${WEDDING_CONFIG.eventDate.solar.day} Tháng ${WEDDING_CONFIG.eventDate.solar.month}, ${WEDDING_CONFIG.eventDate.solar.year}`;
+        const solarText = WEDDING_CONFIG.eventDate.solarDisplay || WEDDING_CONFIG.eventDate.solar || "Thứ Bảy, 26 Tháng 12, 2026";
+        document.getElementById("weddingSubtitle").innerText =
+          `${WEDDING_CONFIG.groom.name} & ${WEDDING_CONFIG.bride.name} · ${solarText}`;
       }
 
       loadData();
       updateDashboard();
+      renderClientFeedbackSection();
+      window.addEventListener("cinelove:feedback-updated", renderClientFeedbackSection);
+      window.addEventListener("storage", (e) => {
+        if (e.key === "cinelove_client_feedback") renderClientFeedbackSection();
+        if (e.key === "wedding_rsvps") { loadData(); updateDashboard(); }
+      });
     });
+
+    function renderClientFeedbackSection() {
+      const box = document.getElementById("clientFeedbackList");
+      if (!box) return;
+      let items = [];
+      try {
+        items = JSON.parse(localStorage.getItem("cinelove_client_feedback") || "[]");
+      } catch (_) {}
+
+      if (items.length === 0) {
+        box.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:0.85rem;padding:16px 0;">Chưa có góp ý nào được ghi nhận. Khách hàng có thể bấm nút <strong>💬 Góp Ý Bản Demo</strong> ở góc dưới trái màn hình để gửi phản hồi.</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map((fb) => `
+        <div style="background:#faf8f5;border:1px solid var(--border-color);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;color:var(--primary);">${escapeHtml(fb.reviewer || "Khách hàng")} · <span style="color:#8c6a28;">${escapeHtml(fb.target || "Hệ thống")}</span></div>
+            <p style="margin:4px 0;font-size:0.86rem;color:var(--text-main);">${escapeHtml(fb.note)}</p>
+            <span style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(fb.timestamp || "")}</span>
+          </div>
+          <div style="color:#b8860b;font-weight:700;white-space:nowrap;">${"★".repeat(fb.rating || 5)}</div>
+        </div>
+      `).join("");
+    }
+
+    function clearClientFeedbacks() {
+      if (confirm("Xóa toàn bộ danh sách góp ý bản demo?")) {
+        localStorage.removeItem("cinelove_client_feedback");
+        renderClientFeedbackSection();
+        toast("Đã xóa góp ý bản demo!");
+      }
+    }
 
     function loadData() {
       const stored = localStorage.getItem("wedding_rsvps");

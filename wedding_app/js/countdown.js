@@ -9,10 +9,17 @@ function initCountdown(targetDateString) {
 
   if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-  const targetDate = new Date(targetDateString).getTime();
+  if (window.__weddingCountdownTimer) {
+    clearInterval(window.__weddingCountdownTimer);
+  }
+
+  let targetDate = new Date(targetDateString).getTime();
+  if (isNaN(targetDate)) {
+    targetDate = new Date("2026-12-26T18:00:00").getTime();
+  }
 
   function update() {
-    const now = new Date().getTime();
+    const now = Date.now();
     const distance = targetDate - now;
 
     if (distance <= 0) {
@@ -28,13 +35,12 @@ function initCountdown(targetDateString) {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    daysEl.innerText = days < 10 ? "0" + days : days;
-    hoursEl.innerText = hours < 10 ? "0" + hours : hours;
-    minutesEl.innerText = minutes < 10 ? "0" + minutes : minutes;
-    secondsEl.innerText = seconds < 10 ? "0" + seconds : seconds;
+    daysEl.innerText = days < 10 ? "0" + days : String(days);
+    hoursEl.innerText = hours < 10 ? "0" + hours : String(hours);
+    minutesEl.innerText = minutes < 10 ? "0" + minutes : String(minutes);
+    secondsEl.innerText = seconds < 10 ? "0" + seconds : String(seconds);
   }
 
   update();
-  setInterval(update, 1000);
+  window.__weddingCountdownTimer = setInterval(update, 1000);
 }
-

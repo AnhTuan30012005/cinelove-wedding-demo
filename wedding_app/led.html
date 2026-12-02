@@ -397,6 +397,140 @@
       color: #fff;
       background: rgba(223, 183, 108, 0.2);
     }
+
+    /* CineLove 6 LED Stage Themes */
+    body.theme-meteor {
+      background: radial-gradient(circle at 50% 20%, #201406 0%, #0c0803 60%, #020101 100%) !important;
+    }
+    body.theme-galaxy {
+      background: radial-gradient(circle at 60% 30%, #220f38 0%, #0e0717 60%, #030105 100%) !important;
+    }
+    body.theme-nightsky {
+      background: radial-gradient(circle at 50% 50%, #0a1128 0%, #000411 75%, #000 100%) !important;
+    }
+    body.theme-stars {
+      background: radial-gradient(circle at 40% 40%, #0a1e3a 0%, #050e1a 70%, #010408 100%) !important;
+    }
+    body.theme-silk-red {
+      background: radial-gradient(circle at 50% 30%, #520916 0%, #29040a 65%, #0d0103 100%) !important;
+    }
+    body.theme-silk-white {
+      background: radial-gradient(circle at 50% 40%, #302b26 0%, #171412 70%, #080706 100%) !important;
+    }
+
+    /* Modal Cài Đặt Sân Khấu LED */
+    .led-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .led-modal-backdrop.active {
+      display: flex;
+    }
+
+    .led-modal-card {
+      background: #151318;
+      border: 1px solid rgba(223, 183, 108, 0.4);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      color: #fff;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: #aaa;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .form-group-full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #dfb76c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .modal-input, .modal-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .modal-input:focus, .modal-select:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-modal-save {
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #121014;
+      font-weight: 700;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-modal-save:hover {
+      transform: scale(1.02);
+    }
   </style>
 </head>
 <body>
@@ -448,9 +582,9 @@
       </div>
 
       <div class="date-lunar-banner">
-        <div class="date-box-solar" id="solarDate">Thứ Bảy, 28 Tháng 11, 2026</div>
+        <div class="date-box-solar" id="solarDate">Thứ Bảy, 26 Tháng 12, 2026</div>
         <div class="divider-dot"></div>
-        <div class="date-box-lunar" id="lunarDate">Tức ngày 20 tháng 10 năm Bính Ngọ</div>
+        <div class="date-box-lunar" id="lunarDate">Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)</div>
       </div>
     </div>
 
@@ -492,51 +626,250 @@
     <button type="button" class="dock-pill-btn" onclick="setCeremonyPhase('party', this)">
       🥂 Khai Tiệc
     </button>
+    <button type="button" class="dock-pill-btn" id="btnThemeCycle" onclick="cycleLedTheme()">
+      🎨 Phông: Sao Băng
+    </button>
     <button type="button" class="dock-pill-btn" onclick="toggleAspectRatio(this)">
       📐 Tỷ lệ: 16:9
+    </button>
+    <button type="button" class="dock-pill-btn" onclick="openLedSettings()">
+      ⚙️ Cài Đặt
     </button>
     <button type="button" class="dock-pill-btn" onclick="toggleFullScreen()">
       ⛶ Toàn Màn Hình
     </button>
-    <a href="portal.html" class="dock-pill-btn" style="text-decoration: none;">
-      🏠 Thoát
+    <a href="../index.html" class="dock-pill-btn" style="text-decoration: none;">
+      🏠 Cổng Thiệp
     </a>
   </nav>
 
+  <!-- Settings Modal Dialog -->
+  <div class="led-modal-backdrop" id="ledSettingsModal" onclick="if(event.target === this) closeLedSettings();">
+    <div class="led-modal-card">
+      <div class="modal-head">
+        <h3>⚙️ Cài Đặt Sân Khấu Tiệc Cưới</h3>
+        <button type="button" class="btn-close-modal" onclick="closeLedSettings()">&times;</button>
+      </div>
+
+      <div class="modal-form-grid">
+        <div>
+          <label class="modal-label">Tên Chú Rể</label>
+          <input type="text" id="cfgGroomName" class="modal-input" placeholder="Ví dụ: Trường Huy">
+        </div>
+        <div>
+          <label class="modal-label">Tên Cô Dâu</label>
+          <input type="text" id="cfgBrideName" class="modal-input" placeholder="Ví dụ: Phương Thảo">
+        </div>
+
+        <div class="form-group-full">
+          <label class="modal-label">Danh Xưng Buổi Lễ</label>
+          <select id="cfgCeremonyTitle" class="modal-select">
+            <option value="Lễ Thành Hôn">Lễ Thành Hôn</option>
+            <option value="Lễ Vu Quy">Lễ Vu Quy</option>
+            <option value="Lễ Tân Hôn">Lễ Tân Hôn</option>
+            <option value="Tiệc Cưới Báo Hỷ">Tiệc Cưới Báo Hỷ</option>
+            <option value="Happy Wedding">Happy Wedding</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="modal-label">Ngày Dương Lịch</label>
+          <input type="text" id="cfgSolarDate" class="modal-input" placeholder="Thứ Bảy, 28 Tháng 11, 2026">
+        </div>
+        <div>
+          <label class="modal-label">Ngày Âm Lịch</label>
+          <input type="text" id="cfgLunarDate" class="modal-input" placeholder="Tức ngày 20 tháng 10 năm Bính Ngọ">
+        </div>
+
+        <div>
+          <label class="modal-label">Bố Mẹ Nhà Trai</label>
+          <input type="text" id="cfgGroomFather" class="modal-input" placeholder="Ông: Nguyễn Văn Hùng" style="margin-bottom:6px;">
+          <input type="text" id="cfgGroomMother" class="modal-input" placeholder="Bà: Trần Thị Mai">
+        </div>
+        <div>
+          <label class="modal-label">Bố Mẹ Nhà Gái</label>
+          <input type="text" id="cfgBrideFather" class="modal-input" placeholder="Ông: Lê Minh Tuấn" style="margin-bottom:6px;">
+          <input type="text" id="cfgBrideMother" class="modal-input" placeholder="Bà: Phạm Thu Hương">
+        </div>
+
+        <div class="form-group-full">
+          <label class="modal-label">Phông Nền Sân Khấu CineLove</label>
+          <select id="cfgLedTheme" class="modal-select" onchange="applyThemeClass(this.value)">
+            <option value="meteor">✨ Sao Băng (Mưa sao băng ánh kim)</option>
+            <option value="galaxy">🌌 Ngân Hà (Dải ngân hà tím xanh chuyển động)</option>
+            <option value="nightsky">🌙 Trời Sao (Bầu trời đêm tối giản sâu thẳm)</option>
+            <option value="stars">⭐ Tinh Tú (Sao rơi nhẹ nhàng nền xanh đêm)</option>
+            <option value="silk-red">🌹 Lụa Đỏ (Satin đỏ nhung hoàng gia truyền thống)</option>
+            <option value="silk-white">🕊️ Lụa Trắng (Satin trắng ngà tinh khôi hiện đại)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="dock-pill-btn" onclick="closeLedSettings()">Hủy Bỏ</button>
+        <button type="button" class="btn-modal-save" onclick="saveLedSettings()">💾 Lưu & Trình Chiếu Ngay</button>
+      </div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
     // 1. Nạp Cấu Hình Dữ Liệu
+    let activeThemeIndex = 0;
+    const LED_THEMES = [
+      { id: "meteor", name: "Sao Băng" },
+      { id: "galaxy", name: "Ngân Hà" },
+      { id: "nightsky", name: "Trời Sao" },
+      { id: "stars", name: "Tinh Tú" },
+      { id: "silk-red", name: "Lụa Đỏ" },
+      { id: "silk-white", name: "Lụa Trắng" }
+    ];
+
     document.addEventListener("DOMContentLoaded", () => {
-      initLedData();
+      loadLedSettings();
       initBlessingStream();
       initAmbientParticles();
       initAutoHideDock();
     });
 
-    function initLedData() {
-      if (typeof WEDDING_CONFIG === "undefined") return;
+    function loadLedSettings() {
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem("cinelove_led_settings"));
+      } catch(_) {}
 
+      const cfg = saved || (typeof WEDDING_CONFIG !== "undefined" ? {
+        groomName: WEDDING_CONFIG.groom.name,
+        brideName: WEDDING_CONFIG.bride.name,
+        ceremonyTitle: "Lễ Thành Hôn",
+        solarDate: WEDDING_CONFIG.eventDate.solarDisplay || WEDDING_CONFIG.eventDate.solarFull || "Thứ Bảy, 26 Tháng 12, 2026",
+        lunarDate: WEDDING_CONFIG.eventDate.lunarDisplay || WEDDING_CONFIG.eventDate.lunar || "Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)",
+        groomFather: WEDDING_CONFIG.groom.father,
+        groomMother: WEDDING_CONFIG.groom.mother,
+        brideFather: WEDDING_CONFIG.bride.father,
+        brideMother: WEDDING_CONFIG.bride.mother,
+        theme: "meteor"
+      } : {
+        groomName: "Trường Huy",
+        brideName: "Phương Thảo",
+        ceremonyTitle: "Lễ Thành Hôn",
+        solarDate: "Thứ Bảy, 26 Tháng 12, 2026",
+        lunarDate: "Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)",
+        groomFather: "Nguyễn Văn Hùng",
+        groomMother: "Trần Thị Mai",
+        brideFather: "Lê Minh Tuấn",
+        brideMother: "Phạm Thu Hương",
+        theme: "meteor"
+      });
+
+      // Apply to DOM
       document.getElementById("coupleNames").innerHTML = 
-        `${WEDDING_CONFIG.groom.name} <span>&</span> ${WEDDING_CONFIG.bride.name}`;
-      document.getElementById("solarDate").innerText = WEDDING_CONFIG.eventDate.solarFull;
-      document.getElementById("lunarDate").innerText = WEDDING_CONFIG.eventDate.lunar;
+        `${cfg.groomName} <span>&</span> ${cfg.brideName}`;
+      document.getElementById("ceremonyBadge").innerText = cfg.ceremonyTitle || "Lễ Thành Hôn";
+      document.getElementById("solarDate").innerText = cfg.solarDate;
+      document.getElementById("lunarDate").innerText = cfg.lunarDate;
 
-      document.getElementById("ledGroomFather").innerText = WEDDING_CONFIG.groom.father;
-      document.getElementById("ledGroomMother").innerText = WEDDING_CONFIG.groom.mother;
-      document.getElementById("ledBrideFather").innerText = WEDDING_CONFIG.bride.father;
-      document.getElementById("ledBrideMother").innerText = WEDDING_CONFIG.bride.mother;
+      document.getElementById("ledGroomFather").innerText = cfg.groomFather;
+      document.getElementById("ledGroomMother").innerText = cfg.groomMother;
+      document.getElementById("ledBrideFather").innerText = cfg.brideFather;
+      document.getElementById("ledBrideMother").innerText = cfg.brideMother;
 
       const wingParents = document.getElementById("wingGroomParents");
       if (wingParents) {
-        wingParents.innerHTML = `Ông: ${WEDDING_CONFIG.groom.father}<br>Bà: ${WEDDING_CONFIG.groom.mother}`;
+        wingParents.innerHTML = `Ông: ${cfg.groomFather}<br>Bà: ${cfg.groomMother}`;
       }
       const wingName = document.getElementById("wingGroomName");
-      if (wingName) wingName.innerText = WEDDING_CONFIG.groom.name;
+      if (wingName) wingName.innerText = cfg.groomName;
 
-      // QR Code trỏ về index.html
+      // Theme
+      // Read theme from URL parameter or saved config
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTheme = urlParams.get("theme") || urlParams.get("template");
+      if (urlTheme && LED_THEMES.some(t => t.id === urlTheme)) {
+        applyThemeClass(urlTheme);
+      } else {
+        applyThemeClass(cfg.theme || "meteor");
+      }
+
+      // QR Code
       const currentUrl = window.location.origin + window.location.pathname.replace("led.html", "index.html");
       document.getElementById("qrInviteThumb").src = 
         `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
+    }
+
+    function applyThemeClass(themeId) {
+      document.body.classList.remove("theme-meteor", "theme-galaxy", "theme-nightsky", "theme-stars", "theme-silk-red", "theme-silk-white");
+      document.body.classList.add("theme-" + themeId);
+      
+      const found = LED_THEMES.find(t => t.id === themeId);
+      if (found) {
+        activeThemeIndex = LED_THEMES.indexOf(found);
+        const btn = document.getElementById("btnThemeCycle");
+        if (btn) btn.innerText = "🎨 Phông: " + found.name;
+        const sel = document.getElementById("cfgLedTheme");
+        if (sel) sel.value = themeId;
+      }
+    }
+
+    function cycleLedTheme() {
+      activeThemeIndex = (activeThemeIndex + 1) % LED_THEMES.length;
+      const nextTheme = LED_THEMES[activeThemeIndex];
+      applyThemeClass(nextTheme.id);
+      saveThemePreference(nextTheme.id);
+    }
+
+    function saveThemePreference(themeId) {
+      try {
+        let saved = JSON.parse(localStorage.getItem("cinelove_led_settings")) || {};
+        saved.theme = themeId;
+        localStorage.setItem("cinelove_led_settings", JSON.stringify(saved));
+      } catch(_) {}
+    }
+
+    function openLedSettings() {
+      // Pre-fill form
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem("cinelove_led_settings")) || {}; } catch(_) {}
+      
+      document.getElementById("cfgGroomName").value = saved.groomName || "Trường Huy";
+      document.getElementById("cfgBrideName").value = saved.brideName || "Phương Thảo";
+      document.getElementById("cfgCeremonyTitle").value = saved.ceremonyTitle || "Lễ Thành Hôn";
+      document.getElementById("cfgSolarDate").value = saved.solarDate || (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.eventDate.solarDisplay) || "Thứ Bảy, 26 Tháng 12, 2026";
+      document.getElementById("cfgLunarDate").value = saved.lunarDate || (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.eventDate.lunarDisplay) || "Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)";
+      document.getElementById("cfgGroomFather").value = saved.groomFather || "Nguyễn Văn Hùng";
+      document.getElementById("cfgGroomMother").value = saved.groomMother || "Trần Thị Mai";
+      document.getElementById("cfgBrideFather").value = saved.brideFather || "Lê Minh Tuấn";
+      document.getElementById("cfgBrideMother").value = saved.brideMother || "Phạm Thu Hương";
+      document.getElementById("cfgLedTheme").value = saved.theme || LED_THEMES[activeThemeIndex].id;
+
+      document.getElementById("ledSettingsModal").classList.add("active");
+    }
+
+    function closeLedSettings() {
+      document.getElementById("ledSettingsModal").classList.remove("active");
+    }
+
+    function saveLedSettings() {
+      const cfg = {
+        groomName: document.getElementById("cfgGroomName").value.trim() || "Trường Huy",
+        brideName: document.getElementById("cfgBrideName").value.trim() || "Phương Thảo",
+        ceremonyTitle: document.getElementById("cfgCeremonyTitle").value,
+        solarDate: document.getElementById("cfgSolarDate").value.trim() || "Thứ Bảy, 28 Tháng 11, 2026",
+        lunarDate: document.getElementById("cfgLunarDate").value.trim() || "Tức ngày 20 tháng 10 năm Bính Ngọ",
+        groomFather: document.getElementById("cfgGroomFather").value.trim() || "Nguyễn Văn Hùng",
+        groomMother: document.getElementById("cfgGroomMother").value.trim() || "Trần Thị Mai",
+        brideFather: document.getElementById("cfgBrideFather").value.trim() || "Lê Minh Tuấn",
+        brideMother: document.getElementById("cfgBrideMother").value.trim() || "Phạm Thu Hương",
+        theme: document.getElementById("cfgLedTheme").value
+      };
+
+      try {
+        localStorage.setItem("cinelove_led_settings", JSON.stringify(cfg));
+      } catch(_) {}
+
+      loadLedSettings();
+      closeLedSettings();
     }
 
     // 2. Chuyển Phase Buổi Lễ
@@ -619,7 +952,17 @@
     ];
 
     function initBlessingStream() {
-      renderBlessings(INITIAL_BLESSINGS);
+      let merged = [];
+      try {
+        const w1 = JSON.parse(localStorage.getItem("cinelove_wishes") || "[]");
+        const w2 = JSON.parse(localStorage.getItem("wedding_blessings") || "[]");
+        if (Array.isArray(w1)) merged = merged.concat(w1);
+        if (Array.isArray(w2)) merged = merged.concat(w2);
+      } catch (_) {}
+      if (merged.length === 0) {
+        merged = INITIAL_BLESSINGS;
+      }
+      renderBlessings(merged);
     }
 
     function renderBlessings(list) {
@@ -690,11 +1033,17 @@
             p.x = Math.random() * w;
           }
 
+          let color = "#dfb76c";
+          if (document.body.classList.contains("theme-galaxy")) color = "#d4a5ff";
+          else if (document.body.classList.contains("theme-silk-red")) color = "#ffb3ba";
+          else if (document.body.classList.contains("theme-nightsky")) color = "#ffffff";
+          else if (document.body.classList.contains("theme-stars")) color = "#90caf9";
+
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(223, 183, 108, ${p.alpha})`;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = "#dfb76c";
+          ctx.fillStyle = color;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = color;
           ctx.fill();
         });
         requestAnimationFrame(loop);

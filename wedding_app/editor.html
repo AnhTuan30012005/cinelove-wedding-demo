@@ -128,8 +128,10 @@
     }
 
     .tab-item {
-      padding: 12px 16px;
-      font-size: 0.78rem;
+      flex: 1;
+      text-align: center;
+      padding: 12px 8px;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
@@ -342,9 +344,18 @@
       </div>
     </div>
     <div class="nav-actions">
+      <a href="../index.html" class="btn btn-outline">
+        <span>💌 Kho 109 Mẫu</span>
+      </a>
+      <a href="index.html" target="_blank" class="btn btn-outline">
+        <span>👁️ Mở Thiệp Live</span>
+      </a>
       <a href="dashboard.html" target="_blank" class="btn btn-outline">
         <span>📊 Quản Trị RSVP</span>
       </a>
+      <button type="button" class="btn btn-outline" onclick="resetStudioConfig()" title="Khôi phục dữ liệu mặc định ban đầu">
+        <span>↺ Khôi Phục Gốc</span>
+      </button>
       <button type="button" class="btn btn-primary" onclick="exportConfigFile()">
         <span>💾 Tải File config.js</span>
       </button>
@@ -422,15 +433,15 @@
           <h3 class="form-section-title">Ngày Hôn Lễ</h3>
           <div class="form-group">
             <label class="form-label">Thời Gian Đếm Ngược (Dương Lịch)</label>
-            <input type="datetime-local" id="fEventDate" class="form-input" value="2026-11-28T18:00" onchange="applyPreview()">
+            <input type="datetime-local" id="fEventDate" class="form-input" value="2026-12-26T18:00" onchange="applyPreview()">
           </div>
           <div class="form-group">
             <label class="form-label">Chữ Hiển Thị Dương Lịch</label>
-            <input type="text" id="fSolarDisplay" class="form-input" value="Thứ Bảy, 28 Tháng 11, 2026" oninput="applyPreview()">
+            <input type="text" id="fSolarDisplay" class="form-input" value="Thứ Bảy, 26 Tháng 12, 2026" oninput="applyPreview()">
           </div>
           <div class="form-group">
             <label class="form-label">Chữ Hiển Thị Âm Lịch</label>
-            <input type="text" id="fLunarDisplay" class="form-input" value="Ngày 20 tháng 10 năm Bính Ngọ (Âm lịch)" oninput="applyPreview()">
+            <input type="text" id="fLunarDisplay" class="form-input" value="Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)" oninput="applyPreview()">
           </div>
         </div>
 
@@ -477,7 +488,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Thời Gian</label>
-            <input type="text" id="ev1Time" class="form-input" value="09:00 - 28.11.2026" oninput="applyPreview()">
+            <input type="text" id="ev1Time" class="form-input" value="09:00 - 26.12.2026" oninput="applyPreview()">
           </div>
           <div class="form-group">
             <label class="form-label">Địa Điểm / Địa Chỉ</label>
@@ -492,7 +503,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Thời Gian</label>
-            <input type="text" id="ev2Time" class="form-input" value="18:00 - 28.11.2026" oninput="applyPreview()">
+            <input type="text" id="ev2Time" class="form-input" value="18:00 - 26.12.2026" oninput="applyPreview()">
           </div>
           <div class="form-group">
             <label class="form-label">Trung Tâm Tiệc Cưới & Địa Chỉ</label>
@@ -597,8 +608,10 @@
     <span id="toastMsg">Thông báo</span>
   </div>
 
+  <script src="config.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
-    let currentTheme = "classic-ivory";
+    let currentTheme = (typeof WEDDING_CONFIG !== "undefined" && WEDDING_CONFIG.theme) || "classic-ivory";
 
     function switchTab(tabId) {
       document.querySelectorAll(".tab-item").forEach(item => item.classList.remove("active"));
@@ -624,39 +637,126 @@
       applyPreview();
     }
 
+    function collectStudioPayload() {
+      const bankG = document.getElementById("bankGroomName").value.split("|");
+      const bankB = document.getElementById("bankBrideName").value.split("|");
+      const rawDate = document.getElementById("fEventDate").value || "2026-12-26T18:00";
+      const isoSolar = rawDate.length === 16 ? `${rawDate}:00` : rawDate;
+
+      return {
+        theme: currentTheme,
+        groom: {
+          name: document.getElementById("fGroomName").value,
+          fullName: document.getElementById("fGroomFullName").value,
+          father: document.getElementById("fGroomFather").value,
+          mother: document.getElementById("fGroomMother").value,
+          role: "Trưởng nam",
+          avatar: "assets/images/couples/02b13afa-cab7-42f8-9b6f-323a1686a55a.JPG",
+          phone: "0909998988"
+        },
+        bride: {
+          name: document.getElementById("fBrideName").value,
+          fullName: document.getElementById("fBrideFullName").value,
+          father: document.getElementById("fBrideFather").value,
+          mother: document.getElementById("fBrideMother").value,
+          role: "Ái nữ",
+          avatar: "assets/images/couples/09a5bf26-64d1-4b11-afd1-35f1c11f0dc3.JPG",
+          phone: "0912345678"
+        },
+        eventDate: {
+          solar: isoSolar,
+          solarDisplay: document.getElementById("fSolarDisplay").value,
+          lunarDisplay: document.getElementById("fLunarDisplay").value
+        },
+        events: [
+          {
+            id: "vu_quy",
+            title: document.getElementById("ev1Title").value,
+            time: document.getElementById("ev1Time").value,
+            venue: "Tư gia Nhà Gái",
+            address: document.getElementById("ev1Address").value,
+            mapUrl: `https://maps.google.com/?q=${encodeURIComponent(document.getElementById("ev1Address").value)}`,
+            calendarTitle: `Lễ Vu Quy - ${document.getElementById("fGroomName").value} & ${document.getElementById("fBrideName").value}`
+          },
+          {
+            id: "thanh_hon",
+            title: document.getElementById("ev2Title").value,
+            time: document.getElementById("ev2Time").value,
+            venue: "Trung tâm Tiệc cưới",
+            address: document.getElementById("ev2Address").value,
+            mapUrl: `https://maps.google.com/?q=${encodeURIComponent(document.getElementById("ev2Address").value)}`,
+            calendarTitle: `Tiệc Cưới - ${document.getElementById("fGroomName").value} & ${document.getElementById("fBrideName").value}`
+          }
+        ],
+        bankAccounts: [
+          {
+            owner: "Chú Rể",
+            name: document.getElementById("bankGroomOwner").value,
+            bankName: bankG[0],
+            bankBin: bankG[1],
+            accountNumber: document.getElementById("bankGroomAcc").value
+          },
+          {
+            owner: "Cô Dâu",
+            name: document.getElementById("bankBrideOwner").value,
+            bankName: bankB[0],
+            bankBin: bankB[1],
+            accountNumber: document.getElementById("bankBrideAcc").value
+          }
+        ]
+      };
+    }
+
     function applyPreview() {
+      const payload = collectStudioPayload();
+      try {
+        localStorage.setItem("cinelove_custom_config", JSON.stringify(payload));
+      } catch (_) {}
+
       const iframe = document.getElementById("previewIframe");
       if (!iframe || !iframe.contentWindow) return;
 
-      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-      if (!iframeDoc) return;
+      const iframeWin = iframe.contentWindow;
+      const iframeDoc = iframe.contentDocument || iframeWin.document;
+      if (!iframeDoc || !iframeDoc.body) return;
 
-      // Cập nhật theme
-      iframeDoc.body.setAttribute("data-theme", currentTheme);
+      // Đồng bộ toàn bộ WEDDING_CONFIG trong iframe & render lại DOM
+      if (iframeWin.WEDDING_CONFIG) {
+        iframeWin.WEDDING_CONFIG.theme = payload.theme;
+        Object.assign(iframeWin.WEDDING_CONFIG.groom, payload.groom);
+        Object.assign(iframeWin.WEDDING_CONFIG.bride, payload.bride);
+        Object.assign(iframeWin.WEDDING_CONFIG.eventDate, payload.eventDate);
+        iframeWin.WEDDING_CONFIG.events = payload.events;
+        iframeWin.WEDDING_CONFIG.bankAccounts = payload.bankAccounts;
+      }
 
-      // Cập nhật tên
-      const gName = document.getElementById("fGroomName").value;
-      const bName = document.getElementById("fBrideName").value;
-      const heroCouple = iframeDoc.getElementById("heroCoupleNames");
-      if (heroCouple) heroCouple.innerHTML = `${gName} <span>&</span> ${bName}`;
+      iframeDoc.body.setAttribute("data-theme", payload.theme);
 
-      const envCouple = iframeDoc.getElementById("envelopeCoupleNames");
-      if (envCouple) envCouple.innerHTML = `${gName} & ${bName}`;
+      if (typeof iframeWin.renderWeddingData === "function") {
+        iframeWin.renderWeddingData();
+      }
+      if (typeof iframeWin.initCountdown === "function") {
+        iframeWin.initCountdown(payload.eventDate.solar);
+      }
 
-      // Cập nhật ngày
-      const solarText = document.getElementById("fSolarDisplay").value;
-      const lunarText = document.getElementById("fLunarDisplay").value;
-      const hSolar = iframeDoc.getElementById("heroSolarDate");
-      const hLunar = iframeDoc.getElementById("heroLunarDate");
-      if (hSolar) hSolar.innerText = solarText;
-      if (hLunar) hLunar.innerText = lunarText;
+      const sideTitle = iframeDoc.getElementById("sideWeddingTitle");
+      if (sideTitle) {
+        sideTitle.textContent = `${payload.groom.name} & ${payload.bride.name} Wedding`;
+      }
+    }
+
+    function resetStudioConfig() {
+      try {
+        localStorage.removeItem("cinelove_custom_config");
+      } catch (_) {}
+      toast("Đã khôi phục thông tin gốc!");
+      setTimeout(() => { window.location.reload(); }, 450);
     }
 
     function reloadPreview() {
       const iframe = document.getElementById("previewIframe");
       if (iframe) {
         iframe.src = `index.html?theme=${currentTheme}&v=${Date.now()}`;
-        setTimeout(applyPreview, 500);
       }
     }
 
@@ -793,8 +893,50 @@ const WEDDING_CONFIG = {
       setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    // Tự động nhận diện template và guest name từ URL (?template=C44&guest=...)
+    // Tự động nạp dữ liệu từ WEDDING_CONFIG (bao gồm dữ liệu đã sửa ở lần trước) + tham số URL (?template=C44&guest=...)
     window.addEventListener("DOMContentLoaded", () => {
+      if (typeof WEDDING_CONFIG !== "undefined") {
+        document.getElementById("fGroomName").value = WEDDING_CONFIG.groom.name || "";
+        document.getElementById("fGroomFullName").value = WEDDING_CONFIG.groom.fullName || "";
+        document.getElementById("fGroomFather").value = WEDDING_CONFIG.groom.father || "";
+        document.getElementById("fGroomMother").value = WEDDING_CONFIG.groom.mother || "";
+        document.getElementById("fBrideName").value = WEDDING_CONFIG.bride.name || "";
+        document.getElementById("fBrideFullName").value = WEDDING_CONFIG.bride.fullName || "";
+        document.getElementById("fBrideFather").value = WEDDING_CONFIG.bride.father || "";
+        document.getElementById("fBrideMother").value = WEDDING_CONFIG.bride.mother || "";
+        if (WEDDING_CONFIG.eventDate.solar) {
+          document.getElementById("fEventDate").value = WEDDING_CONFIG.eventDate.solar.slice(0, 16);
+        }
+        document.getElementById("fSolarDisplay").value = WEDDING_CONFIG.eventDate.solarDisplay || "";
+        document.getElementById("fLunarDisplay").value = WEDDING_CONFIG.eventDate.lunarDisplay || "";
+        if (WEDDING_CONFIG.events && WEDDING_CONFIG.events[0]) {
+          document.getElementById("ev1Title").value = WEDDING_CONFIG.events[0].title || "";
+          document.getElementById("ev1Time").value = WEDDING_CONFIG.events[0].time || "";
+          document.getElementById("ev1Address").value = WEDDING_CONFIG.events[0].address || "";
+        }
+        if (WEDDING_CONFIG.events && WEDDING_CONFIG.events[1]) {
+          document.getElementById("ev2Title").value = WEDDING_CONFIG.events[1].title || "";
+          document.getElementById("ev2Time").value = WEDDING_CONFIG.events[1].time || "";
+          document.getElementById("ev2Address").value = WEDDING_CONFIG.events[1].address || "";
+        }
+        if (WEDDING_CONFIG.bankAccounts && WEDDING_CONFIG.bankAccounts[0]) {
+          const b0 = WEDDING_CONFIG.bankAccounts[0];
+          document.getElementById("bankGroomName").value = `${b0.bankName}|${b0.bankBin}`;
+          document.getElementById("bankGroomAcc").value = b0.accountNumber || "";
+          document.getElementById("bankGroomOwner").value = b0.name || "";
+        }
+        if (WEDDING_CONFIG.bankAccounts && WEDDING_CONFIG.bankAccounts[1]) {
+          const b1 = WEDDING_CONFIG.bankAccounts[1];
+          document.getElementById("bankBrideName").value = `${b1.bankName}|${b1.bankBin}`;
+          document.getElementById("bankBrideAcc").value = b1.accountNumber || "";
+          document.getElementById("bankBrideOwner").value = b1.name || "";
+        }
+        currentTheme = WEDDING_CONFIG.theme || "classic-ivory";
+        document.querySelectorAll(".theme-card").forEach(c => c.classList.remove("active"));
+        const activeCard = Array.from(document.querySelectorAll(".theme-card")).find(c => c.getAttribute("onclick").includes(currentTheme));
+        if (activeCard) activeCard.classList.add("active");
+      }
+
       const params = new URLSearchParams(window.location.search);
       const tpl = params.get("template");
       const guest = params.get("guest") || params.get("to");
@@ -814,13 +956,14 @@ const WEDDING_CONFIG = {
 
       if (tpl && tplMap[tpl.toUpperCase()]) {
         selectTheme(tplMap[tpl.toUpperCase()]);
-        toast(`Đã áp dụng mẫu thiệp ${tpl.toUpperCase()}`);
+        toast(`Đã áp dụng phong cách từ mẫu ${tpl.toUpperCase()}`);
       }
 
-      if (guest) {
-        const iframe = document.getElementById("previewIframe");
-        if (iframe) {
-          iframe.src = `index.html?theme=${currentTheme}&guest=${encodeURIComponent(guest)}`;
+      const previewIframe = document.getElementById("previewIframe");
+      if (previewIframe) {
+        previewIframe.addEventListener("load", applyPreview);
+        if (guest) {
+          previewIframe.src = `index.html?theme=${currentTheme}&to=${encodeURIComponent(guest)}`;
         }
       }
     });

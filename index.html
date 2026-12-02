@@ -2,15 +2,1705 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=wedding_app/portal.html">
-  <title>CineLove Autonomous Suite - Redirecting...</title>
-  <script>
-    window.location.href = "wedding_app/portal.html";
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho 109 Mẫu Thiệp Cưới Online Toàn Năng | CineLove VIP Studio</title>
+  
+  <!-- Fonts -->
+  <link rel="stylesheet" href="temp/fonts/sn-pro/font.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #80142b;
+      --primary-hover: #671022;
+      --primary-light: #fbebee;
+      --gold: #c5a059;
+      --gold-hover: #b08d47;
+      --gold-light: #faf5ec;
+      --gold-gradient: linear-gradient(135deg, #c5a059 0%, #dfba73 50%, #b08d47 100%);
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text: #2c2825;
+      --muted: #756d65;
+      --border: #ede6dc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "CineLove SN Pro", "Montserrat", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header Nav */
+    .header-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-symbol {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(128, 20, 43, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge-vip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-hover);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-item strong {
+      color: var(--primary);
+    }
+
+    .header-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: rgba(128, 20, 43, 0.06);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background: var(--gold-light);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-action-led {
+      background: linear-gradient(135deg, #1f1b2c, #0d0a14);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 15px;
+      border-radius: var(--radius-full);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-action-led:hover {
+      background: linear-gradient(135deg, #2d2640, #151121);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(197, 160, 89, 0.35);
+      color: #fff;
+    }
+
+    .btn-action-nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: var(--radius-full);
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(128, 20, 43, 0.2);
+    }
+
+    .btn-action-nav:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 15px rgba(128, 20, 43, 0.3);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      text-align: center;
+      padding: 48px 20px 24px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-light);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      color: var(--gold-hover);
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(197, 160, 89, 0.1);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Filter & Control Bar */
+    .controls-container {
+      max-width: 1360px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+
+    .filter-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Main Category Filter Pills */
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold);
+      color: var(--text);
+      background: #faf6f0;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(128, 20, 43, 0.25);
+    }
+
+    .pill-btn.active .pill-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .pill-count {
+      background: #eee8e0;
+      color: var(--muted);
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Search & Sort Group */
+    .search-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-box svg {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      padding: 9px 16px 9px 40px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-family: inherit;
+      width: 285px;
+      background: #fbf9f6;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+      width: 315px;
+    }
+
+    .sort-select {
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fbf9f6;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .sort-select:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    /* Quick Trend Tags */
+    .trend-tags-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .trend-label {
+      color: var(--gold-hover);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trend-tag {
+      background: #f8f4ed;
+      border: 1px solid #ebdcc5;
+      color: #634d28;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .trend-tag:hover, .trend-tag.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Template Grid */
+    .grid-container {
+      max-width: 1360px;
+      margin: 28px auto 60px;
+      padding: 0 24px;
+    }
+
+    .grid-info-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    /* Card Item */
+    .template-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .template-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(197, 160, 89, 0.45);
+    }
+
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      overflow: hidden;
+      background: #f0ebe1;
+      cursor: pointer;
+    }
+
+    .card-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .template-card:hover .card-thumb-img {
+      transform: scale(1.05);
+    }
+
+    /* Card Floating Badges */
+    .badge-code {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(44, 40, 37, 0.85);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      z-index: 2;
+    }
+
+    .badge-vip {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold-gradient);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 8px rgba(176, 141, 71, 0.35);
+      z-index: 2;
+    }
+
+    .badge-free {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(38, 128, 86, 0.9);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    /* Overlay Hover Action */
+    .card-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 15, 12, 0.82) 0%, rgba(20, 15, 12, 0.2) 60%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      gap: 10px;
+      z-index: 3;
+    }
+
+    .template-card:hover .card-hover-overlay {
+      opacity: 1;
+    }
+
+    .btn-preview-card {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-preview-card:hover {
+      background: var(--gold-light);
+      color: var(--primary-hover);
+      transform: scale(1.02);
+    }
+
+    .btn-open-full-card {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-open-full-card:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Card Content */
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-badge.hot {
+      color: #d9480f;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+
+    .btn-fav {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #999;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .btn-fav:hover {
+      transform: scale(1.2);
+    }
+
+    .btn-fav.active {
+      color: #e03131;
+    }
+
+    .btn-card-text-preview {
+      color: var(--primary);
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-card-text-preview:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       PHONE SIMULATOR MODAL (INTERACTIVE PREVIEW)
+       ========================================================================== */
+    .simulator-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(18, 14, 11, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .simulator-modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .simulator-modal-box {
+      background: #1e1916;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 1100px;
+      height: 90vh;
+      max-height: 860px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Simulator Header */
+    .sim-header {
+      padding: 14px 24px;
+      background: #2a231f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #fff;
+    }
+
+    .sim-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sim-code-pill {
+      background: var(--gold-gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sim-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .sim-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sim-device-pills {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .device-btn {
+      background: transparent;
+      border: none;
+      color: #aaa;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .device-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-sim-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.2s;
+    }
+
+    .btn-sim-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Simulator Body */
+    .sim-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      background: #14100e;
+    }
+
+    /* Center Stage for Phone Frame */
+    .sim-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: auto;
+    }
+
+    /* Phone Shell (iPhone Mockup) */
+    .phone-mockup-frame {
+      width: 390px;
+      height: 740px;
+      background: #000;
+      border-radius: 46px;
+      border: 10px solid #2d2621;
+      box-shadow: 0 0 0 2px #443a33, 0 20px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dynamic Island Top Bezel (sits cleanly above iframe without overlapping content) */
+    .phone-dynamic-island {
+      flex-shrink: 0;
+      width: 100%;
+      height: 34px;
+      background: #14100e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 10;
+    }
+
+    .phone-notch-pill {
+      width: 102px;
+      height: 22px;
+      background: #000;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .island-camera {
+      width: 9px;
+      height: 9px;
+      background: #1a1a24;
+      border-radius: 50%;
+      border: 2px solid #0d0d12;
+    }
+
+    .sim-iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border: none;
+      background: #fff;
+    }
+
+    /* Sidebar Controls Inside Simulator */
+    .sim-sidebar {
+      width: 340px;
+      background: #231d1a;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      color: #eee;
+    }
+
+    .sim-section-title {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .control-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      color: #aaa;
+    }
+
+    .sim-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.4);
+      color: #fff;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    .sim-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .sim-source-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .source-option-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ddd;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .source-option-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .source-option-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-sim-action-full {
+      background: var(--gold-gradient);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(197, 160, 89, 0.3);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-sim-action-full:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2a231f;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      z-index: 10000;
+      font-size: 0.88rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-nav {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      .brand-wrap { gap: 8px; flex-shrink: 0; }
+      .brand-symbol { width: 32px; height: 32px; font-size: 1.05rem; }
+      .brand-title { font-size: 1.2rem; }
+      .brand-badge-vip { display: none; }
+      .header-actions {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        min-width: 0;
+        gap: 5px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .header-actions::-webkit-scrollbar { display: none; }
+      .header-actions .nav-link,
+      .header-actions .btn-action-led,
+      .header-actions .btn-action-nav {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+      }
+      .header-menu {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 6px;
+      }
+      .header-menu::-webkit-scrollbar { display: none; }
+      .header-menu .nav-link {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(197, 160, 89, 0.25);
+      }
+      .hero-banner { padding: 28px 16px 16px; }
+      .hero-title { font-size: 1.85rem; }
+      .simulator-modal-backdrop { padding: 8px; }
+      .simulator-modal-box { border-radius: 18px; height: 94vh; max-height: 94vh; }
+      .sim-header { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
+      .sim-header-left { width: 100%; min-width: 0; gap: 8px; }
+      .sim-code-pill { flex-shrink: 0; font-size: 0.72rem; padding: 2px 8px; }
+      .sim-title { font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sim-header-controls { width: 100%; justify-content: space-between; gap: 8px; }
+      .device-btn { padding: 4px 10px; font-size: 0.74rem; white-space: nowrap; }
+      .sim-body { flex-direction: column; }
+      .sim-stage { padding: 12px; min-height: 0; }
+      .sim-sidebar { width: 100%; height: auto; max-height: 230px; }
+      .phone-mockup-frame { width: min(320px, 100%); height: 480px; border-width: 8px; border-radius: 32px; }
+      .header-stats { display: none; }
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px; background: #fcfaf7;">
-  <p>Đang chuyển hướng đến nền tảng thiệp cưới CineLove Autonomous Suite...</p>
-  <p><a href="wedding_app/portal.html">Bấm vào đây nếu trình duyệt không tự chuyển hướng</a></p>
+<body>
+
+  <!-- 1. Header Navigation Bar -->
+  <header class="header-nav">
+    <a href="index.html" class="brand-wrap">
+      <div class="brand-symbol">C</div>
+      <div class="brand-text">
+        <span class="brand-title">CineLove</span>
+        <span class="brand-badge-vip">Nền Tảng Thiệp Cưới & Sân Khấu Số</span>
+      </div>
+    </a>
+
+    <nav class="header-menu">
+      <a href="index.html" class="nav-link active">
+        <span>💌 Mẫu Thiệp</span>
+      </a>
+      <a href="man-hinh-led-dam-cuoi.html" class="nav-link" title="Màn hình LED đám cưới CineLove">
+        <span>📺 Màn Hình LED</span>
+      </a>
+      <a href="video-dam-ngo.html" class="nav-link" title="Kho video dạm ngõ và phóng sự cưới">
+        <span>🎬 Video Dạm Ngõ</span>
+      </a>
+      <a href="tools-nen-anh.html" class="nav-link" title="Công cụ nén ảnh cưới miễn phí">
+        <span>⚡ Nén Ảnh</span>
+      </a>
+      <a href="thiep-cuoi-khach-hang.html" class="nav-link" title="Kho thiệp cưới thực tế đã thực hiện">
+        <span>💍 Khách Hàng</span>
+      </a>
+      <a href="pricing-plans.html" class="nav-link" title="Bảng giá các gói dịch vụ">
+        <span>💎 Bảng Giá</span>
+      </a>
+      <a href="contact.html" class="nav-link" title="Liên hệ hỗ trợ">
+        <span>📞 Liên Hệ</span>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="wedding_app/dashboard.html" class="nav-link" title="Quản trị khách mời & RSVP">
+        <span>📊 RSVP</span>
+      </a>
+      <a href="wedding_app/led.html" class="btn-action-led" title="Mở trực tiếp sân khấu LED 4K">
+        <span>✨ Trình Chiếu LED</span>
+      </a>
+      <a href="wedding_app/editor.html" class="btn-action-nav" title="Mở studio thiết kế thiệp">
+        <span>✏️ Studio Thiệp</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Hero Introduction -->
+  <section class="hero-banner">
+    <div class="hero-pill">
+      <span>✨ NỀN TẢNG THIỆP CƯỚI SỐ TỰ CHỦ · 100% MIỄN PHÍ VĨNH VIỄN</span>
+    </div>
+    <h1 class="hero-title">Kho 109 Mẫu Thiệp Cưới Độc Quyền & Tương Tác Trực Tiếp</h1>
+    <p class="hero-sub">
+      Tự do trải nghiệm tất cả mẫu thiệp cưới số sang trọng nhất. Không giới hạn quyền, không watermark, xem trước tương tác thời gian thực trên mô phỏng điện thoại sống động.
+    </p>
+  </section>
+
+  <!-- 3. Filter & Controls Bar -->
+  <section class="controls-container">
+    <div class="filter-card">
+      <div class="filter-row-top">
+        
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" id="filterPillsGroup">
+          <button class="pill-btn active" data-filter="all">
+            <span>🌟 Tất cả</span>
+            <span class="pill-count" id="countAll">109</span>
+          </button>
+          <button class="pill-btn" data-filter="vip">
+            <span>💎 Gói VIP (Đã mở khóa)</span>
+            <span class="pill-count" id="countVip">49</span>
+          </button>
+          <button class="pill-btn" data-filter="free">
+            <span>🎁 Miễn Phí (Basic)</span>
+            <span class="pill-count" id="countFree">60</span>
+          </button>
+          <button class="pill-btn" data-filter="trending">
+            <span>🔥 Hay Dùng Nhất</span>
+            <span class="pill-count" id="countTrending">24</span>
+          </button>
+          <button class="pill-btn" data-filter="favs">
+            <span>❤️ Đã Thích</span>
+            <span class="pill-count" id="countFavs">0</span>
+          </button>
+        </div>
+
+        <!-- Search & Sort Box -->
+        <div class="search-sort-group">
+          <div class="search-input-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm theo tên hoặc mã C61, C39...">
+          </div>
+
+          <select id="sortSelect" class="sort-select">
+            <option value="usage_desc">🔥 Lượt dùng nhiều nhất</option>
+            <option value="views_desc">👁️ Xem nhiều nhất</option>
+            <option value="favs_desc">❤️ Yêu thích nhất</option>
+            <option value="newest">🆕 Mới cập nhật</option>
+            <option value="code_asc">Mã thiệp (C1 - C109)</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Quick Trending Tags -->
+      <div class="trend-tags-bar">
+        <span class="trend-label">⚡ Xu hướng nổi bật:</span>
+        <button class="trend-tag" onclick="filterByKeyword('hoa hồng')">🌹 Hoa hồng đỏ (C39)</button>
+        <button class="trend-tag" onclick="filterByKeyword('tạp chí')">📰 Tạp chí thời thượng (C61)</button>
+        <button class="trend-tag" onclick="filterByKeyword('xe hoa')">🚗 Minh họa xe hoa (C47)</button>
+        <button class="trend-tag" onclick="filterByKeyword('phong bì')">✉️ Phong bì hoa cúc (C44)</button>
+        <button class="trend-tag" onclick="filterByKeyword('khung vòm')">🏛️ Khung vòm sang trọng (C36)</button>
+        <button class="trend-tag" onclick="filterByKeyword('biển')">🌊 Biển xanh dải phim (C1)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Template Grid Section -->
+  <main class="grid-container">
+    <div class="grid-info-bar">
+      <div>Đang hiển thị: <strong id="visibleCount" style="color: var(--primary);">109</strong> mẫu thiệp cưới</div>
+      <div>⚡ Chạm vào ảnh bất kỳ để mở trình mô phỏng tương tác 3D</div>
+    </div>
+
+    <div class="templates-grid" id="templatesGrid">
+      <!-- Injected by JavaScript -->
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       5. INTERACTIVE PHONE SIMULATOR MODAL
+       ======================================================================== -->
+  <div class="simulator-modal-backdrop" id="simModal">
+    <div class="simulator-modal-box">
+      
+      <!-- Sim Top Bar -->
+      <div class="sim-header">
+        <div class="sim-header-left">
+          <span class="sim-code-pill" id="simCodeBadge">C61</span>
+          <h2 class="sim-title" id="simTitle">Thiệp cưới tạp chí Our Love Begins</h2>
+        </div>
+
+        <div class="sim-header-controls">
+          <div class="sim-device-pills">
+            <button class="device-btn active" onclick="setSimDevice('iphone')">iPhone</button>
+            <button class="device-btn" onclick="setSimDevice('samsung')">Samsung</button>
+            <button class="device-btn" onclick="setSimDevice('tablet')">Tablet</button>
+          </div>
+          <button class="btn-sim-close" onclick="closeSimModal()" title="Đóng modal (Esc)">✕</button>
+        </div>
+      </div>
+
+      <!-- Sim Main Workspace -->
+      <div class="sim-body">
+        
+        <!-- Stage Frame (Center) -->
+        <div class="sim-stage">
+          <div class="phone-mockup-frame" id="phoneMockupFrame">
+            <!-- Dynamic Island Bezel -->
+            <div class="phone-dynamic-island" id="phoneIsland">
+              <div class="phone-notch-pill">
+                <div class="island-camera"></div>
+              </div>
+            </div>
+
+            <!-- Live Iframe Renderer -->
+            <iframe id="simIframe" class="sim-iframe" src="" allow="autoplay"></iframe>
+          </div>
+        </div>
+
+        <!-- Sidebar Customizer (Right) -->
+        <aside class="sim-sidebar">
+          
+          <!-- Source Mode Toggle -->
+          <div>
+            <div class="sim-section-title">Chế độ xem trước</div>
+            <div class="sim-source-toggle">
+              <button class="source-option-btn active" id="btnModeOffline" onclick="setSimMode('offline')">
+                <span>💾 Bản Tương Tác Đầy Đủ (109 Mẫu)</span>
+                <small style="opacity:0.75;">Mở phong bì, nhạc & đếm ngược tức thì</small>
+              </button>
+              <button class="source-option-btn" id="btnModeLive" onclick="setSimMode('live')">
+                <span>📱 Bản Mẫu Tùy Biến Cặp Đôi</span>
+                <small style="opacity:0.75;">Đồng bộ trực tiếp với Studio</small>
+              </button>
+              <button class="source-option-btn" id="btnModeLong" onclick="setSimMode('long')">
+                <span>🖼️ Ảnh Cuộn Dài Toàn Cảnh</span>
+                <small style="opacity:0.75;">Xem nhanh bố cục từ trên xuống</small>
+              </button>
+              <button class="source-option-btn" id="btnModeCinelove" onclick="setSimMode('cinelove')">
+                <span>🌐 Máy Chủ Gốc</span>
+                <small style="opacity:0.75;">Đối chiếu trực tuyến</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Guest Customizer -->
+          <div>
+            <div class="sim-section-title">Cá nhân hóa khách mời</div>
+            <div class="control-box">
+              <label class="control-label">Nhập tên khách mời xem thiệp:</label>
+              <input type="text" id="simGuestInput" class="sim-input" placeholder="Ví dụ: Anh Tuấn & Người Thương" value="Anh Tuấn & Bạn Gái" oninput="applySimGuest()">
+              <small style="font-size:0.75rem; color:#aaa;">Khung điện thoại sẽ cập nhật ngay lời chào cá nhân!</small>
+            </div>
+          </div>
+
+          <!-- Quick Audio Switcher -->
+          <div>
+            <div class="sim-section-title">Nhạc nền đám cưới</div>
+            <div class="control-box">
+              <label class="control-label">Đổi bài hát MP3 bản quyền:</label>
+              <select id="simAudioSelect" class="sim-input" onchange="changeSimAudio()">
+                <option value="wedding-song.mp3">Bài 1: Beautiful in White (Gốc)</option>
+                <option value="f6d43906-8c24-4236-b385-0a708c7ffe0d.mp3">Bài 2: Until I Found You (Acoustic)</option>
+                <option value="0e470330-e4d4-4fdc-8d99-830aab66916c.mp3">Bài 3: I Do - 911 (Wedding Edit)</option>
+                <option value="5f4c5139-a13a-4ff0-82a2-e3a61240042f.mp3">Bài 4: A Thousand Years (Piano)</option>
+                <option value="4220ba09-0b2b-4495-95b4-713d034cbfef.mp3">Bài 5: Can't Help Falling In Love</option>
+                <option value="6314d887-8f65-408f-b870-a2dea3dc0ce8.mp3">Bài 6: Perfect - Ed Sheeran</option>
+                <option value="73be7aac-7b1d-4a55-8354-f2ea6c6d2048.mp3">Bài 7: Sugar - Maroon 5 (Acoustic)</option>
+                <option value="90257554-ad60-4361-bb23-d3607028afd4.mp3">Bài 8: Marry You - Bruno Mars</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- External Actions -->
+          <div style="margin-top: auto; display:flex; flex-direction:column; gap:8px;">
+            <a id="btnSimEditStudio" href="wedding_app/editor.html" class="btn-sim-action-full">
+              ✏️ Tùy Chỉnh Nội Dung Mẫu Này
+            </a>
+            <a id="btnSimOpenFull" href="#" target="_blank" class="source-option-btn" style="text-align:center; justify-content:center;">
+              🚀 Mở Toàn Màn Hình
+            </a>
+            <button type="button" onclick="if(window.openClientFeedbackModal && activeTemplate) openClientFeedbackModal('Mẫu ' + activeTemplate.code + ' - ' + activeTemplate.name)" class="source-option-btn" style="text-align:center; justify-content:center;">
+              💬 Gửi Góp Ý Về Mẫu Này
+            </button>
+            <button type="button" onclick="copyShareLink()" class="source-option-btn" style="text-align:center; justify-content:center;">
+              🔗 Sao chép liên kết thiệp này
+            </button>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <span>✅ Đã sao chép liên kết vào bộ nhớ tạm!</span>
+  </div>
+
+  <!-- ========================================================================
+       DATA & CONTROLLER LOGIC
+       ======================================================================== -->
+  <script>
+    // Embedded 109 Verified CineLove Templates
+    const ALL_TEMPLATES = [{"id": "5731de59-c0f3-4fa7-9860-e5e47b829ce3", "code": "C42", "name": "Thiệp cưới hồng pastel Marry me", "type": "basic", "isVip": true, "slug": "thiep-cuoi-42", "desc": "Thiệp cưới nền hồng pastel với phong bì đỏ dấu sáp, ảnh cưới váy hồng bồng bềnh và chữ Marry me? Yes I do. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 55927, "views": 32236, "favs": 1125, "thumb": "templates/assets/5731de59-c0f3-4fa7-9860-e5e47b829ce3/0660702c-af3c-42e6-8978-b23bf1e51c39.jpg", "longThumb": "templates/long_thumbnail/5731de59-c0f3-4fa7-9860-e5e47b829ce3_1793184131.webp", "date": "2025-10-13T12:58:51.629Z"}, {"id": "a2f11727-8717-46db-ada4-ff29271ce53b", "code": "C39", "name": "Thiệp cưới hoa hồng đỏ Our Love Story", "type": "basic", "isVip": true, "slug": "thiep-cuoi-39", "desc": "Thiệp cưới nền trắng kem với ảnh cưới bên hoa hồng đỏ, giấy ghi chú Our Love Story và tên viết tay. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 50930, "views": 24870, "favs": 978, "thumb": "templates/assets/a2f11727-8717-46db-ada4-ff29271ce53b/0b6a64d0-658b-4bb9-916b-9fa6a26c68bc.jpeg", "longThumb": "templates/long_thumbnail/a2f11727-8717-46db-ada4-ff29271ce53b_1793184129.webp", "date": "2025-09-17T13:57:45.767Z"}, {"id": "efd815e3-41ff-4eb3-b31b-c25b202bc08c", "code": "C46", "name": "Thiệp cưới vòm trắng đỏ đô", "type": "basic", "isVip": true, "slug": "thiep-cuoi-46", "desc": "Thiệp cưới hai tông trắng và đỏ đô với khung vòm, ảnh studio xám và chữ Wedding serif đỏ. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 44261, "views": 17521, "favs": 668, "thumb": "templates/assets/efd815e3-41ff-4eb3-b31b-c25b202bc08c/be6435a9-ec6c-4a04-837f-b37fefbfe30e.jpg", "longThumb": "templates/long_thumbnail/efd815e3-41ff-4eb3-b31b-c25b202bc08c_1793184134.webp", "date": "2025-11-06T14:01:37.827Z"}, {"id": "6c40c8a5-5ead-4723-abff-bcb98f19d403", "code": "C47", "name": "Thiệp cưới minh hoạ xe hoa", "type": "premium", "isVip": true, "slug": "thiep-cuoi-47", "desc": "Thiệp cưới nền trắng với ảnh studio và minh hoạ đường xe hoa nối nhà gái với nhà trai, lịch tháng đỏ. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 31290, "views": 24275, "favs": 649, "thumb": "templates/assets/6c40c8a5-5ead-4723-abff-bcb98f19d403/b05ac3fe-06d9-49a0-81d1-0b9cef3d5959.jpeg", "longThumb": "templates/long_thumbnail/6c40c8a5-5ead-4723-abff-bcb98f19d403_1793184131.webp", "date": "2025-11-07T13:01:50.267Z"}, {"id": "7e64b0eb-9b5b-497f-b09e-3d3024571dfa", "code": "C38", "name": "Thiệp cưới đỏ đô chữ viết tay trắng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-38", "desc": "Thiệp cưới nền đỏ đô với chữ viết tay trắng Save the Date, ảnh cưới phông đỏ và lịch tháng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 29798, "views": 15983, "favs": 510, "thumb": "templates/assets/7e64b0eb-9b5b-497f-b09e-3d3024571dfa/2f1eef29-d3ae-4fdc-b01e-584310b764b0.png", "longThumb": "templates/long_thumbnail/7e64b0eb-9b5b-497f-b09e-3d3024571dfa_1793184133.webp", "date": "2025-08-07T16:45:26.453Z"}, {"id": "0189eb35-5cf1-4525-a8d0-867f70e0bf67", "code": "C44", "name": "Thiệp cưới phong bì kem hoa cúc", "type": "premium", "isVip": true, "slug": "thiep-cuoi-44", "desc": "Thiệp cưới nền trắng với phong bì kem dấu sáp chạm để mở, hoa cúc dại, dải ảnh kiểu cuộn phim và chữ viết tay. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà, đồng hồ đếm ngược và nhạc nền.", "usage": 28458, "views": 30475, "favs": 497, "thumb": "templates/assets/0189eb35-5cf1-4525-a8d0-867f70e0bf67/b51f0c79-7294-4c57-a8f2-227681a33969.jpg", "longThumb": "templates/long_thumbnail/0189eb35-5cf1-4525-a8d0-867f70e0bf67_1793184130.webp", "date": "2025-10-22T07:58:05.679Z"}, {"id": "e554cdff-72d4-4657-863a-68cf83b61fe3", "code": "C36", "name": "Thiệp cưới trắng bạc khung vòm", "type": "basic", "isVip": true, "slug": "thiep-cuoi-36", "desc": "Thiệp cưới nền trắng ánh bạc với ảnh studio trắng tinh khôi trong khung vòm, nhẹ nhàng và thanh lịch. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 26635, "views": 14372, "favs": 619, "thumb": "templates/assets/e554cdff-72d4-4657-863a-68cf83b61fe3/7f59b85a-f61a-47b2-b0ca-e575e058a0fc.jpeg", "longThumb": "templates/long_thumbnail/e554cdff-72d4-4657-863a-68cf83b61fe3_1793184136.webp", "date": "2025-09-09T14:53:43.163Z"}, {"id": "cbe1c609-0b73-42f5-8d29-81404f0c5bfe", "code": "C40", "name": "Thiệp cưới studio trắng lịch kẹp giấy", "type": "basic", "isVip": true, "slug": "thiep-cuoi-40", "desc": "Thiệp cưới nền trắng với ảnh studio trắng, chữ viết tay đỏ We got married và lịch tháng kẹp giấy. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 24746, "views": 11667, "favs": 741, "thumb": "templates/assets/cbe1c609-0b73-42f5-8d29-81404f0c5bfe/94edd7f1-8e0c-4e6f-9378-2042dfa8dcab.jpeg", "longThumb": "templates/long_thumbnail/cbe1c609-0b73-42f5-8d29-81404f0c5bfe_1793184137.webp", "date": "2025-09-19T13:52:57.574Z"}, {"id": "8d4b8ad3-0d91-4cba-9e16-e5c2de3275b4", "code": "C16", "name": "Thiệp cưới vòm cửa hoa hồng đỏ", "type": "free", "isVip": false, "slug": "thiep-cuoi-16", "desc": "Thiệp cưới nền trắng với ảnh studio tông ấm dưới vòm cửa, hoa hồng đỏ và phần Love story kể chuyện. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 23036, "views": 10598, "favs": 464, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/d2ce8d39-964e-40db-886d-2991200cba11.jpg", "longThumb": "templates/long_thumbnail/8d4b8ad3-0d91-4cba-9e16-e5c2de3275b4_1793184138.webp", "date": "2025-04-10T16:03:53.643Z"}, {"id": "77a0f81e-67af-4f30-91b6-73c5e5ce6aea", "code": "C48", "name": "Thiệp cưới phong bì xanh rêu đồi cỏ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-48", "desc": "Thiệp cưới nền trắng kem với phong bì xanh rêu dấu sáp, ảnh cưới đồi cỏ xanh và hoa lan trắng. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 22424, "views": 13846, "favs": 512, "thumb": "templates/assets/77a0f81e-67af-4f30-91b6-73c5e5ce6aea/f3535e6f-3a2c-467f-a6a2-b2291f3561f0.png", "longThumb": "templates/long_thumbnail/77a0f81e-67af-4f30-91b6-73c5e5ce6aea_1793184139.webp", "date": "2025-11-12T05:25:00.400Z"}, {"id": "26ead6d0-bed0-4e61-877b-901b18aab1df", "code": "C19", "name": "Thiệp cưới kem be váy ren sang trọng", "type": "free", "isVip": false, "slug": "thiep-cuoi-19", "desc": "Thiệp cưới nền kem be sang trọng với ảnh cưới váy ren cao cấp, chữ giãn rộng Welcome to our wedding và Our Story. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 21182, "views": 10627, "favs": 514, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/7d8cfbd9-0801-49f9-9181-0dac4c6ec710.jfif", "longThumb": "templates/long_thumbnail/26ead6d0-bed0-4e61-877b-901b18aab1df_1793184140.webp", "date": "2025-04-13T14:42:12.074Z"}, {"id": "428a253a-0bb7-412b-8861-ec12c5f06582", "code": "C56", "name": "Thiệp cưới trắng xám nơ đỏ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-56", "desc": "Thiệp cưới nền trắng xám với ảnh studio váy cưới trắng, nơ đỏ nhỏ, chữ Wedding serif và khung vòm. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 19481, "views": 9217, "favs": 569, "thumb": "templates/assets/428a253a-0bb7-412b-8861-ec12c5f06582/e5164f40-b0a1-4939-a0a1-c7d4c59d22e4.jpeg", "longThumb": "templates/long_thumbnail/428a253a-0bb7-412b-8861-ec12c5f06582_1793184141.webp", "date": "2026-01-22T14:26:23.029Z"}, {"id": "7e275458-268a-4dad-b147-1af6ad9abb46", "code": "C2", "name": "Thiệp cưới đồng cỏ Fall in love", "type": "premium", "isVip": true, "slug": "thiep-cuoi-2", "desc": "Thiệp cưới nền trắng với ảnh cưới ngoài trời trên thảm cỏ xanh, điểm chữ viết tay đỏ Love and freedom. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 14767, "views": 21184, "favs": 364, "thumb": "templates/assets/7e275458-268a-4dad-b147-1af6ad9abb46/3704682f-7302-4bc3-a129-e54716e3dc29.webp", "longThumb": "templates/long_thumbnail/7e275458-268a-4dad-b147-1af6ad9abb46_1793184132.webp", "date": "2025-03-26T09:31:55.363Z"}, {"id": "c6238e18-d92b-4eea-ba14-3fe832517e62", "code": "C-XANH", "name": "Thiệp cưới xanh sage chibi Nhà có hỷ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-tone-xanh", "desc": "Thiệp cưới nền xanh sage nhạt với khung vòm, minh hoạ chibi cô dâu chú rể, phong bì đỏ tim và chữ Nhà có hỷ. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 14201, "views": 5964, "favs": 222, "thumb": "templates/assets/c6238e18-d92b-4eea-ba14-3fe832517e62/4bc31f2c-9f29-410c-806f-07e08348da08.png", "longThumb": "templates/long_thumbnail/c6238e18-d92b-4eea-ba14-3fe832517e62_1793184142.webp", "date": "2025-11-05T13:50:32.255Z"}, {"id": "5426d523-514e-4e5a-afbf-d67c3e8412ee", "code": "C5", "name": "Thiệp cưới đỏ đô chibi cô dâu chú rể", "type": "free", "isVip": false, "slug": "thiep-cuoi-5", "desc": "Thiệp cưới nền đỏ đô và trắng với ảnh cưới trên phông đỏ, chữ vàng và nhân vật chibi cô dâu chú rể đáng yêu. Có sẵn bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 13196, "views": 7303, "favs": 320, "thumb": "templates/assets/5426d523-514e-4e5a-afbf-d67c3e8412ee/73525d86-559d-4298-938c-e270753a4e7e.webp", "longThumb": "templates/long_thumbnail/5426d523-514e-4e5a-afbf-d67c3e8412ee_1793190859.webp", "date": "2025-03-26T09:32:48.579Z"}, {"id": "a038df05-e9a9-408e-bd48-3cd7a239bbc4", "code": "C53", "name": "Thiệp cưới phong bì xanh dương timeline", "type": "premium", "isVip": true, "slug": "thiep-cuoi-53", "desc": "Thiệp cưới nền kem với phong bì xanh dương dấu sáp, timeline biểu tượng và gợi ý dress code bằng chấm màu. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 13012, "views": 11786, "favs": 327, "thumb": "templates/long_thumbnail/a038df05-e9a9-408e-bd48-3cd7a239bbc4_1793184143.webp", "longThumb": "templates/long_thumbnail/a038df05-e9a9-408e-bd48-3cd7a239bbc4_1793184143.webp", "date": "2025-12-15T09:51:53.347Z"}, {"id": "aaff9931-20bd-4982-9db6-6c39ac52fdc9", "code": "C61", "name": "Thiệp cưới tạp chí Our Love Begins", "type": "basic", "isVip": true, "slug": "thiep-cuoi-61", "desc": "Thiệp cưới nền kem trình bày như tạp chí với chữ vàng lớn Our Love Begins, mục Interview và Gallery. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày, nhạc nền và hiệu ứng mở thiệp.", "usage": 12701, "views": 12165, "favs": 252, "thumb": "templates/assets/aaff9931-20bd-4982-9db6-6c39ac52fdc9/18019917-8748-4b66-b2c1-29a80b47ea46.jpg", "longThumb": "templates/long_thumbnail/aaff9931-20bd-4982-9db6-6c39ac52fdc9_1793184128.webp", "date": "2026-03-26T04:48:20.655Z"}, {"id": "5913a014-9fc0-4a7d-aa73-31416a84d0b7", "code": "C23", "name": "Thiệp cưới rừng xanh ánh trăng", "type": "free", "isVip": false, "slug": "thiep-cuoi-23", "desc": "Thiệp cưới nền trắng với ảnh cưới ngoài trời trong rừng, ảnh mặt trăng và trình phát nhạc, cảm giác điện ảnh nhẹ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 12562, "views": 6983, "favs": 347, "thumb": "templates/assets/5913a014-9fc0-4a7d-aa73-31416a84d0b7/8093a5d1-8b9f-4b14-b3b2-4242f4e8b5e8.jpeg", "longThumb": "templates/long_thumbnail/5913a014-9fc0-4a7d-aa73-31416a84d0b7_1793184143.webp", "date": "2025-08-16T12:31:21.803Z"}, {"id": "9afa4639-e512-4490-8a28-def233513413", "code": "C8", "name": "Thiệp cưới scrapbook đỏ đô cắt dán", "type": "free", "isVip": false, "slug": "thiep-cuoi-8", "desc": "Thiệp cưới phong cách scrapbook cắt dán trên nền đỏ đô và kem: giấy xé, ghim kẹp, ảnh polaroid và chữ viết tay. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 10255, "views": 6045, "favs": 357, "thumb": "templates/assets/9afa4639-e512-4490-8a28-def233513413/dd34cf84-08f6-4b10-b6ed-4c975f280243.webp", "longThumb": "templates/long_thumbnail/9afa4639-e512-4490-8a28-def233513413_1793184145.webp", "date": "2025-03-27T11:57:38.078Z"}, {"id": "1bf25163-6f28-4430-a67a-553274c679ea", "code": "C11", "name": "Thiệp cưới đỏ đô vòm cửa Save the Date", "type": "free", "isVip": false, "slug": "thiep-cuoi-11", "desc": "Thiệp cưới nền đỏ đô với ảnh cưới phông đỏ, khung vòm cửa và chữ viết tay Save the Date. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 9807, "views": 5126, "favs": 191, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/09c9b9c3-3384-47eb-a792-6a3e2b99e4d2.jfif", "longThumb": "templates/long_thumbnail/1bf25163-6f28-4430-a67a-553274c679ea_1793184147.webp", "date": "2025-04-02T01:41:54.696Z"}, {"id": "f7f5d1dc-1da6-4004-a0a5-9676073df472", "code": "C1", "name": "Thiệp cưới biển xanh dải phim", "type": "premium", "isVip": true, "slug": "thiep-cuoi-1", "desc": "Thiệp cưới tông xanh biển với ảnh cưới bên bờ biển, chữ viết tay We got Married và dải ảnh kiểu cuộn phim. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 9662, "views": 11140, "favs": 271, "thumb": "templates/assets/f7f5d1dc-1da6-4004-a0a5-9676073df472/d8597cf6-9879-44ae-80c2-f7c3070fb37c.webp", "longThumb": "templates/long_thumbnail/f7f5d1dc-1da6-4004-a0a5-9676073df472_1793184135.webp", "date": "2025-03-26T09:31:23.421Z"}, {"id": "248881a1-7da2-4232-b69b-c39d393f0b91", "code": "C28", "name": "Thiệp cưới sân vườn trắng Sweet Day", "type": "basic", "isVip": true, "slug": "thiep-cuoi-28", "desc": "Thiệp cưới nền trắng kem với ảnh studio sân vườn trắng, chữ mảnh Welcome to our wedding và Sweet Day viết tay đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 8774, "views": 5558, "favs": 273, "thumb": "templates/assets/248881a1-7da2-4232-b69b-c39d393f0b91/87d8cc74-ef22-4cdf-851b-7b4d4ed75427.jpeg", "longThumb": "templates/long_thumbnail/248881a1-7da2-4232-b69b-c39d393f0b91_1793184148.webp", "date": "2025-08-18T12:54:02.289Z"}, {"id": "314cf592-7bb3-4067-aeb0-e259db6b6c31", "code": "C49", "name": "Thiệp cưới chữ Hỷ đỏ cổ điển", "type": "basic", "isVip": true, "slug": "thiep-cuoi-49", "desc": "Thiệp cưới nền đỏ đô với chữ Hỷ lớn, ảnh cưới vest nâu cổ điển tông ấm, đủ thông tin lễ vu quy và lễ thành hôn. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 8582, "views": 6791, "favs": 291, "thumb": "templates/assets/314cf592-7bb3-4067-aeb0-e259db6b6c31/b4b231f2-d9db-44c9-afa9-045a9e7cf5a2.jpeg", "longThumb": "templates/long_thumbnail/314cf592-7bb3-4067-aeb0-e259db6b6c31_1793184146.webp", "date": "2025-12-04T13:13:07.815Z"}, {"id": "6b90e268-6745-48d2-95dc-6d0e5fc22981", "code": "C52", "name": "Thiệp cưới studio hoa hồng đỏ chữ ký", "type": "basic", "isVip": true, "slug": "thiep-cuoi-52", "desc": "Thiệp cưới nền trắng ấm với ảnh studio cầm hoa hồng đỏ, ngày cưới số lớn và chữ ký viết tay của cô dâu chú rể. Có sẵn xác nhận tham dự, mã QR nhận quà, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 8515, "views": 7396, "favs": 372, "thumb": "templates/long_thumbnail/6b90e268-6745-48d2-95dc-6d0e5fc22981_1793184149.webp", "longThumb": "templates/long_thumbnail/6b90e268-6745-48d2-95dc-6d0e5fc22981_1793184149.webp", "date": "2025-12-15T09:51:33.729Z"}, {"id": "6e37afe3-3ba2-42a3-8c39-350a7d492d22", "code": "C60", "name": "Thiệp cưới hồng phấn phong bì ảnh", "type": "basic", "isVip": true, "slug": "thiep-cuoi-60", "desc": "Thiệp cưới nền hồng phấn với phong bì hồng mở chứa ảnh cưới, ảnh studio sáng và lời mời dự bữa cơm thân mật. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà, lịch đánh dấu ngày và nhạc nền.", "usage": 7718, "views": 5775, "favs": 161, "thumb": "templates/assets/6e37afe3-3ba2-42a3-8c39-350a7d492d22/b1e505fe-1182-4250-b2f8-c2f090b9c7ba.png", "longThumb": "templates/long_thumbnail/6e37afe3-3ba2-42a3-8c39-350a7d492d22_1793184150.webp", "date": "2026-02-27T14:47:28.738Z"}, {"id": "24ee195b-972f-4679-9b99-e8eed392932d", "code": "SN1", "name": "Thiệp sinh nhật bé gái trăng hồng", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-01", "desc": "Thiệp sinh nhật nền hồng pastel với ảnh bé gái bên mặt trăng và đám mây, nhẹ nhàng mơ mộng. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 7630, "views": 2086, "favs": 81, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/4a51d6d3-fd99-4662-996b-6e869b1db406.jpeg", "longThumb": "templates/long_thumbnail/24ee195b-972f-4679-9b99-e8eed392932d_1793184153.webp", "date": "2025-04-06T08:29:44.795Z"}, {"id": "d0b50b46-aeb0-4787-950d-2ad16e95ed6b", "code": "C57", "name": "Thiệp cưới hồng đào hoàng hôn", "type": "basic", "isVip": true, "slug": "thiep-cuoi-57", "desc": "Thiệp cưới tông hồng đào ấm với ảnh cưới hoàng hôn trên bãi cỏ, chữ viết tay We got married, đủ tiệc nhà gái và nhà trai. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 6875, "views": 5453, "favs": 321, "thumb": "templates/assets/d0b50b46-aeb0-4787-950d-2ad16e95ed6b/4c26988b-0b73-4b59-bc4e-d4c03601363a.jpg", "longThumb": "templates/long_thumbnail/d0b50b46-aeb0-4787-950d-2ad16e95ed6b_1793184154.webp", "date": "2026-02-11T08:22:56.280Z"}, {"id": "47b0118b-1f91-4622-8061-f7002f6d5aaf", "code": "C17", "name": "Thiệp cưới đỏ đô chữ Hỷ vàng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-17", "desc": "Thiệp cưới nền đỏ đô và trắng, chữ Hỷ vàng, ảnh cưới phông đỏ và chữ Love you Forever đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 6725, "views": 5530, "favs": 159, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/83adce21-0a81-4ef5-bcf6-e9431d187b53.jpeg", "longThumb": "templates/long_thumbnail/47b0118b-1f91-4622-8061-f7002f6d5aaf.webp", "date": "2025-04-11T07:11:07.672Z"}, {"id": "e0c6fead-4264-4160-96ec-41453a44f49d", "code": "C50", "name": "Thiệp cưới champagne phong bì đỏ", "type": "free", "isVip": false, "slug": "thiep-cuoi-50", "desc": "Thiệp cưới nền vàng champagne ánh kim với phong bì đỏ mở, chữ viết tay Save the Date và khung vàng sang trọng. Có sẵn xác nhận tham dự, tên riêng từng khách mời, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 6416, "views": 2203, "favs": 155, "thumb": "templates/assets/e0c6fead-4264-4160-96ec-41453a44f49d/0e78ddff-76d6-4eef-aa5d-60aee640d64f.png", "longThumb": "templates/long_thumbnail/e0c6fead-4264-4160-96ec-41453a44f49d_1793184158.webp", "date": "2025-12-04T08:28:00.523Z"}, {"id": "8ebb5aec-e2dc-4ac3-b3e6-400beff173c8", "code": "C21", "name": "Thiệp cưới hoạt hình chữ Hỷ đỏ", "type": "free", "isVip": false, "slug": "thiep-cuoi-21", "desc": "Thiệp cưới nền kem với minh hoạ hoạt hình cô dâu chú rể đỏ, chữ Hỷ lớn, chữ Hán 吾家有喜 và biển Mời vào. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 6341, "views": 3128, "favs": 205, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/353da8d9-c19d-4f9e-9c25-4ac657ff4f1d.png", "longThumb": "templates/long_thumbnail/8ebb5aec-e2dc-4ac3-b3e6-400beff173c8_1793184152.webp", "date": "2025-04-17T12:44:54.878Z"}, {"id": "128f51ee-4b37-4f6f-92c7-8629673d3d3c", "code": "C12", "name": "Thiệp cưới minh hoạ cửa đỏ chữ Hỷ", "type": "free", "isVip": false, "slug": "thiep-cuoi-12", "desc": "Thiệp cưới nền trắng với tranh vẽ tay cô dâu chú rể trước cánh cửa đỏ chữ Hỷ, kết hợp ảnh studio trắng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 6318, "views": 3525, "favs": 184, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/06b1559c-29cc-4063-8ea3-c9b3cdbdd563.jpg", "longThumb": "templates/long_thumbnail/128f51ee-4b37-4f6f-92c7-8629673d3d3c_1793184153.webp", "date": "2025-04-02T13:25:36.719Z"}, {"id": "416b30bd-bedf-44ab-b0b8-63d1530b968d", "code": "BW1", "name": "Thiệp cưới đen trắng tối giản", "type": "basic", "isVip": true, "slug": "thiep-bw-1", "desc": "Thiệp cưới tối giản nền trắng với ảnh cưới đen trắng, khung ảnh tròn và chữ serif mảnh thanh lịch. Có sẵn xác nhận tham dự, đồng hồ đếm ngược và nhạc nền.", "usage": 5787, "views": 2956, "favs": 167, "thumb": "templates/assets/416b30bd-bedf-44ab-b0b8-63d1530b968d/5f0dcc7a-91f5-4f87-ac3e-9e793c766b35.jpg", "longThumb": "templates/long_thumbnail/416b30bd-bedf-44ab-b0b8-63d1530b968d_1793184151.webp", "date": "2025-08-14T15:05:46.243Z"}, {"id": "d9094782-edf0-4a6c-935d-6c0c8c85ec16", "code": "C31", "name": "Thiệp cưới studio vàng ấm ảnh tròn", "type": "free", "isVip": false, "slug": "thiep-cuoi-31", "desc": "Thiệp cưới nền trắng với ảnh studio tông vàng ấm, ảnh đại diện tròn của cô dâu chú rể và trình phát nhạc. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 5769, "views": 2601, "favs": 177, "thumb": "templates/assets/d9094782-edf0-4a6c-935d-6c0c8c85ec16/c448b538-9047-444e-8fcc-db3ae4d58401.jpg", "longThumb": "templates/long_thumbnail/d9094782-edf0-4a6c-935d-6c0c8c85ec16_1793184156.webp", "date": "2025-08-21T13:33:17.070Z"}, {"id": "3a1be50a-fb53-4fe8-a4a1-49f42bdad909", "code": "C55", "name": "Thiệp cưới xanh ngọc phong bì lá", "type": "basic", "isVip": true, "slug": "thiep-cuoi-55", "desc": "Thiệp cưới nền trắng kem điểm xanh ngọc với phong bì xanh lá, hoa nhẹ, ảnh studio đen trắng và dress code. Có sẵn xác nhận tham dự, đồng hồ đếm ngược, lịch đánh dấu ngày, album ảnh và nhạc nền.", "usage": 5476, "views": 3297, "favs": 145, "thumb": "templates/assets/3a1be50a-fb53-4fe8-a4a1-49f42bdad909/87d9a528-c0c4-42a5-a7e1-9f36755ec4fb.jpeg", "longThumb": "templates/long_thumbnail/3a1be50a-fb53-4fe8-a4a1-49f42bdad909_1793184157.webp", "date": "2026-01-14T05:46:26.021Z"}, {"id": "1745ba59-703d-4c2a-9f10-f18fa1dfe932", "code": "SN6", "name": "Thiệp sinh nhật nơ hồng thiếu nữ", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-06", "desc": "Thiệp sinh nhật tuổi 16 nền hồng pastel với nơ hồng lớn, khung tròn viền ren và tim đỏ ngọt ngào.", "usage": 5191, "views": 1473, "favs": 40, "thumb": "templates/assets/1745ba59-703d-4c2a-9f10-f18fa1dfe932/0b532418-56cc-4ee2-93f0-e06d6b88360d.jpeg", "longThumb": "templates/long_thumbnail/1745ba59-703d-4c2a-9f10-f18fa1dfe932_1793184161.webp", "date": "2025-09-11T16:07:24.933Z"}, {"id": "5f9854a9-b3fc-48f1-b486-885200a457b0", "code": "C43", "name": "Thiệp cưới đỏ rực khung vòm vàng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-43", "desc": "Thiệp cưới nền đỏ rực với khung vòm, ảnh studio, chữ Thiệp mời cưới vàng và lịch tháng đánh dấu tim. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà, bản đồ chỉ đường và nhạc nền.", "usage": 4866, "views": 2848, "favs": 129, "thumb": "templates/assets/5f9854a9-b3fc-48f1-b486-885200a457b0/8cd3d885-e748-4455-8993-5d9aaa44b55d.jpeg", "longThumb": "templates/long_thumbnail/5f9854a9-b3fc-48f1-b486-885200a457b0_1793184155.webp", "date": "2025-10-14T13:12:33.663Z"}, {"id": "cc8a0656-b177-440c-b815-021a57cd9d57", "code": "SN5", "name": "Thiệp sinh nhật đầu tiên gấu nâu", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-05", "desc": "Thiệp mời bữa tiệc sinh nhật đầu tiên nền kem chấm bò sữa với gấu nâu hoạt hình, bóng bay, dây cờ và số 1. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 4701, "views": 1598, "favs": 31, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/b7033e29-70bd-4411-b1e9-d326851458c6.png", "longThumb": "templates/long_thumbnail/cc8a0656-b177-440c-b815-021a57cd9d57.webp", "date": "2025-04-08T09:27:38.128Z"}, {"id": "2297df1e-b0f2-451d-b381-8484df3d954a", "code": "C30", "name": "Thiệp cưới núi tuyết chữ vàng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-30", "desc": "Thiệp cưới nền trắng với ảnh cưới thảo nguyên núi tuyết, chữ Wedding viết tay vàng, khung vòm và lịch tháng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 4625, "views": 3926, "favs": 187, "thumb": "templates/assets/2297df1e-b0f2-451d-b381-8484df3d954a/1d55a270-5a11-4906-a6ac-3fa9cea672a5.jpeg", "longThumb": "templates/long_thumbnail/2297df1e-b0f2-451d-b381-8484df3d954a_1793184159.webp", "date": "2025-08-19T05:24:25.944Z"}, {"id": "5a508f27-c1b9-442f-8a28-2aaf51016367", "code": "C7", "name": "Thiệp cưới giấy đỏ xé ảnh đen trắng", "type": "premium", "isVip": true, "slug": "thiep-cuoi-7", "desc": "Thiệp cưới nền trắng với mảng giấy đỏ xé chéo, ảnh studio đen trắng và đồng hồ đếm ngược ô đen. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 4235, "views": 5310, "favs": 119, "thumb": "templates/assets/5a508f27-c1b9-442f-8a28-2aaf51016367/902f7115-016d-4e06-9616-f3e5c61a2083.webp", "longThumb": "templates/long_thumbnail/5a508f27-c1b9-442f-8a28-2aaf51016367_1793184144.webp", "date": "2025-03-27T12:26:31.397Z"}, {"id": "3f61a520-beb6-443c-b570-f5d1306c832f", "code": "C4", "name": "Thiệp cưới trắng kem thơ mộng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-4", "desc": "Thiệp cưới nền trắng kem nhẹ nhàng với ảnh studio trắng, chữ viết tay hồng và trình phát nhạc. Có sẵn bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 3933, "views": 3380, "favs": 137, "thumb": "templates/assets/3f61a520-beb6-443c-b570-f5d1306c832f/99ae57cd-797e-4694-a567-a2f80c1acd98.webp", "longThumb": "templates/long_thumbnail/3f61a520-beb6-443c-b570-f5d1306c832f_1793184159.webp", "date": "2025-03-26T09:32:33.486Z"}, {"id": "9e12caf2-8536-4533-9510-7e6f1d2bb580", "code": "C14", "name": "Thiệp cưới be kem khung vòm", "type": "basic", "isVip": true, "slug": "thiep-cuoi-14", "desc": "Thiệp cưới nền be kem nhã nhặn với khung vòm, ảnh cưới studio tông kem và chữ Wedding Invitation nghiêng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3872, "views": 3056, "favs": 138, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/d8e6851d-9201-43f2-a08d-294712e2d933.jpg", "longThumb": "templates/long_thumbnail/9e12caf2-8536-4533-9510-7e6f1d2bb580_1793184160.webp", "date": "2025-04-05T06:34:09.608Z"}, {"id": "d563e157-0ce9-45ca-886d-c51597654b9e", "code": "C10", "name": "Thiệp cưới minh hoạ gia đình 521", "type": "free", "isVip": false, "slug": "thiep-cuoi-10", "desc": "Thiệp cưới tối giản nền trắng với ảnh studio xám và tranh minh hoạ gia đình hai bên cùng số 521 đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3643, "views": 2753, "favs": 124, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/329e3b84-1e36-4036-a46a-2d1dff17e476.jpeg", "longThumb": "templates/long_thumbnail/d563e157-0ce9-45ca-886d-c51597654b9e_1793184162.webp", "date": "2025-04-01T13:25:11.284Z"}, {"id": "4db9f946-ddc7-476f-b6a1-09919537696a", "code": "C114", "name": "Thiệp cưới hoa màu nước hồng nhạt", "type": "basic", "isVip": true, "slug": "thiep-cuoi-114", "desc": "Thiệp cưới nền trắng hồng nhạt với hoa màu nước nhẹ, ảnh studio, chữ viết tay Save The Date và ngày cưới số lớn. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà, bản đồ chỉ đường và nhạc nền.", "usage": 3613, "views": 1668, "favs": 165, "thumb": "templates/assets/4db9f946-ddc7-476f-b6a1-09919537696a/60f9db8b-bfca-4c3d-84b5-f082976feff0.png", "longThumb": "templates/long_thumbnail/4db9f946-ddc7-476f-b6a1-09919537696a_1793184136.webp", "date": "2026-09-07T07:53:57.426Z"}, {"id": "b576bcf6-abdf-428e-a002-18787cdfab8c", "code": "TNG1", "name": "Thiệp tốt nghiệp hoạt hình trời xanh", "type": "free", "isVip": false, "slug": "thiep-tot-nghiep-1", "desc": "Thiệp mời lễ tốt nghiệp nền xanh trời với minh hoạ hoạt hình sinh viên đội mũ cử nhân, giấy viết thư và máy bay giấy. Có sẵn xác nhận tham dự, đồng hồ đếm ngược và nhạc nền.", "usage": 3559, "views": 1340, "favs": 45, "thumb": "templates/assets/b576bcf6-abdf-428e-a002-18787cdfab8c/2059358e-394c-44bd-beb3-33d4dbefd471.png", "longThumb": "templates/long_thumbnail/b576bcf6-abdf-428e-a002-18787cdfab8c_1793184166.webp", "date": "2025-09-12T03:43:01.884Z"}, {"id": "4b4ae2bf-1cbb-454f-97e6-ad18347e260f", "code": "C15", "name": "Thiệp cưới Sweet Day chữ Hỷ đỏ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-15", "desc": "Thiệp cưới nền trắng xám nhạt với chữ viết tay Sweet Day, chữ Hỷ đỏ và ảnh cưới cầm hoa tươi tắn. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3451, "views": 2352, "favs": 133, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/a474f2f6-a9cd-4ed2-8c6d-bc0d92bcc156.jpeg", "longThumb": "templates/long_thumbnail/4b4ae2bf-1cbb-454f-97e6-ad18347e260f_1793184163.webp", "date": "2025-04-10T14:36:22.419Z"}, {"id": "fde6b6bf-7a58-4854-a605-8b894541235d", "code": "C37", "name": "Thiệp cưới Hàn Quốc tông kem ngoài trời", "type": "free", "isVip": false, "slug": "thiep-cuoi-37", "desc": "Thiệp cưới nền trắng với chữ Wedding viết tay trên ảnh, ảnh cưới phong cách Hàn Quốc ngoài trời tông kem. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3394, "views": 1911, "favs": 131, "thumb": "templates/assets/fde6b6bf-7a58-4854-a605-8b894541235d/7d7b8707-b93d-4b1f-bb9c-4fa3ec12678f.jpeg", "longThumb": "templates/long_thumbnail/fde6b6bf-7a58-4854-a605-8b894541235d_1793184167.webp", "date": "2025-09-10T13:30:00.521Z"}, {"id": "0fc818d4-92d9-484d-b287-5d025a90a7b1", "code": "C3", "name": "Thiệp cưới Hàn Quốc chữ Hỷ đỏ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-3", "desc": "Thiệp cưới phong cách Hàn Quốc tươi sáng, nền trắng điểm chữ Hỷ đỏ và chữ Forever Love vàng. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3383, "views": 2552, "favs": 103, "thumb": "templates/assets/0fc818d4-92d9-484d-b287-5d025a90a7b1/1ea8b2ba-0f8e-4a40-8346-0b7d325730f2.webp", "longThumb": "templates/long_thumbnail/0fc818d4-92d9-484d-b287-5d025a90a7b1_1793184162.webp", "date": "2025-03-26T09:32:18.671Z"}, {"id": "3c9d5f5c-f064-4ce7-92e5-9b041af1ff16", "code": "C24", "name": "Thiệp cưới thảo nguyên sương mù kem", "type": "basic", "isVip": true, "slug": "thiep-cuoi-24", "desc": "Thiệp cưới nền kem với ảnh cưới trên thảo nguyên sương mù, chữ serif Wedding Invitation và ngày cưới điểm hồng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 3143, "views": 2079, "favs": 97, "thumb": "templates/assets/3c9d5f5c-f064-4ce7-92e5-9b041af1ff16/5a3ffa99-ef64-4840-9cf7-c21cd7564256.jpeg", "longThumb": "templates/long_thumbnail/3c9d5f5c-f064-4ce7-92e5-9b041af1ff16_1793184164.webp", "date": "2025-08-16T14:21:23.780Z"}, {"id": "f4ce10de-7695-4976-bceb-10caf599d06d", "code": "KY2", "name": "Thiệp kỷ yếu niên khoá lớp học", "type": "free", "isVip": false, "slug": "thiep-ky-yeu-2", "desc": "Thiệp mời lễ kỷ yếu nền kem với ảnh tập thể lớp tung mũ, gợi ý dress code và lịch trình buổi lễ. Có sẵn xác nhận tham dự, lịch đánh dấu ngày và nhạc nền.", "usage": 3075, "views": 748, "favs": 37, "thumb": "templates/assets/f4ce10de-7695-4976-bceb-10caf599d06d/589acfe9-7c20-4ca7-b36b-5e487218d7dc.jpg", "longThumb": "templates/long_thumbnail/f4ce10de-7695-4976-bceb-10caf599d06d_1793184169.webp", "date": "2026-01-30T03:36:15.893Z"}, {"id": "cc9e76d5-6930-429d-afef-eb273b60486f", "code": "C41", "name": "Thiệp cưới hồ núi xanh ngọc", "type": "basic", "isVip": true, "slug": "thiep-cuoi-41", "desc": "Thiệp cưới nền trắng với ảnh cưới bên hồ núi xanh ngọc, số ngày cưới lớn và điểm tim hồng. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 2998, "views": 3130, "favs": 139, "thumb": "templates/assets/cc9e76d5-6930-429d-afef-eb273b60486f/b4efa347-40ac-4274-b859-2a8ddcb06a34.jpeg", "longThumb": "templates/long_thumbnail/cc9e76d5-6930-429d-afef-eb273b60486f_1793184165.webp", "date": "2025-10-10T14:45:18.050Z"}, {"id": "250842d8-dff8-459a-8c98-3ba6285cd510", "code": "C6", "name": "Thiệp cưới nền đen sticker ảnh", "type": "free", "isVip": false, "slug": "thiep-cuoi-6", "desc": "Thiệp cưới nền đen cá tính với ảnh cưới cắt viền kiểu sticker vui nhộn, trình phát nhạc và chữ viết tay đỏ. Có sẵn xác nhận tham dự, lịch đánh dấu ngày và nhạc nền.", "usage": 2950, "views": 2901, "favs": 136, "thumb": "templates/assets/250842d8-dff8-459a-8c98-3ba6285cd510/358c87bf-aabd-472f-8644-b26c87cc5cd2.webp", "longThumb": "templates/long_thumbnail/250842d8-dff8-459a-8c98-3ba6285cd510_1793184167.webp", "date": "2025-03-26T09:33:05.316Z"}, {"id": "5058a82f-e399-43c5-af6a-c373adc7d541", "code": "SN2", "name": "Thiệp sinh nhật bé trai xanh dương cá tính", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-02", "desc": "Thiệp sinh nhật nền xanh dương với ảnh bé trai cá tính, số tuổi bạc và chữ Happy Birthday viết tay trắng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2884, "views": 967, "favs": 20, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/5eca54f8-ac70-4ca4-bf2e-9e4df540b57a.jpeg", "longThumb": "templates/long_thumbnail/5058a82f-e399-43c5-af6a-c373adc7d541_1793184170.webp", "date": "2025-04-06T15:54:38.469Z"}, {"id": "d75f03f4-0fcb-4e48-936f-87b60a521019", "code": "C18", "name": "Thiệp cưới phông đỏ I Love You", "type": "basic", "isVip": true, "slug": "thiep-cuoi-18", "desc": "Thiệp cưới nền trắng với ảnh cưới và chân dung cô dâu chú rể trên phông đỏ, chữ I LOVE YOU đỏ lớn. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2848, "views": 2480, "favs": 129, "thumb": "templates/assets/d75f03f4-0fcb-4e48-936f-87b60a521019/315765c5-7632-4f4a-88bb-4487b5d6b13f.png", "longThumb": "templates/long_thumbnail/d75f03f4-0fcb-4e48-936f-87b60a521019_1793184165.webp", "date": "2025-04-11T15:58:32.324Z"}, {"id": "8575bc5c-a8fb-4db1-9196-eda871e6c9f2", "code": "C34", "name": "Thiệp cưới công viên nắm tay", "type": "free", "isVip": false, "slug": "thiep-cuoi-34", "desc": "Thiệp cưới nền trắng với ảnh cưới công viên chạy nắm tay trên cỏ, chữ Hỷ đỏ và lời chào viết tay. Có sẵn xác nhận tham dự, bản đồ chỉ đường và nhạc nền.", "usage": 2680, "views": 2210, "favs": 148, "thumb": "templates/assets/8575bc5c-a8fb-4db1-9196-eda871e6c9f2/e68b3527-0ecb-4883-9981-3ea00e1b2021.jpeg", "longThumb": "templates/long_thumbnail/8575bc5c-a8fb-4db1-9196-eda871e6c9f2_1793184169.webp", "date": "2025-08-23T14:36:44.607Z"}, {"id": "fbacc9af-425f-4eff-8d9d-1bd3e5b31d7b", "code": "C32", "name": "Thiệp cưới nhà thờ gỗ nâu đất", "type": "free", "isVip": false, "slug": "thiep-cuoi-32", "desc": "Thiệp cưới nền trắng điểm nâu đất với ảnh cưới trong nhà thờ gỗ tông ấm và trình phát nhạc. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2528, "views": 1579, "favs": 102, "thumb": "templates/assets/fbacc9af-425f-4eff-8d9d-1bd3e5b31d7b/0a54a2bb-cf37-49cb-a4b7-33e72291e458.jpeg", "longThumb": "templates/long_thumbnail/fbacc9af-425f-4eff-8d9d-1bd3e5b31d7b_1793184168.webp", "date": "2025-08-21T15:27:11.101Z"}, {"id": "97315700-6655-4e8c-9e39-4fcc2dd58e5a", "code": "C33", "name": "Thiệp cưới thư pháp Long time no see", "type": "free", "isVip": false, "slug": "thiep-cuoi-33", "desc": "Thiệp cưới nền trắng với chữ thư pháp Hán đỏ 好久不见, ảnh cưới công viên và khung tim hồng ghi ngày cưới. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2151, "views": 1240, "favs": 106, "thumb": "templates/assets/97315700-6655-4e8c-9e39-4fcc2dd58e5a/b3b117bc-e091-469b-ab5e-d792692fe3fe.jpeg", "longThumb": "templates/long_thumbnail/97315700-6655-4e8c-9e39-4fcc2dd58e5a_1793184172.webp", "date": "2025-08-23T12:37:45.600Z"}, {"id": "c77202cd-13db-4545-b4d1-61a48b238649", "code": "TNG3", "name": "Thiệp tốt nghiệp caro vàng hoa cúc", "type": "free", "isVip": false, "slug": "thiep-tot-nghiep-3", "desc": "Thiệp mời lễ tốt nghiệp nền trắng vàng với hoạ tiết caro, hoa cúc, khung ngôi sao và ảnh tung mũ trẻ trung. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2098, "views": 706, "favs": 37, "thumb": "templates/assets/c77202cd-13db-4545-b4d1-61a48b238649/81e36f1e-949d-4dd4-b8af-b95f2b67d83b.jpeg", "longThumb": "templates/long_thumbnail/c77202cd-13db-4545-b4d1-61a48b238649_1793184173.webp", "date": "2025-09-13T11:39:02.222Z"}, {"id": "950b4ce8-b6d1-42b4-9873-5b365b980e5a", "code": "C20", "name": "Thiệp cưới ngoài trời vui nhộn Love You", "type": "free", "isVip": false, "slug": "thiep-cuoi-20", "desc": "Thiệp cưới nền trắng với ảnh cưới ngoài trời tự nhiên, vui nhộn, chữ LOVE YOU đỏ, chữ Hỷ và trình phát nhạc. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 2045, "views": 2300, "favs": 115, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/14613082-00c6-4bb8-b17a-7253c4089063.jpeg", "longThumb": "templates/long_thumbnail/950b4ce8-b6d1-42b4-9873-5b365b980e5a_1793184171.webp", "date": "2025-04-15T13:46:52.099Z"}, {"id": "58730a4f-39c9-40e8-9895-0f1ca52b6d19", "code": "C35", "name": "Thiệp cưới phố châu Âu giấy xé", "type": "free", "isVip": false, "slug": "thiep-cuoi-35", "desc": "Thiệp cưới nền trắng với ảnh cưới phố châu Âu cắt viền giấy xé, chữ Hỷ và chữ Hán viết tay đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 2037, "views": 1219, "favs": 81, "thumb": "templates/assets/58730a4f-39c9-40e8-9895-0f1ca52b6d19/db24467e-f972-48d8-9d59-0605131f57bf.jpeg", "longThumb": "templates/long_thumbnail/58730a4f-39c9-40e8-9895-0f1ca52b6d19_1793184172.webp", "date": "2025-08-26T03:02:29.295Z"}, {"id": "9108532d-cae0-4229-89c0-3be4c04b472f", "code": "C54", "name": "Thiệp cưới navy hoa hồng phong bì", "type": "basic", "isVip": true, "slug": "thiep-cuoi-54", "desc": "Thiệp cưới hai tông xanh navy và hồng nhạt với hoa hồng, phong bì dấu sáp và minh hoạ gia đình hai bên. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 1956, "views": 1745, "favs": 72, "thumb": "templates/assets/9108532d-cae0-4229-89c0-3be4c04b472f/24bcefab-75da-4733-af23-a332787187c2.png", "longThumb": "templates/long_thumbnail/9108532d-cae0-4229-89c0-3be4c04b472f_1793184175.webp", "date": "2026-01-10T04:37:15.917Z"}, {"id": "2d3f9e31-6be4-46b5-a815-5fd2a9b568cf", "code": "KY1", "name": "Thiệp kỷ yếu tung mũ cử nhân", "type": "free", "isVip": false, "slug": "thiep-ky-yeu-1", "desc": "Thiệp mời lễ kỷ yếu nền kem với ảnh áo cử nhân, khoảnh khắc tung mũ dưới trời xanh và chữ viết tay vàng. Có sẵn xác nhận tham dự, tên riêng từng khách mời, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 1953, "views": 587, "favs": 32, "thumb": "templates/assets/2d3f9e31-6be4-46b5-a815-5fd2a9b568cf/2c8fa835-0e7b-47d7-a1e3-af30e40d798c.webp", "longThumb": "templates/long_thumbnail/2d3f9e31-6be4-46b5-a815-5fd2a9b568cf_1793184178.webp", "date": "2026-01-29T16:01:24.144Z"}, {"id": "5d72210e-4b00-4051-a353-e625bb04d021", "code": "C9", "name": "Thiệp cưới công viên Vượt qua các vì sao", "type": "free", "isVip": false, "slug": "thiep-cuoi-9", "desc": "Thiệp cưới nền trắng với ảnh cưới công viên cây xanh, chữ viết tay vàng và lời tỏ tình Vượt qua các vì sao. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 1907, "views": 2096, "favs": 82, "thumb": "templates/assets/5d72210e-4b00-4051-a353-e625bb04d021/63e8e5a1-586d-4b17-be68-2e45a074a2db.webp", "longThumb": "templates/long_thumbnail/5d72210e-4b00-4051-a353-e625bb04d021_1793184174.webp", "date": "2025-04-01T06:48:08.837Z"}, {"id": "61381a9c-7aee-4dc2-8451-6c82e649afdc", "code": "VL1", "name": "Thiệp Valentine collage ảnh đôi hồng pastel", "type": "free", "isVip": false, "slug": "thiep-valentine-1", "desc": "Thiệp Valentine nền hồng pastel với collage ảnh polaroid, phong bì hồng và tim đỏ, có hiệu ứng tim rơi lãng mạn. Có sẵn đồng hồ đếm ngược và nhạc nền.", "usage": 1607, "views": 1517, "favs": 19, "thumb": "templates/assets/61381a9c-7aee-4dc2-8451-6c82e649afdc/be5a2286-263a-4b9d-b4d9-e13fb525406e.png", "longThumb": "templates/long_thumbnail/61381a9c-7aee-4dc2-8451-6c82e649afdc_1793184177.webp", "date": "2026-02-02T14:13:54.480Z"}, {"id": "93687287-5077-4522-a0ac-1400ee724ce2", "code": "C22", "name": "Thiệp cưới nâu chocolate kiểu phim", "type": "free", "isVip": false, "slug": "thiep-cuoi-22", "desc": "Thiệp cưới nền nâu chocolate trầm với giao diện như ứng dụng xem phim: đánh giá sao, từng chương câu chuyện tình yêu. Có sẵn xác nhận tham dự, bản đồ chỉ đường và nhạc nền.", "usage": 1287, "views": 1297, "favs": 77, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/67eb6223-57dc-49bb-857e-d22c39dd4e5a.jpeg", "longThumb": "templates/long_thumbnail/93687287-5077-4522-a0ac-1400ee724ce2_1793184176.webp", "date": "2025-04-22T05:52:36.941Z"}, {"id": "1e592af3-aaac-4709-b3cf-3001564b15c5", "code": "SN3", "name": "Thiệp sinh nhật bé trai bóng bay xanh", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-03", "desc": "Thiệp sinh nhật nền trắng và xanh dương đậm với ảnh bé trai, kem, bóng bay và chữ Happy Birthday vàng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 1249, "views": 499, "favs": 9, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/28b64187-2093-4822-8ad5-2d84f3a69e7b.jpeg", "longThumb": "templates/long_thumbnail/1e592af3-aaac-4709-b3cf-3001564b15c5_1793187591.webp", "date": "2025-04-07T02:41:23.667Z"}, {"id": "9457be2d-7b5a-47d5-a9cb-0614576116c1", "code": "C25", "name": "Thiệp cưới chữ Hỷ lớn ảnh tách nền", "type": "free", "isVip": false, "slug": "thiep-cuoi-25", "desc": "Thiệp cưới nền trắng với chữ Hỷ đỏ lớn, ảnh cưới tách nền viền đỏ hồng, kèm bản đồ và lịch tháng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 1205, "views": 653, "favs": 51, "thumb": "templates/assets/9457be2d-7b5a-47d5-a9cb-0614576116c1/46045818-73c4-42cc-b471-5de698178265.png", "longThumb": "templates/long_thumbnail/9457be2d-7b5a-47d5-a9cb-0614576116c1_1793184177.webp", "date": "2025-08-17T01:37:50.122Z"}, {"id": "a7ed865c-d572-44f9-9fa7-eaf968af4b05", "code": "SN4", "name": "Thiệp thôi nôi đỏ Tết đèn lồng", "type": "free", "isVip": false, "slug": "thiep-sinh-nhat-04", "desc": "Thiệp mời thôi nôi nền đỏ không khí Tết với ảnh bé đội mũ len đỏ, đèn lồng, câu đối và khung tròn viền vàng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 1202, "views": 641, "favs": 9, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/e3b6a3ff-e9ec-4f8a-a9e9-4d662b1d2534.jpeg", "longThumb": "templates/long_thumbnail/a7ed865c-d572-44f9-9fa7-eaf968af4b05_1793190861.webp", "date": "2025-04-08T01:38:04.155Z"}, {"id": "d40913ef-e700-4ed3-8670-36b0ddbd9db0", "code": "C13", "name": "Thiệp cưới hoạt hình nền vàng", "type": "free", "isVip": false, "slug": "thiep-cuoi-13", "desc": "Thiệp cưới nền vàng vui nhộn với nhân vật hoạt hình và cô dâu chú rể vẽ tay, kèm lịch tháng và bản đồ. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 1159, "views": 1136, "favs": 61, "thumb": "uploads/0f767b27-a71b-47a7-9e12-f4992f0c79f7/9996e539-56fb-4a17-b222-801ce8eb0e2c.jpg", "longThumb": "templates/long_thumbnail/d40913ef-e700-4ed3-8670-36b0ddbd9db0_1793190860.webp", "date": "2025-04-05T03:05:51.802Z"}, {"id": "e76cd240-fdb9-4726-bfd3-3dd5bc1d0eee", "code": "C29", "name": "Thiệp cưới poster phim hoàng hôn biển", "type": "free", "isVip": false, "slug": "thiep-cuoi-29", "desc": "Thiệp cưới tông xanh xám điện ảnh, ảnh cưới bờ biển hoàng hôn trình bày như poster phim. Có sẵn xác nhận tham dự, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 1068, "views": 1171, "favs": 52, "thumb": "templates/assets/e76cd240-fdb9-4726-bfd3-3dd5bc1d0eee/e2086a65-6f84-4f59-90fa-8e104df55204.jpeg", "longThumb": "templates/long_thumbnail/e76cd240-fdb9-4726-bfd3-3dd5bc1d0eee_1793184179.webp", "date": "2025-08-18T14:03:47.710Z"}, {"id": "b4fd3107-f6d1-4714-b210-8295623db669", "code": "TG1", "name": "Thiệp tân gia nơ đỏ New Home", "type": "free", "isVip": false, "slug": "thiep-tan-gia-1", "desc": "Thiệp mời tân gia nền trắng với nơ đỏ lớn, chữ New Home và bình hoa đỏ, tông đỏ trắng tươi vui. Có sẵn xác nhận tham dự, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 1011, "views": 381, "favs": 13, "thumb": "templates/assets/b4fd3107-f6d1-4714-b210-8295623db669/6805cbb3-bf2b-4380-84a9-0adbb565ef86.jpeg", "longThumb": "templates/long_thumbnail/b4fd3107-f6d1-4714-b210-8295623db669_1793184182.webp", "date": "2025-12-04T05:09:13.662Z"}, {"id": "1858d9e4-acc2-4bdd-a4c5-cc40fbc557ea", "code": "C26", "name": "Thiệp cưới hoạt hình cỗ cưới", "type": "free", "isVip": false, "slug": "thiep-cuoi-26", "desc": "Thiệp cưới nền trắng với minh hoạ hoạt hình cặp đôi bên mâm cỗ cưới, chữ Hán 吾家有喜 đỏ và khung vòm đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 979, "views": 924, "favs": 40, "thumb": "templates/assets/1858d9e4-acc2-4bdd-a4c5-cc40fbc557ea/290dbc40-edac-4b27-af6f-a82a07a35aa4.png", "longThumb": "templates/long_thumbnail/1858d9e4-acc2-4bdd-a4c5-cc40fbc557ea_1793184181.webp", "date": "2025-08-17T14:21:25.193Z"}, {"id": "b2adc2a9-1542-4623-9379-df3d5407d093", "code": "TNG2", "name": "Thiệp họp lớp picnic Ngày tụ họp", "type": "free", "isVip": false, "slug": "thiep-tot-nghiep-2", "desc": "Thiệp mời họp lớp nền trắng xanh lá với ảnh nhóm bạn picnic trên cỏ, khung mây và chữ Ngày tụ họp. Có sẵn bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 965, "views": 436, "favs": 12, "thumb": "templates/assets/b2adc2a9-1542-4623-9379-df3d5407d093/535db68c-ad8d-49ec-858b-c27e66903420.jpeg", "longThumb": "templates/long_thumbnail/b2adc2a9-1542-4623-9379-df3d5407d093_1793184180.webp", "date": "2025-09-12T12:22:44.606Z"}, {"id": "b7f24ba1-69cf-4920-a990-c4c322991e65", "code": "C101", "name": "Thiệp cưới lá xanh studio tim đỏ", "type": "basic", "isVip": true, "slug": "thiep-cuoi-101", "desc": "Thiệp cưới nền trắng xanh nhạt với cành lá xanh nhẹ, ảnh studio trắng, tim đỏ và mục Our Story. Có sẵn xác nhận tham dự, tên riêng từng khách mời và nhạc nền.", "usage": 963, "views": 716, "favs": 37, "thumb": "templates/assets/b7f24ba1-69cf-4920-a990-c4c322991e65/ab0af088-f0c7-4b48-a8a7-f465f079b47b.png", "longThumb": "templates/long_thumbnail/b7f24ba1-69cf-4920-a990-c4c322991e65_1793184150.webp", "date": "2026-04-24T06:11:49.769Z"}, {"id": "b49ebb99-4761-4d7c-a882-65acb18b39cf", "code": "C69", "name": "Thiệp cưới voan trắng lịch đỏ", "type": "free", "isVip": false, "slug": "thiep-cuoi-69", "desc": "Thiệp cưới nền trắng với ảnh cưới voan trắng bay, ngày cưới trong vòng tròn đỏ và lịch tháng khung đỏ. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 868, "views": 696, "favs": 47, "thumb": "templates/assets/b49ebb99-4761-4d7c-a882-65acb18b39cf/f377020b-8385-48e7-a7b3-71257670bbee.png", "longThumb": "templates/long_thumbnail/b49ebb99-4761-4d7c-a882-65acb18b39cf_1793190862.webp", "date": "2026-04-20T09:39:11.196Z"}, {"id": "bb722b44-e4f9-4253-801d-7a31bcaa81bb", "code": "TTN4", "name": "Thiệp New Year Party đỏ lịch để bàn", "type": "free", "isVip": false, "slug": "thiep-tat-nien-4", "desc": "Thiệp mời tiệc New Year Party tông đỏ và kem, có lịch để bàn, bản đồ và đồng hồ đếm ngược tới giờ khai tiệc. Có sẵn xác nhận tham dự, tên riêng từng khách mời, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 841, "views": 410, "favs": 7, "thumb": "templates/assets/bb722b44-e4f9-4253-801d-7a31bcaa81bb/e24b3399-0b37-44c7-a57c-e099c03b986f.png", "longThumb": "templates/long_thumbnail/bb722b44-e4f9-4253-801d-7a31bcaa81bb_1793184183.webp", "date": "2026-01-20T13:58:33.091Z"}, {"id": "7927269f-331e-4379-990d-4892553c357b", "code": "TG2", "name": "Thiệp tân gia đỏ vàng truyền thống", "type": "free", "isVip": false, "slug": "thiep-tan-gia-2", "desc": "Thiệp mời tân gia đỏ đô viền vàng kiểu truyền thống, có đèn lồng, sóng nước và lịch tháng trang trọng. Có sẵn xác nhận tham dự, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 820, "views": 345, "favs": 8, "thumb": "templates/assets/7927269f-331e-4379-990d-4892553c357b/2854a48d-0d57-4461-952f-e5fc5b092c32.png", "longThumb": "templates/long_thumbnail/7927269f-331e-4379-990d-4892553c357b_1765805621.webp", "date": "2025-12-04T06:27:50.758Z"}, {"id": "b9e8dafd-a1f5-446d-b716-ed382ff4f250", "code": "TTN1", "name": "Thiệp tất niên Chúc mừng năm mới đỏ rực", "type": "free", "isVip": false, "slug": "thiep-tat-nien-1", "desc": "Thiệp mời tiệc tất niên đỏ rực với chữ vàng Chúc mừng năm mới, pháo hoa và lịch trình chương trình rõ ràng. Có sẵn xác nhận tham dự, tên riêng từng khách mời, đồng hồ đếm ngược và nhạc nền.", "usage": 767, "views": 404, "favs": 10, "thumb": "templates/assets/b9e8dafd-a1f5-446d-b716-ed382ff4f250/eb9e082a-58da-4af6-b2df-b6831e679270.png", "longThumb": "templates/long_thumbnail/b9e8dafd-a1f5-446d-b716-ed382ff4f250_1793184182.webp", "date": "2025-12-05T11:52:46.096Z"}, {"id": "296e168e-2a4c-4fb3-8d4b-6eba9a40d9aa", "code": "C148", "name": "Thiệp cưới phong bì xanh rêu ảnh polaroid", "type": "basic", "isVip": true, "slug": "thiep-cuoi-148", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 683, "views": 77, "favs": 44, "thumb": "templates/assets/296e168e-2a4c-4fb3-8d4b-6eba9a40d9aa/e07ef16f-254e-4c24-9051-18068e81f22f.jpg", "longThumb": "templates/long_thumbnail/296e168e-2a4c-4fb3-8d4b-6eba9a40d9aa_1793354517.webp", "date": "2026-10-29T15:16:07.120Z"}, {"id": "f541d1cf-4104-479a-857c-a1f13456eb30", "code": "C27", "name": "Thiệp cưới điện ảnh tông ấm chibi", "type": "free", "isVip": false, "slug": "thiep-cuoi-27", "desc": "Thiệp cưới nền trắng với ảnh cưới phong cách điện ảnh tông ấm, nhân vật chibi và mục Bride & Groom. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 663, "views": 798, "favs": 51, "thumb": "templates/assets/f541d1cf-4104-479a-857c-a1f13456eb30/6d4707c6-c106-4410-bac7-e1b2dfa9eaf4.jpg", "longThumb": "templates/long_thumbnail/f541d1cf-4104-479a-857c-a1f13456eb30_1793184184.webp", "date": "2025-08-17T16:03:34.517Z"}, {"id": "2670856a-e502-4fe8-a92a-f6346c9f9b7a", "code": "C79", "name": "Thiệp cưới rừng cây xanh rêu", "type": "basic", "isVip": true, "slug": "thiep-cuoi-79", "desc": "Thiệp cưới tông xanh rêu tối và kem với ảnh cưới rừng cây, tên viết tay và timeline từng phần nghi lễ. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà, bản đồ chỉ đường và nhạc nền.", "usage": 640, "views": 622, "favs": 56, "thumb": "templates/assets/2670856a-e502-4fe8-a92a-f6346c9f9b7a/bcdc7dcc-ab54-4e6c-832a-82f4549a7bee.png", "longThumb": "templates/long_thumbnail/2670856a-e502-4fe8-a92a-f6346c9f9b7a_1793190862.webp", "date": "2026-04-22T06:45:38.091Z"}, {"id": "f6f8612f-470c-4bb7-85a8-31fe1f25b65b", "code": "TTN3", "name": "Thiệp tất niên trời sao xanh navy", "type": "free", "isVip": false, "slug": "thiep-tat-nien-3", "desc": "Thiệp mời tiệc tất niên nền xanh navy trời sao, chữ vàng ánh kim và xe tuần lộc, có chỗ cho logo nhà tài trợ. Có sẵn xác nhận tham dự, tên riêng từng khách mời, lịch đánh dấu ngày và nhạc nền.", "usage": 621, "views": 238, "favs": 6, "thumb": "templates/assets/f6f8612f-470c-4bb7-85a8-31fe1f25b65b/8910bd7a-5735-41c7-b026-34095dbe91fb.png", "longThumb": "templates/long_thumbnail/f6f8612f-470c-4bb7-85a8-31fe1f25b65b_1793184185.webp", "date": "2026-01-18T05:36:48.545Z"}, {"id": "96a610c4-b111-4de5-b023-fded1fbd901e", "code": "C106", "name": "Thiệp cưới chữ đỏ lặp phong bì đỏ", "type": "free", "isVip": false, "slug": "thiep-cuoi-106", "desc": "Thiệp cưới nền kem với chữ viết tay đỏ Wedding Invitation lặp lại, ảnh đen trắng tình tứ và phong bì đỏ. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 579, "views": 480, "favs": 63, "thumb": "templates/assets/96a610c4-b111-4de5-b023-fded1fbd901e/aab1e4f5-5782-47c1-82e9-e9d37719fe9c.png", "longThumb": "templates/long_thumbnail/96a610c4-b111-4de5-b023-fded1fbd901e_1793184193.webp", "date": "2026-05-06T04:43:27.746Z"}, {"id": "51433c50-739e-41e9-9b20-2d84effde096", "code": "C102", "name": "Thiệp cưới rồng phượng đỏ vàng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-102", "desc": "Thiệp cưới nền đỏ đô với hoạ tiết rồng phượng vàng nét mảnh, khung vòm vàng và chữ viết tay vàng. Có sẵn bản đồ chỉ đường, nhạc nền và hiệu ứng mở thiệp.", "usage": 503, "views": 416, "favs": 18, "thumb": "templates/assets/51433c50-739e-41e9-9b20-2d84effde096/58edcc31-f26d-4224-96cd-ddac9d12def0.png", "longThumb": "templates/long_thumbnail/51433c50-739e-41e9-9b20-2d84effde096_1793184155.webp", "date": "2026-04-24T06:34:41.024Z"}, {"id": "2dd49a02-ba6c-4f25-82ab-be2e1decc113", "code": "C117", "name": "Thiệp cưới phong bì đỏ đô hoa kem", "type": "basic", "isVip": true, "slug": "thiep-cuoi-117", "desc": "Hồng Phong - Mẫu thiệp cưới online màu đỏ sang trọng, nổi bật với thiết kế phong bì tinh tế ở phần mở đầu. Phù hợp cho các cặp đôi yêu thích vẻ đẹp truyền thống, ấm áp và trang trọng.", "usage": 441, "views": 31, "favs": 29, "thumb": "templates/assets/2dd49a02-ba6c-4f25-82ab-be2e1decc113/5eb00ba0-b1f7-4392-adc1-77ee2177913d.webp", "longThumb": "templates/long_thumbnail/2dd49a02-ba6c-4f25-82ab-be2e1decc113_1793354497.webp", "date": "2026-10-29T15:04:56.692Z"}, {"id": "5eb14437-c4d1-4bec-afa7-2cb6dda88fce", "code": "C92", "name": "Thiệp cưới hoa loa kèn Yes I do", "type": "basic", "isVip": true, "slug": "thiep-cuoi-92", "desc": "Thiệp cưới nền kem với ảnh studio trắng đen, hoa loa kèn và chữ viết tay đỏ Groom, Bride, Yes I do. Có sẵn xác nhận tham dự, tên riêng từng khách mời, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 413, "views": 396, "favs": 43, "thumb": "templates/assets/5eb14437-c4d1-4bec-afa7-2cb6dda88fce/f425c8a4-a094-4fcb-9ad3-397480b60ebd.png", "longThumb": "templates/long_thumbnail/5eb14437-c4d1-4bec-afa7-2cb6dda88fce_1793184187.webp", "date": "2026-04-23T14:00:56.541Z"}, {"id": "53ded3cd-46d2-4f3c-b0b2-ac74bf8ce2b3", "code": "C71", "name": "Thiệp cưới chữ lồng tên viết tay", "type": "basic", "isVip": true, "slug": "thiep-cuoi-71", "desc": "Thiệp cưới nền trắng với ảnh studio tươi sáng, chữ lồng tên viết tay và thông tin hai tiệc nhà gái, nhà trai. Có sẵn xác nhận tham dự, tên riêng từng khách mời, mã QR nhận quà và nhạc nền.", "usage": 327, "views": 386, "favs": 29, "thumb": "templates/assets/53ded3cd-46d2-4f3c-b0b2-ac74bf8ce2b3/509c619f-bf2a-4c70-b641-22168cf2f549.png", "longThumb": "templates/long_thumbnail/53ded3cd-46d2-4f3c-b0b2-ac74bf8ce2b3_1793184192.webp", "date": "2026-04-20T09:57:18.470Z"}, {"id": "4de7a87f-dd61-48a7-be73-b3c778be3d0e", "code": "C95", "name": "Thiệp cưới chữ serif lớn tối giản", "type": "basic", "isVip": true, "slug": "thiep-cuoi-95", "desc": "Thiệp cưới nền trắng tối giản với chữ serif mảnh cỡ lớn cho tên cô dâu chú rể và nhà trai, nhà gái, ảnh đen trắng. Có sẵn xác nhận tham dự, tên riêng từng khách mời, đồng hồ đếm ngược và nhạc nền.", "usage": 325, "views": 263, "favs": 25, "thumb": "templates/assets/4de7a87f-dd61-48a7-be73-b3c778be3d0e/85ebb7f4-c731-42ba-a14d-af17fe346899.png", "longThumb": "templates/long_thumbnail/4de7a87f-dd61-48a7-be73-b3c778be3d0e_1793184191.webp", "date": "2026-04-23T14:51:08.877Z"}, {"id": "e9dd236f-f89f-4c77-a1c1-9c75807857f5", "code": "C00", "name": "phong bi do", "type": "basic", "isVip": true, "slug": "phong-bi-do", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 209, "views": 20, "favs": 18, "thumb": "templates/assets/e9dd236f-f89f-4c77-a1c1-9c75807857f5/f02ba5cf-b269-4668-b9bd-38e859c93c03.png", "longThumb": "templates/long_thumbnail/e9dd236f-f89f-4c77-a1c1-9c75807857f5_1793379376.webp", "date": "2026-09-16T09:25:31.300Z"}, {"id": "eb329222-234b-4c96-88c6-d92b5cbb1ded", "code": "C139", "name": "Thiệp cưới hoa hồng đỏ nâng ly", "type": "basic", "isVip": true, "slug": "thiep-cuoi-139", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 192, "views": 13, "favs": 19, "thumb": "templates/assets/eb329222-234b-4c96-88c6-d92b5cbb1ded/cdcd25a5-d0fd-4883-bf4a-ed2665dfa1b5.webp", "longThumb": "templates/long_thumbnail/eb329222-234b-4c96-88c6-d92b5cbb1ded_1793354511.webp", "date": "2026-10-29T15:13:29.378Z"}, {"id": "25a94f03-016f-4d1d-8f8c-a67a680eeee1", "code": "C68", "name": "Thiệp cưới nắng xanh chữ vàng", "type": "basic", "isVip": true, "slug": "thiep-cuoi-68", "desc": "Thiệp cưới nền trắng với ảnh cưới ngoài trời ngập nắng, chữ WEDDING vàng lớn và lịch tháng vàng. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 175, "views": 274, "favs": 16, "thumb": "templates/assets/25a94f03-016f-4d1d-8f8c-a67a680eeee1/d9051872-eb44-4841-89f5-656e0e2f76ab.png", "longThumb": "templates/long_thumbnail/25a94f03-016f-4d1d-8f8c-a67a680eeee1_1793184187.webp", "date": "2026-04-20T09:32:41.252Z"}, {"id": "a9742944-93d5-4729-a947-d40e4f6e8c73", "code": "C107", "name": "Thiệp cưới tạp chí thời trang vintage", "type": "basic", "isVip": true, "slug": "thiep-cuoi-107", "desc": "Thiệp cưới nền giấy trắng trình bày như tạp chí thời trang với chữ WEDDING, INVITATION, TIMELINE lớn và ảnh vintage. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 169, "views": 171, "favs": 25, "thumb": "templates/assets/a9742944-93d5-4729-a947-d40e4f6e8c73/689c7d30-01f6-47f1-9c16-e7281dd34bcd.png", "longThumb": "templates/long_thumbnail/a9742944-93d5-4729-a947-d40e4f6e8c73_1793184188.webp", "date": "2026-05-06T05:14:32.832Z"}, {"id": "e896f657-92f2-49d5-be54-f96c93dd55aa", "code": "C62", "name": "Thiệp cưới lavender lâu đài màu nước", "type": "basic", "isVip": true, "slug": "thiep-cuoi-62", "desc": "Thiệp cưới nền tím lavender pastel với tranh màu nước lâu đài châu Âu, chữ viết tay tím và dress code. Có sẵn tên riêng từng khách mời, mã QR nhận quà, bản đồ chỉ đường, đồng hồ đếm ngược và nhạc nền.", "usage": 135, "views": 202, "favs": 14, "thumb": "templates/assets/e896f657-92f2-49d5-be54-f96c93dd55aa/6e82ddd7-cfc6-4baf-badc-6cd94bf612c7.png", "longThumb": "templates/long_thumbnail/e896f657-92f2-49d5-be54-f96c93dd55aa_1793184186.webp", "date": "2026-04-15T03:20:13.235Z"}, {"id": "7db302d8-f91e-49a2-a214-c09710943d13", "code": "C104", "name": "Thiệp cưới hoạ hình đồng quê Thank you", "type": "basic", "isVip": true, "slug": "thiep-cuoi-104", "desc": "Thiệp cưới nền kem với minh hoạ màu nước cặp đôi trên đồi xanh, chữ THANK YOU đỏ và bản đồ vẽ tay. Có sẵn xác nhận tham dự, lịch đánh dấu ngày, nhạc nền và hiệu ứng mở thiệp.", "usage": 117, "views": 164, "favs": 9, "thumb": "templates/assets/7db302d8-f91e-49a2-a214-c09710943d13/1ab9bdc0-9321-48e9-a996-2706d74ecb8e.png", "longThumb": "templates/long_thumbnail/7db302d8-f91e-49a2-a214-c09710943d13_1793184190.webp", "date": "2026-04-24T07:35:56.791Z"}, {"id": "a8e33e2f-4ccc-4a5e-b15d-1217eced2261", "code": "C127", "name": "Thiệp cưới đỏ đô váy voan dài", "type": "free", "isVip": false, "slug": "thiep-cuoi-127", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 101, "views": 23, "favs": 12, "thumb": "templates/assets/a8e33e2f-4ccc-4a5e-b15d-1217eced2261/5b280cf1-f1b9-4578-b064-61f6b55f54b5.webp", "longThumb": "templates/long_thumbnail/a8e33e2f-4ccc-4a5e-b15d-1217eced2261_1793354503.webp", "date": "2026-10-29T15:09:21.290Z"}, {"id": "4951a289-498d-4144-a1d9-5f2bdbdbcaac", "code": "C149", "name": "Thiệp cưới cánh hoa bay pastel", "type": "free", "isVip": false, "slug": "thiep-cuoi-149", "desc": "Hãy xác nhận sự có mặt của Quý Khách để gia đình chúng tôi chuẩn bị đón tiếp một cách chu đáo nhất. Trân trọng!", "usage": 100, "views": 17, "favs": 10, "thumb": "templates/assets/4951a289-498d-4144-a1d9-5f2bdbdbcaac/8093e820-1412-444d-894c-4a3b8cf2951c.webp", "longThumb": "templates/long_thumbnail/4951a289-498d-4144-a1d9-5f2bdbdbcaac_1793354519.webp", "date": "2026-10-29T15:16:24.701Z"}, {"id": "7203ce7c-fd20-45eb-8186-438003e48854", "code": "C123", "name": "Thiệp cưới chữ Hỷ xanh tre sen hồng", "type": "free", "isVip": false, "slug": "thiep-cuoi-123", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 94, "views": 4, "favs": 11, "thumb": "templates/assets/7203ce7c-fd20-45eb-8186-438003e48854/577e6a83-1d71-418b-924a-e53ff2b92a4d.webp", "longThumb": "templates/long_thumbnail/7203ce7c-fd20-45eb-8186-438003e48854_1793354501.webp", "date": "2026-10-29T15:07:11.527Z"}, {"id": "d970b8a5-1ef7-438b-b443-1f97cda2f19d", "code": "C78", "name": "Thiệp cưới scrapbook sticker trẻ trung", "type": "free", "isVip": false, "slug": "thiep-cuoi-78", "desc": "Thiệp cưới nền trắng phong cách scrapbook trẻ trung với chữ Hán đỏ 我们结婚啦, sticker tim và băng dính. Có sẵn xác nhận tham dự, bản đồ chỉ đường, đồng hồ đếm ngược, lịch đánh dấu ngày và nhạc nền.", "usage": 82, "views": 94, "favs": 9, "thumb": "templates/assets/d970b8a5-1ef7-438b-b443-1f97cda2f19d/ab687fc5-650c-44d6-8f80-86ef24a646b3.png", "longThumb": "templates/long_thumbnail/d970b8a5-1ef7-438b-b443-1f97cda2f19d_1793184194.webp", "date": "2026-04-22T04:42:02.711Z"}, {"id": "b0b43d4b-a3fa-49fe-b117-a1a26fe54031", "code": "C98", "name": "Thiệp cưới xanh rêu hoa văn album", "type": "basic", "isVip": true, "slug": "thiep-cuoi-98", "desc": "Thiệp cưới tông xanh rêu và be với hoạ tiết hoa văn, ảnh đại diện tròn, ảnh cưới phông xanh lá và album trượt. Có sẵn xác nhận tham dự, mã QR nhận quà, bản đồ chỉ đường, lịch đánh dấu ngày và nhạc nền.", "usage": 81, "views": 158, "favs": 11, "thumb": "templates/assets/b0b43d4b-a3fa-49fe-b117-a1a26fe54031/c294dc86-0ac4-4915-87db-5e4d699f1538.png", "longThumb": "templates/long_thumbnail/b0b43d4b-a3fa-49fe-b117-a1a26fe54031_1793184189.webp", "date": "2026-04-24T03:15:48.493Z"}, {"id": "72f0af88-0d41-4c67-969a-9df85f818a1e", "code": "C160", "name": "Thiệp cưới cánh hoa chữ vàng Love You", "type": "free", "isVip": false, "slug": "thiep-cuoi-160", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 74, "views": 26, "favs": 6, "thumb": "templates/assets/72f0af88-0d41-4c67-969a-9df85f818a1e/f89e6755-212d-49a9-a07a-4035d0dd40e1.webp", "longThumb": "templates/long_thumbnail/72f0af88-0d41-4c67-969a-9df85f818a1e_1793354525.webp", "date": "2026-10-29T15:19:43.873Z"}, {"id": "2492ea48-836f-4129-bb28-8f22d52495d2", "code": "TTN2", "name": "Thiệp tất niên số 2026 đỏ trầm", "type": "free", "isVip": false, "slug": "thiep-tat-nien-2", "desc": "Thiệp mời tiệc tất niên tông đỏ trầm với số năm vàng lớn, pháo hoa, đèn lồng và khối ghi chú nổi bật. Có sẵn xác nhận tham dự, tên riêng từng khách mời và nhạc nền.", "usage": 49, "views": 41, "favs": 1, "thumb": "templates/assets/2492ea48-836f-4129-bb28-8f22d52495d2/56462d22-e024-4ad8-a61a-212f7b8a7477.png", "longThumb": "templates/long_thumbnail/2492ea48-836f-4129-bb28-8f22d52495d2_1793184191.webp", "date": "2026-04-23T07:06:53.909Z"}, {"id": "ae78af38-7571-4627-98e2-c5fa2e3e873b", "code": "C122", "name": "Thiệp cưới voan trắng Hold me tight", "type": "free", "isVip": false, "slug": "thiep-cuoi-122", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 44, "views": 8, "favs": 7, "thumb": "templates/assets/ae78af38-7571-4627-98e2-c5fa2e3e873b/f1b32d6a-ad17-4203-b741-62536465062d.webp", "longThumb": "templates/long_thumbnail/ae78af38-7571-4627-98e2-c5fa2e3e873b_1793354500.webp", "date": "2026-10-29T15:06:37.509Z"}, {"id": "4176ae66-2dec-4d78-994a-09e51431f538", "code": "C116", "name": "Thiệp cưới studio be chữ Wedding", "type": "free", "isVip": false, "slug": "thiep-cuoi-116", "desc": "Mẫu thiệp cưới online thanh lịch, nhẹ nhàng với thiết kế tinh tế, phù hợp cho những cặp đôi yêu thích phong cách tối giản và lãng mạn.", "usage": 40, "views": 3, "favs": 4, "thumb": "templates/assets/4176ae66-2dec-4d78-994a-09e51431f538/94567361-420f-4ce5-a446-510ca4195fcc.webp", "longThumb": "templates/long_thumbnail/4176ae66-2dec-4d78-994a-09e51431f538_1793354496.webp", "date": "2026-10-29T15:04:32.194Z"}, {"id": "0c233c4d-618d-4987-b703-8165a711d22d", "code": "C00", "name": "Đen trắng", "type": "basic", "isVip": true, "slug": "mau-den-trang", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 18, "views": 3, "favs": 1, "thumb": "templates/assets/0c233c4d-618d-4987-b703-8165a711d22d/609d7e52-c8c9-473a-a119-cc39dddc8b13.png", "longThumb": "templates/long_thumbnail/0c233c4d-618d-4987-b703-8165a711d22d_1793379376.webp", "date": "2026-09-16T09:21:09.100Z"}, {"id": "05e19479-71de-4ad7-95b4-cfdd1285ecf0", "code": "C128", "name": "Thiệp cưới vòm cam đất thiệp mời", "type": "free", "isVip": false, "slug": "thiep-cuoi-128", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 18, "views": 6, "favs": 2, "thumb": "templates/assets/05e19479-71de-4ad7-95b4-cfdd1285ecf0/54bd68aa-3d7a-4c26-aa85-ce70c9cb5531.webp", "longThumb": "templates/long_thumbnail/05e19479-71de-4ad7-95b4-cfdd1285ecf0_1793354504.webp", "date": "2026-10-29T15:09:47.393Z"}, {"id": "0a1ce1fb-0db6-4ab4-8bd0-ecd1f8be693a", "code": "C134", "name": "Thiệp cưới rèm đỏ váy phồng", "type": "free", "isVip": false, "slug": "thiep-cuoi-134", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 17, "views": 2, "favs": 3, "thumb": "templates/assets/0a1ce1fb-0db6-4ab4-8bd0-ecd1f8be693a/72ecc830-0c56-4977-a42f-6a14dc36836e.webp", "longThumb": "templates/long_thumbnail/0a1ce1fb-0db6-4ab4-8bd0-ecd1f8be693a_1793354508.webp", "date": "2026-10-29T15:12:11.078Z"}, {"id": "6d72ecbd-42f7-4801-adf8-747987d0eb51", "code": "C140", "name": "Thiệp cưới voan dài ngoài trời", "type": "free", "isVip": false, "slug": "thiep-cuoi-140", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 15, "views": 11, "favs": 3, "thumb": "templates/assets/6d72ecbd-42f7-4801-adf8-747987d0eb51/5a01e9ae-ccb1-4235-9812-7c7cd865c409.webp", "longThumb": "templates/long_thumbnail/6d72ecbd-42f7-4801-adf8-747987d0eb51_1793354512.webp", "date": "2026-10-29T15:13:42.552Z"}, {"id": "bd36ba03-848a-43b8-b50c-0c0385c6c6c2", "code": "C135", "name": "Thiệp cưới kem nắm tay qua voan", "type": "free", "isVip": false, "slug": "thiep-cuoi-135", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 14, "views": 2, "favs": 4, "thumb": "templates/assets/bd36ba03-848a-43b8-b50c-0c0385c6c6c2/f1558120-5cf0-4216-b5f7-2de7e49084cd.webp", "longThumb": "templates/long_thumbnail/bd36ba03-848a-43b8-b50c-0c0385c6c6c2_1793354509.webp", "date": "2026-10-29T15:12:35.538Z"}, {"id": "4d7f34e7-4127-4dc4-b1ba-067ceaaee47a", "code": "C158", "name": "Thiệp cưới chibi chữ Hỷ cam", "type": "free", "isVip": false, "slug": "thiep-cuoi-158", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 8, "views": 7, "favs": 2, "thumb": "templates/assets/4d7f34e7-4127-4dc4-b1ba-067ceaaee47a/1a570a24-8c35-40a2-966e-b8f3b844af44.webp", "longThumb": "templates/long_thumbnail/4d7f34e7-4127-4dc4-b1ba-067ceaaee47a_1793354524.webp", "date": "2026-10-29T15:19:13.914Z"}, {"id": "c04d14f2-f9cf-43a9-8ea4-299af527e8e9", "code": "C132", "name": "Thiệp cưới đồi cỏ xanh chữ Love", "type": "free", "isVip": false, "slug": "thiep-cuoi-132", "desc": "Mẫu thiệp cưới số hiện đại với đầy đủ bản đồ, lịch trình, nhạc nền và phong bì mở thiệp.", "usage": 7, "views": 5, "favs": 0, "thumb": "templates/assets/c04d14f2-f9cf-43a9-8ea4-299af527e8e9/a43bad06-625a-41c8-8aad-ab6665169624.webp", "longThumb": "templates/long_thumbnail/c04d14f2-f9cf-43a9-8ea4-299af527e8e9_1793354507.webp", "date": "2026-10-29T15:11:05.967Z"}];
+
+    // State
+    let currentFilter = "all";
+    let searchQuery = "";
+    let currentSort = "usage_desc";
+    let activeTemplate = ALL_TEMPLATES[0] || null;
+    let simMode = "offline"; // Default to fast local interactive 109 rendered HTMLs
+
+    // LocalStorage Favorites
+    function getFavs() {
+      try {
+        return JSON.parse(localStorage.getItem("cinelove_favs_v2") || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function toggleFav(code, e) {
+      if (e) e.stopPropagation();
+      const favs = getFavs();
+      favs[code] = !favs[code];
+      localStorage.setItem("cinelove_favs_v2", JSON.stringify(favs));
+      renderGrid();
+    }
+
+    // Filter by Trending Tag
+    function filterByKeyword(kw) {
+      document.getElementById("searchInput").value = kw;
+      searchQuery = kw.toLowerCase().trim();
+
+      // Auto switch to "all" if current filter category has 0 matches
+      const matchesInCurrent = ALL_TEMPLATES.filter(t => {
+        if (currentFilter === "vip" && !t.isVip) return false;
+        if (currentFilter === "free" && t.isVip) return false;
+        if (currentFilter === "trending" && t.usage < 15000) return false;
+        return t.code.toLowerCase().includes(searchQuery) || t.name.toLowerCase().includes(searchQuery) || t.desc.toLowerCase().includes(searchQuery);
+      });
+
+      if (matchesInCurrent.length === 0) {
+        currentFilter = "all";
+        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        const btnAll = document.querySelector('.pill-btn[data-filter="all"]');
+        if (btnAll) btnAll.classList.add("active");
+      }
+      renderGrid();
+    }
+
+    function resetSearchAndFilters() {
+      document.getElementById("searchInput").value = "";
+      searchQuery = "";
+      currentFilter = "all";
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      const btnAll = document.querySelector('.pill-btn[data-filter="all"]');
+      if (btnAll) btnAll.classList.add("active");
+      renderGrid();
+    }
+
+    // Format number helper
+    function fmtNum(n) {
+      if (n >= 1000) return (n / 1000).toFixed(1) + "k";
+      return n.toString();
+    }
+
+    // Render Grid
+    function renderGrid() {
+      const grid = document.getElementById("templatesGrid");
+      const favs = getFavs();
+
+      // 1. Filter
+      let list = ALL_TEMPLATES.filter(t => {
+        // Category / Tier filter
+        if (currentFilter === "vip" && !t.isVip) return false;
+        if (currentFilter === "free" && t.isVip) return false;
+        if (currentFilter === "trending" && t.usage < 15000) return false;
+        if (currentFilter === "favs" && !favs[t.code]) return false;
+
+        // Search Query
+        if (searchQuery) {
+          const matchCode = t.code.toLowerCase().includes(searchQuery);
+          const matchName = t.name.toLowerCase().includes(searchQuery);
+          const matchDesc = t.desc.toLowerCase().includes(searchQuery);
+          if (!matchCode && !matchName && !matchDesc) return false;
+        }
+        return true;
+      });
+
+      // 2. Sort
+      list.sort((a, b) => {
+        if (currentSort === "usage_desc") return b.usage - a.usage;
+        if (currentSort === "views_desc") return b.views - a.views;
+        if (currentSort === "favs_desc") return b.favs - a.favs;
+        if (currentSort === "newest") return new Date(b.date) - new Date(a.date);
+        if (currentSort === "code_asc") {
+          const numA = parseInt(a.code.replace(/[^0-9]/g, '')) || 0;
+          const numB = parseInt(b.code.replace(/[^0-9]/g, '')) || 0;
+          return numA - numB;
+        }
+        return 0;
+      });
+
+      document.getElementById("visibleCount").innerText = list.length;
+      const favsCount = Object.keys(favs).filter(k => favs[k]).length;
+      const countFavsEl = document.getElementById("countFavs");
+      if (countFavsEl) countFavsEl.innerText = favsCount;
+
+      // 3. Render HTML Cards
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted);">
+            <p style="font-size: 1.2rem; margin-bottom: 8px;">Không tìm thấy mẫu thiệp nào phù hợp trong bộ lọc này.</p>
+            <p style="font-size: 0.9rem; margin-bottom: 16px;">Hãy thử xóa từ khóa tìm kiếm hoặc bấm nút bên dưới để mở toàn bộ 109 mẫu.</p>
+            <button type="button" onclick="resetSearchAndFilters()" class="btn-action-nav" style="cursor: pointer; border: none; margin: 0 auto;">
+              <span>🌟 Xem Lại Toàn Bộ 109 Mẫu</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(t => {
+        const isFaved = !!favs[t.code];
+        // Image local vs cdn fallback
+        const localThumb = "temp/" + t.thumb;
+        const cdnThumb = "https://assets.cinelove.me/" + t.thumb;
+
+        return `
+          <div class="template-card" onclick="openSimModal('${t.code}')">
+            
+            <div class="card-thumb-wrap">
+              <span class="badge-code">${t.code}</span>
+              ${t.isVip ? '<span class="badge-vip">💎 VIP</span>' : '<span class="badge-free">🎁 FREE</span>'}
+              
+              <img 
+                src="${localThumb}" 
+                alt="${t.name}" 
+                class="card-thumb-img" 
+                loading="lazy" 
+                onerror="this.onerror=null; this.src='${cdnThumb}';"
+              >
+
+              <div class="card-hover-overlay">
+                <button class="btn-preview-card" onclick="openSimModal('${t.code}'); event.stopPropagation();">
+                  <span>📱 Xem trước tương tác</span>
+                </button>
+                <a href="temp/templates_rendered/${t.slug}.html" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
+                  <span>🚀 Mở toàn màn hình</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="card-meta-stats">
+                <span class="stat-badge hot">🔥 ${fmtNum(t.usage)} dùng</span>
+                <span class="stat-badge">👁️ ${fmtNum(t.views)}</span>
+                <span class="stat-badge">❤️ ${fmtNum(t.favs)}</span>
+              </div>
+
+              <h3 class="card-title">${t.name}</h3>
+              <p class="card-desc">${t.desc}</p>
+
+              <div class="card-footer">
+                <button class="btn-fav ${isFaved ? 'active' : ''}" onclick="toggleFav('${t.code}', event)" title="Yêu thích">
+                  ${isFaved ? '❤️' : '🤍'}
+                </button>
+
+                <button class="btn-card-text-preview" onclick="openSimModal('${t.code}'); event.stopPropagation();">
+                  <span>Xem thử</span> →
+                </button>
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==========================================================================
+    // SIMULATOR MODAL LOGIC
+    // ==========================================================================
+    function openSimModal(code) {
+      const found = ALL_TEMPLATES.find(x => x.code === code) || ALL_TEMPLATES[0];
+      activeTemplate = found;
+
+      document.getElementById("simCodeBadge").innerText = found.code;
+      document.getElementById("simTitle").innerText = found.name;
+      document.getElementById("btnSimOpenFull").href = `temp/templates_rendered/${found.slug}.html`;
+      const editBtn = document.getElementById("btnSimEditStudio");
+      if (editBtn) editBtn.href = `wedding_app/editor.html?template=${encodeURIComponent(found.code)}&slug=${encodeURIComponent(found.slug)}`;
+
+      updateSimIframe();
+
+      const modal = document.getElementById("simModal");
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSimModal() {
+      const modal = document.getElementById("simModal");
+      modal.classList.remove("active");
+      document.getElementById("simIframe").src = "";
+      document.body.style.overflow = "auto";
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      document.querySelectorAll(".source-option-btn").forEach(b => b.classList.remove("active"));
+      if (mode === "offline") document.getElementById("btnModeOffline").classList.add("active");
+      if (mode === "cinelove") document.getElementById("btnModeCinelove").classList.add("active");
+      if (mode === "live") document.getElementById("btnModeLive").classList.add("active");
+      if (mode === "long") document.getElementById("btnModeLong").classList.add("active");
+      updateSimIframe();
+    }
+
+    function updateSimIframe() {
+      if (!activeTemplate) return;
+      const iframe = document.getElementById("simIframe");
+      const guestVal = document.getElementById("simGuestInput").value.trim();
+      const guestParam = guestVal ? `&to=${encodeURIComponent(guestVal)}` : "";
+
+      if (simMode === "offline") {
+        iframe.removeAttribute("srcdoc");
+        const q = guestVal ? `?to=${encodeURIComponent(guestVal)}` : "";
+        iframe.src = `temp/templates_rendered/${activeTemplate.slug}.html${q}`;
+      } else if (simMode === "cinelove") {
+        iframe.removeAttribute("srcdoc");
+        iframe.src = `https://cinelove.me/template/iframe/${activeTemplate.slug}`;
+      } else if (simMode === "live") {
+        iframe.removeAttribute("srcdoc");
+        iframe.src = `wedding_app/index.html?theme=${activeTemplate.code.toLowerCase()}${guestParam}`;
+      } else if (simMode === "long") {
+        // Long thumbnail image view inside simulator (local offline first)
+        const localLong = "temp/" + activeTemplate.longThumb;
+        const cdnLong = "https://assets.cinelove.me/" + activeTemplate.longThumb;
+        const localThumb = "temp/" + activeTemplate.thumb;
+        const cdnThumb = "https://assets.cinelove.me/" + activeTemplate.thumb;
+        iframe.src = "about:blank";
+        iframe.srcdoc = `
+          <!DOCTYPE html>
+          <html>
+          <body style="margin:0; background:#f5f2ed; text-align:center;">
+            <img src="${localLong}" style="width:100%; height:auto; display:block;" onerror="this.onerror=null; this.src='${cdnLong}'; this.onerror=function() { this.src='${localThumb}'; };">
+          </body>
+          </html>
+        `;
+      }
+    }
+
+    function applySimGuest() {
+      const guestVal = document.getElementById("simGuestInput").value.trim();
+      const iframe = document.getElementById("simIframe");
+      if (simMode === "live") {
+        updateSimIframe();
+      } else if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: "CHANGE_GUEST", name: guestVal }, "*");
+      }
+    }
+
+    function changeSimAudio() {
+      const sel = document.getElementById("simAudioSelect");
+      const audioFile = sel.value;
+      const iframe = document.getElementById("simIframe");
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: "CHANGE_AUDIO", file: audioFile }, "*");
+      }
+    }
+
+    function setSimDevice(device, btn) {
+      const frame = document.getElementById("phoneMockupFrame");
+      const island = document.getElementById("phoneIsland");
+      document.querySelectorAll(".device-btn").forEach(b => b.classList.remove("active"));
+      if (btn) {
+        btn.classList.add("active");
+      } else {
+        const matched = document.querySelector(`.device-btn[onclick*="${device}"]`);
+        if (matched) matched.classList.add("active");
+      }
+
+      if (device === "iphone") {
+        frame.style.width = "390px";
+        frame.style.height = "740px";
+        frame.style.borderRadius = "46px";
+        island.style.display = "flex";
+      } else if (device === "samsung") {
+        frame.style.width = "360px";
+        frame.style.height = "760px";
+        frame.style.borderRadius = "36px";
+        island.style.display = "none";
+      } else if (device === "tablet") {
+        frame.style.width = "520px";
+        frame.style.height = "760px";
+        frame.style.borderRadius = "26px";
+        island.style.display = "none";
+      }
+    }
+
+    function copyShareLink() {
+      if (!activeTemplate) return;
+      const guestVal = document.getElementById("simGuestInput").value.trim();
+      const guestParam = guestVal ? `?to=${encodeURIComponent(guestVal)}` : "";
+      let targetFile = `temp/templates_rendered/${activeTemplate.slug}.html`;
+      if (simMode === "live") targetFile = `wedding_app/index.html?theme=${activeTemplate.code.toLowerCase()}`;
+      
+      const baseUrl = window.location.href.split("?")[0].replace("index.html", "");
+      const fullUrl = `${baseUrl}${targetFile}${guestParam}`;
+      
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        const toast = document.getElementById("toastBox");
+        if (toast) {
+          toast.style.display = "flex";
+          setTimeout(() => { toast.style.display = "none"; }, 2500);
+        } else {
+          alert("🎉 Đã sao chép link thiệp thành công!\n" + fullUrl);
+        }
+      }).catch(() => {
+        prompt("Sao chép link thiệp bên dưới:", fullUrl);
+      });
+    }
+
+    // Keydown listener (Escape to close)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSimModal();
+    });
+
+    // Initialize & Bind Event Listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      // Filter Pills
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          renderGrid();
+        });
+      });
+
+      // Search Input
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderGrid();
+      });
+
+      // Sort Select
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        currentSort = e.target.value;
+        renderGrid();
+      });
+
+      // Calculate Header & Pill Stats safely
+      const total = ALL_TEMPLATES.length;
+      const vipCount = ALL_TEMPLATES.filter(t => t.isVip).length;
+      const freeCount = total - vipCount;
+      const trendingCount = ALL_TEMPLATES.filter(t => t.usage >= 15000).length;
+
+      const setStatText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = val;
+      };
+      setStatText("statTotalCount", total);
+      setStatText("statVipCount", vipCount);
+      setStatText("statFreeCount", freeCount);
+      setStatText("countAll", total);
+      setStatText("countVip", vipCount);
+      setStatText("countFree", freeCount);
+      setStatText("countTrending", trendingCount);
+
+      // Initial Render
+      renderGrid();
+    });
+  </script>
+  <script src="wedding_app/js/client_demo_bridge.js"></script>
 </body>
 </html>
-

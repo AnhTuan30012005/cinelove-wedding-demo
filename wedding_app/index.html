@@ -27,8 +27,8 @@
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Lễ Thành Hôn - Trường Huy & Phương Thảo",
-    "startDate": "2026-11-28T18:00:00+07:00",
-    "endDate": "2026-11-28T21:30:00+07:00",
+    "startDate": "2026-12-26T18:00:00+07:00",
+    "endDate": "2026-12-26T21:30:00+07:00",
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "location": {
@@ -86,12 +86,13 @@
 
       <!-- Quick Navigation Links to Ecosystem Pages -->
       <nav class="feedLayout_sideNav">
-        <a href="portal.html" class="feedLayout_sideLink">🏛️ Cổng Thiệp Cưới</a>
-        <a href="templates.html" class="feedLayout_sideLink">🎨 Kho 60 Mẫu Thiệp</a>
+        <a href="../index.html" class="feedLayout_sideLink">💌 Kho 109 Mẫu Thiệp Cưới</a>
+        <a href="portal.html" class="feedLayout_sideLink">🏛️ Cổng Điều Hành VIP</a>
+        <a href="love_story.html" class="feedLayout_sideLink">💖 Hành Trình Tình Yêu</a>
         <a href="editor.html" class="feedLayout_sideLink">✏️ Trình Thiết Kế Thiệp</a>
         <a href="dashboard.html" class="feedLayout_sideLink">📊 Quản Trị RSVP</a>
         <a href="led.html" class="feedLayout_sideLink">📺 Màn Hình LED Tiệc Cưới</a>
-        <a href="love_story.html" class="feedLayout_sideLink">💖 Chuyện Tình Yêu</a>
+        <a href="compress.html" class="feedLayout_sideLink">⚡ Nén Ảnh Cưới</a>
       </nav>
 
       <p class="feedLayout_sideFoot__AckKV">© 2026 CineLove · All Rights Reserved</p>
@@ -119,6 +120,7 @@
             <!-- Lớp Phủ Mở Phong Bì 3D Chuẩn CineLove (Envelope Overlay Stage) -->
             <div id="envelopeStageOverlay" class="envelope-overlay-stage" title="Chạm để mở thiệp cưới">
               <div class="envelope-hint-text">- Chạm vào thiệp để mở -</div>
+              <div id="envelopeGuestName" style="display: none; margin: -10px 0 18px; padding: 6px 18px; border-radius: 999px; background: rgba(121, 11, 11, 0.08); border: 1px solid rgba(197, 160, 89, 0.55); color: #790b0b; font-size: 14px; font-weight: 600;"></div>
               <div class="animated-envelope-component">
                 <div class="envelope-shadow"></div>
                 <div id="envelopeContainer" class="envelope-container close">
@@ -163,8 +165,8 @@
                   </div>
 
                   <div>
-                    <div id="heroSolarDate" class="hero-date-pill">Thứ Bảy, 28 Tháng 11, 2026</div>
-                    <p id="heroLunarDate" class="hero-lunar-date">Ngày 20 tháng 10 năm Bính Ngọ (Âm lịch)</p>
+                    <div id="heroSolarDate" class="hero-date-pill">Thứ Bảy, 26 Tháng 12, 2026</div>
+                    <p id="heroLunarDate" class="hero-lunar-date">Ngày 18 tháng 11 năm Bính Ngọ (Âm lịch)</p>
                   </div>
                 </header>
 
@@ -252,10 +254,13 @@
                   <div id="galleryGrid" class="gallery-grid">
                     <!-- Render từ WEDDING_CONFIG.gallery -->
                   </div>
-                  <div style="margin: -10px 20px 30px; text-align: center;">
-                    <a href="love_story.html" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--color-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
-                      <span>💖 Xem Hành Trình Yêu & Kỷ Niệm Của Chúng Tôi ➔</span>
+                  <div style="margin: -10px 20px 30px; display: flex; flex-direction: column; gap: 10px; text-align: center;">
+                    <a href="love_story.html" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--accent-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">
+                      <span>💖 Xem Hành Trình Tình Yêu Của Đôi Mình ➔</span>
                     </a>
+                    <button type="button" onclick="openWishesModal()" class="btn btn-outline" style="width: 100%; padding: 12px; font-size: 0.86rem; border-color: var(--accent-gold); color: var(--color-primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                      <span>💌 Mở Sổ Lưu Bút Gửi Lời Chúc Hạnh Phúc ➔</span>
+                    </button>
                   </div>
                 </section>
 
@@ -557,6 +562,7 @@
   <script src="js/countdown.js"></script>
   <script src="js/rsvp.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
     // Đăng ký Service Worker cho trải nghiệm Offline PWA
     if ("serviceWorker" in navigator) {

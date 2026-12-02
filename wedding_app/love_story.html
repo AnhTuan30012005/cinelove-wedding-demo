@@ -2,426 +2,219 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Hành Trình Yêu & Kỷ Niệm | Trường Huy & Phương Thảo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hành Trình Tình Yêu | CineLove Wedding</title>
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/fonts/font.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #80142b;
-      --gold: #c5a059;
-      --bg: #fdfaf6;
+      --bg: #faf7f2;
       --card: #ffffff;
-      --text: #2c2825;
-      --muted: #797166;
-      --border: #ede6dc;
+      --primary: #790b0b;
+      --gold: #c5a059;
+      --text: #2a2723;
+      --muted: #756d65;
+      --border: #eae2d6;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'CineLove SN Pro', 'Montserrat', sans-serif;
-      background-color: #211f1c;
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
       background: var(--bg);
-      min-height: 100vh;
-      padding: 0 0 60px;
-      position: relative;
+      color: var(--text);
+      font-family: 'CineLove SN Pro', 'Montserrat', sans-serif;
+      line-height: 1.6;
     }
-
-    /* Floating Music Button */
-    .music-btn {
-      position: fixed;
-      top: 18px;
-      right: calc(50% - 220px);
-      z-index: 100;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-      border: 1px solid var(--border);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-
-    @media (max-width: 480px) {
-      .music-btn { right: 16px; }
-    }
-
-    .music-disc {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: url('assets/images/audio-disc.png') center/contain no-repeat;
-      animation: spinDisc 4s linear infinite;
-    }
-
-    .music-disc.paused {
-      animation-play-state: paused;
-    }
-
-    @keyframes spinDisc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Hero Section */
-    .hero-love {
-      text-align: center;
-      padding: 50px 24px 30px;
-      background: radial-gradient(circle at center, #fff6f8 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-
-    .love-label {
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .love-names {
+    .brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.6rem;
-      color: var(--primary);
+      font-size: 1.5rem;
       font-weight: 700;
-      margin-bottom: 16px;
+      color: var(--primary);
+      text-decoration: none;
     }
-
-    .love-names span {
-      font-style: italic;
-      color: var(--gold);
-      font-size: 2.1rem;
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-
-    /* Heart Pulse & Days Counter */
-    .counter-card {
-      background: #ffffff;
+    .btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #5c0808; color: #fff; }
+    .hero {
+      text-align: center;
+      padding: 52px 20px 28px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .pill {
+      display: inline-block;
+      background: #f5ecdc;
+      color: #8f6c2b;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      color: var(--primary);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .timeline {
+      max-width: 900px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .story-card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px 20px;
-      margin: 0 20px 32px;
-      box-shadow: 0 8px 30px rgba(128, 20, 43, 0.08);
-      text-align: center;
-      position: relative;
-      margin-top: -20px;
-      z-index: 10;
-    }
-
-    .heart-icon {
-      font-size: 2rem;
-      display: inline-block;
-      animation: heartBeat 1.4s ease-in-out infinite;
-      margin-bottom: 6px;
-    }
-
-    @keyframes heartBeat {
-      0%, 100% { transform: scale(1); }
-      14% { transform: scale(1.25); }
-      28% { transform: scale(1); }
-      42% { transform: scale(1.25); }
-      70% { transform: scale(1); }
-    }
-
-    .counter-number {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3.2rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .counter-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-    }
-
-    .counter-detail-grid {
+      overflow: hidden;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--border);
+      grid-template-columns: 320px 1fr;
+      box-shadow: 0 10px 28px rgba(42, 39, 35, 0.06);
     }
-
-    .detail-box div:first-child {
+    .story-card:nth-child(even) {
+      grid-template-columns: 1fr 320px;
+    }
+    .story-card:nth-child(even) .story-img-wrap {
+      order: 2;
+    }
+    .story-img-wrap {
+      height: 260px;
+      overflow: hidden;
+      background: #eee;
+    }
+    .story-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .story-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .story-date {
+      font-size: 0.8rem;
       font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--text);
-    }
-
-    .detail-box div:last-child {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    /* Timeline Milestones */
-    .timeline-wrap {
-      padding: 10px 24px;
-      position: relative;
-    }
-
-    .timeline-wrap::before {
-      content: '';
-      position: absolute;
-      top: 20px;
-      bottom: 20px;
-      left: 36px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--gold), var(--primary));
-    }
-
-    .milestone-item {
-      position: relative;
-      padding-left: 44px;
-      margin-bottom: 34px;
-    }
-
-    .milestone-dot {
-      position: absolute;
-      left: 7px;
-      top: 4px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 2px var(--gold);
-    }
-
-    .milestone-item:last-child .milestone-dot {
-      background: var(--primary);
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-
-    .milestone-date {
-      font-size: 0.76rem;
-      font-weight: 600;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
+      letter-spacing: 1.2px;
     }
-
-    .milestone-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    }
-
-    .milestone-title {
+    .story-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-size: 1.65rem;
       font-weight: 700;
       color: var(--primary);
-      margin-bottom: 6px;
     }
-
-    .milestone-desc {
-      font-size: 0.84rem;
-      color: #555;
-      line-height: 1.5;
+    .story-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
     }
-
-    .milestone-img {
-      width: 100%;
-      border-radius: 10px;
-      margin-top: 10px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    /* Back Button */
-    .back-home {
-      display: block;
-      margin: 30px 24px 0;
-      text-align: center;
-      padding: 14px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(128, 20, 43, 0.25);
+    @media (max-width: 720px) {
+      .story-card, .story-card:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+      .story-card:nth-child(even) .story-img-wrap {
+        order: 0;
+      }
     }
   </style>
 </head>
 <body>
-
-  <div class="container">
-    
-    <!-- Floating Music -->
-    <div class="music-btn" id="musicToggle" onclick="toggleAudio()">
-      <div class="music-disc" id="discIcon"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" id="storyCoupleBrand">💖 Trường Huy &amp; Phương Thảo</a>
+    <div class="nav-actions">
+      <a href="../index.html" class="btn">💌 Kho 109 Mẫu</a>
+      <a href="editor.html" class="btn">✏️ Tùy Chỉnh</a>
+      <a href="index.html" class="btn btn-primary">💍 Quay Lại Thiệp Live</a>
     </div>
-    <audio id="loveAudio" src="assets/music/wedding-song.mp3" loop></audio>
+  </header>
 
-    <!-- Hero -->
-    <div class="hero-love">
-      <div class="love-label">Câu Chuyện Tình Yêu</div>
-      <h1 class="love-names">Trường Huy <span>&</span> Phương Thảo</h1>
-      <p style="font-size: 0.86rem; color: var(--muted); font-style: italic;">
-        "Hạnh phúc là khi tìm thấy một người để cùng già đi theo năm tháng."
-      </p>
-    </div>
+  <section class="hero">
+    <div class="pill">Our Love Story · Timeline Kỷ Niệm</div>
+    <h1 id="storyHeading">Hành Trình Hạnh Phúc Của Trường Huy &amp; Phương Thảo</h1>
+    <p id="storyQuote">"Tình yêu không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng."</p>
+  </section>
 
-    <!-- Live Counter -->
-    <div class="counter-card">
-      <div class="heart-icon">💖</div>
-      <div class="counter-number" id="loveDaysCount">1,826</div>
-      <div class="counter-sub">NGÀY BÊN NHAU HẠNH PHÚC</div>
-
-      <div class="counter-detail-grid">
-        <div class="detail-box">
-          <div id="loveHours">00</div>
-          <div>Giờ</div>
-        </div>
-        <div class="detail-box">
-          <div id="loveMinutes">00</div>
-          <div>Phút</div>
-        </div>
-        <div class="detail-box">
-          <div id="loveSeconds">00</div>
-          <div>Giây</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Milestones Timeline -->
-    <div class="timeline-wrap">
-      
-      <div class="milestone-item">
-        <div class="milestone-dot"></div>
-        <div class="milestone-date">15 Tháng 05, 2021</div>
-        <div class="milestone-card">
-          <h3 class="milestone-title">Lần Đầu Gặp Gỡ</h3>
-          <p class="milestone-desc">Một buổi chiều cà phê quen thuộc tại Sài Gòn, ánh mắt vô tình chạm nhau và câu chuyện bắt đầu từ một nụ cười rạng rỡ.</p>
-        </div>
-      </div>
-
-      <div class="milestone-item">
-        <div class="milestone-dot"></div>
-        <div class="milestone-date">24 Tháng 12, 2021</div>
-        <div class="milestone-card">
-          <h3 class="milestone-title">Lời Tỏ Tình Dưới Mưa Tuyết</h3>
-          <p class="milestone-desc">Đêm Giáng sinh ấm áp, cái nắm tay đầu tiên ngập ngừng và lời hứa sẽ luôn đồng hành bên nhau qua mọi giông bão.</p>
-        </div>
-      </div>
-
-      <div class="milestone-item">
-        <div class="milestone-dot"></div>
-        <div class="milestone-date">10 Tháng 08, 2023</div>
-        <div class="milestone-card">
-          <h3 class="milestone-title">Chuyến Đi Xa Đầu Tiên</h3>
-          <p class="milestone-desc">Đà Lạt sớm tinh sương, cùng ngắm bình minh trên đỉnh đồi và cùng chia sẻ những ước mơ về một mái ấm nhỏ tương lai.</p>
-          <img src="assets/images/hero.webp" alt="Kỷ niệm Đà Lạt" class="milestone-img">
-        </div>
-      </div>
-
-      <div class="milestone-item">
-        <div class="milestone-dot"></div>
-        <div class="milestone-date">14 Tháng 02, 2026</div>
-        <div class="milestone-card">
-          <h3 class="milestone-title">Khoảnh Khắc Cầu Hôn</h3>
-          <p class="milestone-desc">Dưới ánh hoàng hôn bờ biển, chiếc nhẫn được trao cùng câu hỏi: "Làm vợ anh nhé?". Giọt nước mắt hạnh phúc và nụ hôn trọn vẹn.</p>
-          <img src="assets/images/groom-bride.jpg" alt="Cầu hôn" class="milestone-img">
-        </div>
-      </div>
-
-      <div class="milestone-item">
-        <div class="milestone-dot"></div>
-        <div class="milestone-date">28 Tháng 11, 2026</div>
-        <div class="milestone-card" style="border-color: var(--gold);">
-          <h3 class="milestone-title">Ngày Về Chung Một Nhà 💍</h3>
-          <p class="milestone-desc">Khép lại những năm tháng hẹn hò ngọt ngào để mở ra một chương mới: trở thành gia đình, cùng nhau xây đắp tổ ấm trọn đời.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Nút trở về thiệp cưới -->
-    <a href="index.html" class="back-home">
-      💌 Trở Về Thiệp Cưới Chính
-    </a>
-
-  </div>
+  <main class="timeline" id="timelineContainer"></main>
 
   <script src="config.js"></script>
+  <script src="js/client_demo_bridge.js"></script>
   <script>
-    // 1. Đếm ngày yêu nhau (Từ ngày 15/05/2021)
-    const LOVE_START_DATE = new Date("2021-05-15T00:00:00").getTime();
-
-    function updateLoveCounter() {
-      const now = new Date().getTime();
-      const diff = now - LOVE_START_DATE;
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById("loveDaysCount").innerText = days.toLocaleString("vi-VN");
-      document.getElementById("loveHours").innerText = hours < 10 ? "0" + hours : hours;
-      document.getElementById("loveMinutes").innerText = minutes < 10 ? "0" + minutes : minutes;
-      document.getElementById("loveSeconds").innerText = seconds < 10 ? "0" + seconds : seconds;
-    }
-
-    setInterval(updateLoveCounter, 1000);
-    updateLoveCounter();
-
-    // 2. Nhạc nền
-    const audio = document.getElementById("loveAudio");
-    const disc = document.getElementById("discIcon");
-    let isPlaying = false;
-
-    function toggleAudio() {
-      if (isPlaying) {
-        audio.pause();
-        disc.classList.add("paused");
-        isPlaying = false;
-      } else {
-        audio.play().then(() => {
-          disc.classList.remove("paused");
-          isPlaying = true;
-        }).catch(err => console.log(err));
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof WEDDING_CONFIG === "undefined") return;
+      const g = WEDDING_CONFIG.groom.name;
+      const b = WEDDING_CONFIG.bride.name;
+      document.title = `Hành Trình Tình Yêu - ${g} & ${b}`;
+      document.getElementById("storyCoupleBrand").textContent = `💖 ${g} & ${b}`;
+      document.getElementById("storyHeading").textContent = `Hành Trình Hạnh Phúc Của ${g} & ${b}`;
+      if (WEDDING_CONFIG.message && WEDDING_CONFIG.message.quote) {
+        document.getElementById("storyQuote").textContent = `"${WEDDING_CONFIG.message.quote}"`;
       }
-    }
 
-    // Tự động phát khi tương tác chạm màn hình lần đầu
-    document.body.addEventListener("click", () => {
-      if (!isPlaying) {
-        audio.play().then(() => {
-          disc.classList.remove("paused");
-          isPlaying = true;
-        }).catch(e => {});
-      }
-    }, { once: true });
+      const items = WEDDING_CONFIG.loveStory || [];
+      const container = document.getElementById("timelineContainer");
+      container.innerHTML = items.map((st, idx) => `
+        <article class="story-card">
+          <div class="story-img-wrap">
+            <img src="${st.image || 'assets/images/hero.webp'}" alt="${st.title}" loading="lazy">
+          </div>
+          <div class="story-body">
+            <span class="story-date">Chương 0${idx + 1} · ${st.date}</span>
+            <h2 class="story-title">${st.title}</h2>
+            <p class="story-desc">${st.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    });
   </script>
 </body>
 </html>
-
