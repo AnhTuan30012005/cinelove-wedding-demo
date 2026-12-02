@@ -1248,29 +1248,6 @@
         <!-- Sidebar Customizer (Right) -->
         <aside class="sim-sidebar">
           
-          <!-- Source Mode Toggle -->
-          <div>
-            <div class="sim-section-title">Chế độ xem trước</div>
-            <div class="sim-source-toggle">
-              <button class="source-option-btn active" id="btnModeOffline" onclick="setSimMode('offline')">
-                <span>💾 Bản Tương Tác Đầy Đủ (109 Mẫu)</span>
-                <small style="opacity:0.75;">Mở phong bì, nhạc & đếm ngược tức thì</small>
-              </button>
-              <button class="source-option-btn" id="btnModeLive" onclick="setSimMode('live')">
-                <span>📱 Bản Mẫu Tùy Biến Cặp Đôi</span>
-                <small style="opacity:0.75;">Đồng bộ trực tiếp với Studio</small>
-              </button>
-              <button class="source-option-btn" id="btnModeLong" onclick="setSimMode('long')">
-                <span>🖼️ Ảnh Cuộn Dài Toàn Cảnh</span>
-                <small style="opacity:0.75;">Xem nhanh bố cục từ trên xuống</small>
-              </button>
-              <button class="source-option-btn" id="btnModeCinelove" onclick="setSimMode('cinelove')">
-                <span>🌐 Máy Chủ Gốc</span>
-                <small style="opacity:0.75;">Đối chiếu trực tuyến</small>
-              </button>
-            </div>
-          </div>
-
           <!-- Dynamic Guest Customizer -->
           <div>
             <div class="sim-section-title">Cá nhân hóa khách mời</div>
@@ -1338,7 +1315,7 @@
     let searchQuery = "";
     let currentSort = "usage_desc";
     let activeTemplate = ALL_TEMPLATES[0] || null;
-    let simMode = "offline"; // Default to fast local interactive 109 rendered HTMLs
+    let simMode = "cinelove"; // Default preview uses original template source
 
     // LocalStorage Favorites
     function getFavs() {
@@ -1476,7 +1453,7 @@
                 <button class="btn-preview-card" onclick="openSimModal('${t.code}'); event.stopPropagation();">
                   <span>📱 Xem trước tương tác</span>
                 </button>
-                <a href="temp/templates_rendered/${t.slug}.html" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
+                <a href="https://cinelove.me/template/iframe/${t.slug}" target="_blank" class="btn-open-full-card" onclick="event.stopPropagation();">
                   <span>🚀 Mở toàn màn hình</span>
                 </a>
               </div>
@@ -1517,7 +1494,7 @@
 
       document.getElementById("simCodeBadge").innerText = found.code;
       document.getElementById("simTitle").innerText = found.name;
-      document.getElementById("btnSimOpenFull").href = `temp/templates_rendered/${found.slug}.html`;
+      document.getElementById("btnSimOpenFull").href = `https://cinelove.me/template/iframe/${found.slug}`;
       const editBtn = document.getElementById("btnSimEditStudio");
       if (editBtn) editBtn.href = `wedding_app/editor.html?template=${encodeURIComponent(found.code)}&slug=${encodeURIComponent(found.slug)}`;
 
@@ -1535,56 +1512,17 @@
       document.body.style.overflow = "auto";
     }
 
-    function setSimMode(mode) {
-      simMode = mode;
-      document.querySelectorAll(".source-option-btn").forEach(b => b.classList.remove("active"));
-      if (mode === "offline") document.getElementById("btnModeOffline").classList.add("active");
-      if (mode === "cinelove") document.getElementById("btnModeCinelove").classList.add("active");
-      if (mode === "live") document.getElementById("btnModeLive").classList.add("active");
-      if (mode === "long") document.getElementById("btnModeLong").classList.add("active");
-      updateSimIframe();
-    }
-
     function updateSimIframe() {
       if (!activeTemplate) return;
       const iframe = document.getElementById("simIframe");
-      const guestVal = document.getElementById("simGuestInput").value.trim();
-      const guestParam = guestVal ? `&to=${encodeURIComponent(guestVal)}` : "";
-
-      if (simMode === "offline") {
-        iframe.removeAttribute("srcdoc");
-        const q = guestVal ? `?to=${encodeURIComponent(guestVal)}` : "";
-        iframe.src = `temp/templates_rendered/${activeTemplate.slug}.html${q}`;
-      } else if (simMode === "cinelove") {
-        iframe.removeAttribute("srcdoc");
-        iframe.src = `https://cinelove.me/template/iframe/${activeTemplate.slug}`;
-      } else if (simMode === "live") {
-        iframe.removeAttribute("srcdoc");
-        iframe.src = `wedding_app/index.html?theme=${activeTemplate.code.toLowerCase()}${guestParam}`;
-      } else if (simMode === "long") {
-        // Long thumbnail image view inside simulator (local offline first)
-        const localLong = "temp/" + activeTemplate.longThumb;
-        const cdnLong = "https://assets.cinelove.me/" + activeTemplate.longThumb;
-        const localThumb = "temp/" + activeTemplate.thumb;
-        const cdnThumb = "https://assets.cinelove.me/" + activeTemplate.thumb;
-        iframe.src = "about:blank";
-        iframe.srcdoc = `
-          <!DOCTYPE html>
-          <html>
-          <body style="margin:0; background:#f5f2ed; text-align:center;">
-            <img src="${localLong}" style="width:100%; height:auto; display:block;" onerror="this.onerror=null; this.src='${cdnLong}'; this.onerror=function() { this.src='${localThumb}'; };">
-          </body>
-          </html>
-        `;
-      }
+      iframe.removeAttribute("srcdoc");
+      iframe.src = `https://cinelove.me/template/iframe/${activeTemplate.slug}`;
     }
 
     function applySimGuest() {
       const guestVal = document.getElementById("simGuestInput").value.trim();
       const iframe = document.getElementById("simIframe");
-      if (simMode === "live") {
-        updateSimIframe();
-      } else if (iframe && iframe.contentWindow) {
+      if (iframe && iframe.contentWindow) {
         iframe.contentWindow.postMessage({ type: "CHANGE_GUEST", name: guestVal }, "*");
       }
     }
@@ -1629,13 +1567,7 @@
 
     function copyShareLink() {
       if (!activeTemplate) return;
-      const guestVal = document.getElementById("simGuestInput").value.trim();
-      const guestParam = guestVal ? `?to=${encodeURIComponent(guestVal)}` : "";
-      let targetFile = `temp/templates_rendered/${activeTemplate.slug}.html`;
-      if (simMode === "live") targetFile = `wedding_app/index.html?theme=${activeTemplate.code.toLowerCase()}`;
-      
-      const baseUrl = window.location.href.split("?")[0].replace("index.html", "");
-      const fullUrl = `${baseUrl}${targetFile}${guestParam}`;
+      const fullUrl = `https://cinelove.me/template/iframe/${activeTemplate.slug}`;
       
       navigator.clipboard.writeText(fullUrl).then(() => {
         const toast = document.getElementById("toastBox");
